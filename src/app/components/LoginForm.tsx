@@ -64,7 +64,7 @@ export default function LoginForm() {
 
                 <button type="submit">Submit</button>
             </form>
-            <p>Not registered? <Link href="/sign-up" className="underline">Click here</Link></p>
+            <p className="signup-login-redirect">Not registered? <Link href="/sign-up" className="underline">Click here</Link></p>
         </div>
     )
 }

@@ -62,7 +62,7 @@ export default function SignupForm() {
             
             <button type="submit">Submit</button>
         </form>
-        <p>Already have an account? <Link href="/" className="underline">Click here</Link></p>
+        <p className="signup-login-redirect">Already have an account? <Link href="/" className="underline">Click here</Link></p>
     </div>
     )
 }
