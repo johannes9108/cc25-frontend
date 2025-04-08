@@ -2,6 +2,7 @@
 import "../globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 interface SignupFormInput {
     email: string;
@@ -9,10 +10,18 @@ interface SignupFormInput {
 }
 
 export default function SignupForm() {
+    const router = useRouter();
 
     const { register, handleSubmit } = useForm<SignupFormInput>();
     const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
-        /* Här vi fetchar från vår backend sen. */
+        
+        try {
+            /* Här vi fetchar från vår backend sen. */
+            
+            router.push("/") // för att redirectas till login
+        } catch (error) {
+            alert(`No connection to server, error: ${error}`)
+        }
     }
 
     return (
