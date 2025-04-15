@@ -1,0 +1,34 @@
+main{
+  padding-top: 30px;
+}
+
+.product-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); 
+    gap: 1.5rem; 
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.product-list li {
+    background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform 0.2s ease;
+}
+
+.product-list li:hover{
+    transform: translateY(-4px);
+    cursor: pointer;
+}
+
+.product-list li img {
+    max-width: 100px;
+  height: 100px;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+}
