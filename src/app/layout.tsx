@@ -1,5 +1,6 @@
 import "./globals.css";
-import { AuthProvider } from "./AuthContext"
+import Header from "./components/Header";
+import { AuthProvider } from "./AuthContext";
 
 export default function RootLayout({
   children,
@@ -9,9 +10,8 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <AuthProvider>
-        {children}
-        </AuthProvider>
+        <Header />
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   );
