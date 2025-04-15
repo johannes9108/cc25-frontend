@@ -1,15 +1,74 @@
-import Header from "../components/Header"
-import AsideNav from "../components/AsideNav"
+"use client";
+import AsideNav from "../components/AsideNav";
+import { useAPIStore, useDataStore } from "@/lib/store";
+import { Converter } from "../components/Converter";
+import { JsonViewer } from "../components/JsonView";
+import { useState } from "react";
 
-export default function apiPage() {
+export default function Three() {
+  let api = useAPIStore((state) => state.api);
+  let data = useDataStore((state) => state.data);
+  const setApi = useAPIStore((state) => state.setApi);
+  const setData = useDataStore((state) => state.setData);
+
+  const [toggleJson, setToggleJson] = useState(false);
+
+  const fetchApi = async () => {
+    try {
+      const response = await fetch(api, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+
+      const a = await response.json();
+      if (response.ok) {
+        setData([a]);
+        setToggleJson(false);
+      } else {
+        alert("Error fetching!");
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
+  };
+
   return (
-    <>
-    <Header />
     <main className="dashboard-main">
-        <AsideNav />
-        <h1>api</h1>
-        <input type="text" name="api" id="api" />
+      <AsideNav />
+      <div className="api-container">
+        <label>Enter API here:</label>
+        <input
+          type="text"
+          name="api"
+          id="api"
+          className="input"
+          value={api}
+          onChange={(event) => setApi(event.target.value)}
+        />
+
+        <div className="api-buttons">
+          <button className="btn btn-soft btn-accent" onClick={fetchApi}>
+            Submit
+          </button>
+          <button
+            className="btn btn-soft btn-accent"
+            onClick={() => setToggleJson((prev) => !prev)}
+          >
+            Change view
+          </button>
+        </div>
+        <div className="content">
+          {data.length === 0 ? (
+            <p></p>
+          ) : toggleJson ? (
+            <JsonViewer json={data} />
+          ) : (
+            <Converter data={data} />
+          )}
+        </div>
+      </div>
     </main>
-    </>
   );
 }

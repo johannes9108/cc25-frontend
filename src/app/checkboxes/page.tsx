@@ -1,5 +1,5 @@
 "use client";
-import CheckApi from "../checkboxCompents/checkboxesAPI";
+import CheckApi from "../components/checkboxesAPI";
 
 export default function Checkboxes() {
   return (
