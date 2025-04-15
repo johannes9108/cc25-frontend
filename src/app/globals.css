@@ -1,10 +1,64 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
-main {
+body {
+    background-color: rgb(49, 59, 71);
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* background-color: rgb(29 35 42); */
+}
+
+header {
+/*     position: fixed;
+    top: 0; */
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background-color: rgb(29 35 42);
+    box-shadow: rgba(0, 0, 0, 0.362) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+    
+    h3 {
+        font-size: x-large;
+    }
+
+    svg {
+        height: 56px;
+        border: 2px solid #d9d9d9;
+        border-radius: 50%;
+    }
+}
+
+.aside-nav {
+    grid-area: aside;
+    /* z-index: 0; */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    /* padding-top: 120px; */
+    background-color: rgb(29 35 42);
+    width: 100%;
+
+    li {
+        text-align: center;
+        padding: 16px 24px;
+
+        &:hover {
+            background-color: rgb(41, 49, 58) ;
+        }
+    }
+}
+
+.dashboard-main {
+    display: grid;
+    grid-template-areas: "aside main main main main";
+    grid-area: main;
+    height: 100vh;
+}
+
+.signup-logn-main {
     height: 100vh;
     display: flex;
     flex-direction: column;
@@ -19,7 +73,7 @@ main {
 
     h2 {
         text-align: center;
-        font-size: x-large;
+        font-size: xx-large;
     }
 
     form {
@@ -38,7 +92,7 @@ main {
             text-align: center;
             width: 40%;
             align-self: center;
-            padding: 12px 4px;
+            padding: 10px 0;
             /* margin-top: 12px; */
             border-radius: 12px;
             background-color: rgb(67, 91, 147);

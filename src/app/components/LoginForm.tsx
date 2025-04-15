@@ -1,8 +1,11 @@
 "use client";
+
 import "../globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../AuthContext"
+import Cookies from "js-cookie"
 
 interface LogInFormInput {
     email: string;
@@ -12,14 +15,34 @@ interface LogInFormInput {
 export default function LoginForm() {
     /* TODO: ta in auth context */
     const router = useRouter();
+    const authContext = useAuth();
 
+    if (!authContext) {
+        throw new Error("AuthContext is missing");
+    };
+
+    const { login } = authContext;
     const { register, handleSubmit } = useForm<LogInFormInput>();
     const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
+        
         try {
             /* Här vi fetchar från vår backend sen. */
+            const response = await fetch("http://localhost:3002/user/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                const responseData = await response.json()
+                login(responseData.token, responseData.user)
+
+                Cookies.set("userData", JSON.stringify(responseData.user))
+                router.push("/dashboard")
+            };
             
-            
-            router.push("/dashboard")
         } catch (error) {
             alert(`No connection to server, error: ${error}`)
         }

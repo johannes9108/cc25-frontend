@@ -1,4 +1,5 @@
 "use client";
+
 import "../globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
@@ -17,8 +18,23 @@ export default function SignupForm() {
         
         try {
             /* Här vi fetchar från vår backend sen. */
-            
-            router.push("/") // för att redirectas till login
+            const response = await fetch("http://localhost:3002/user/register", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data)
+            });
+        
+            if (response.ok) {
+                const responseData = await response.json();
+                console.log(responseData);
+        
+                router.push("/") // för att redirectas till login
+            } else {
+                throw new Error("Could not fetch from server");
+            };
+        
         } catch (error) {
             alert(`No connection to server, error: ${error}`)
         }
