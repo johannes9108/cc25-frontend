@@ -35,6 +35,7 @@ export default function Three() {
   };
 
   return (
+    
     <main className="dashboard-main">
       <AsideNav />
       <div className="api-container">
@@ -43,7 +44,7 @@ export default function Three() {
           type="text"
           name="api"
           id="api"
-          className="input"
+          className="api-page-input"
           value={api}
           onChange={(event) => setApi(event.target.value)}
         />

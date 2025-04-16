@@ -5,8 +5,8 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="signup-logn-main">
-          <Link href="./checkboxes">checkboxes</Link>
+    <main className="signup-login-main">
+      {/* <Link href="./checkboxes">checkboxes</Link> */}
 
       <LoginForm/>
     </main>
