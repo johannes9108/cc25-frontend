@@ -35,13 +35,14 @@ export default function LoginForm() {
       });
 
       if (!response.ok) {
-        alert("Nej");
-      }
-      const responseData = await response.json();
-      login(responseData.token, responseData.user);
+        alert("Wrong user or password");
+      } else {
+        const responseData = await response.json();
+        login(responseData.token, responseData.user);
 
-      Cookies.set("userData", JSON.stringify(responseData.user));
-      router.push("/dashboard");
+        Cookies.set("userData", JSON.stringify(responseData.user));
+        router.push("/dashboard");
+      }
     } catch (error) {
       alert(`No connection to server, error: ${error}`);
     }
@@ -76,7 +77,9 @@ export default function LoginForm() {
               {...register("email", { required: true })}
             />
           </label>
-          <p className="validator-hint hidden">Enter valid email address, must include '@'</p>
+          <p className="validator-hint hidden">
+            {`Enter valid email address, must include "@"`}
+          </p>
         </fieldset>
 
         <fieldset>
@@ -102,9 +105,6 @@ export default function LoginForm() {
               required
               placeholder="Password"
               {...register("password", { required: true })}
-              // minLength={8}
-              // pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-              // title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
             />
           </label>
           <p className="validator-hint hidden">

@@ -17,7 +17,7 @@ export default function SignupForm() {
   const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch("http://localhost:3000/user/register", {
+      const response = await fetch(`http://localhost:3000/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -67,7 +67,9 @@ export default function SignupForm() {
               {...register("email", { required: true })}
             />
           </label>
-          <p className="validator-hint hidden">Enter valid email address, must include '@'</p>
+          <p className="validator-hint hidden">
+            {`Enter valid email address, must include "@"`}
+          </p>
         </fieldset>
 
         <fieldset>
