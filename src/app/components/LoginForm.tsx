@@ -102,6 +102,9 @@ export default function LoginForm() {
               required
               placeholder="Password"
               {...register("password", { required: true })}
+              // minLength={8}
+              // pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+              // title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
             />
           </label>
           <p className="validator-hint hidden">

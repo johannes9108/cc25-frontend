@@ -10,7 +10,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Header />
+        {/* <Header /> */}
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
