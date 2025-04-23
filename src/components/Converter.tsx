@@ -1,41 +1,81 @@
 "use client";
 
 import { KeyList } from "./KeyList";
+import { useState } from "react";
+import { JsonViewer } from "./JsonView";
 
 interface ConverterProps {
   data: Object[];
 }
 
 export const Converter = ({ data }: ConverterProps) => {
-  function extractKeys(i: Object[]): string[] {
-    const keys: Set<string> = new Set();
+  const [chosenKeys, setChosenKeys] = useState<string[]>([]);
+  const [saved, setSaved] = useState<boolean>(false);
 
-    function findKeys(a: any): void {
-      if (Array.isArray(a)) {
-        a.forEach(findKeys);
-      } else if (typeof a === "object" && a !== null) {
-        Object.keys(a).forEach((key) => {
-          keys.add(key);
-          findKeys(a[key]);
-        });
+  const handleToggle = (key: string) => {
+    setChosenKeys((prevKeys) =>
+      prevKeys.includes(key) ? prevKeys.filter((k) => k !== key) : [...prevKeys, key]
+    );
+  };
+
+  function extractKeyValuePairs(arr: Object[]): { key: string; value: any }[] {
+    const keyValuePairs: { key: string; value: any }[] = [];
+    function findPairs(obj: any, prefix = ""): void {
+      if (Array.isArray(obj)) {
+        if (obj.every((item) => typeof item !== "object" || item === null)) {
+          keyValuePairs.push({ key: prefix, value: obj });
+        } else {
+          obj.forEach((item, i) => findPairs(item, `${prefix}[${i}]`));
+        }
+      } else if (typeof obj === "object" && obj !== null) {
+        for (const [key, value] of Object.entries(obj)) {
+          if (key === "products") {
+            keyValuePairs.push({ key: key, value });
+            return;
+          }
+          if (Array.isArray(value)) {
+            if (value.every((item) => typeof item !== "object" || item === null)) {
+              keyValuePairs.push({ key, value });
+            } else {
+              value.forEach((item, i) => findPairs(item, `${key}[${i}]`));
+            }
+          } else if (typeof value === "object" && value !== null) {
+            keyValuePairs.push({ key: key, value });
+          } else {
+            keyValuePairs.push({ key, value });
+          }
+        }
       }
     }
-    i.forEach(findKeys);
-    return Array.from(keys);
+
+    arr.forEach((obj) => findPairs(obj));
+    return keyValuePairs;
   }
 
-  const keys = extractKeys(data);
+  const keys2 = extractKeyValuePairs(data);
+
+  const newObj = keys2.reduce((acc: any, obj) => {
+    if (chosenKeys.includes(obj.key)) {
+      acc[obj.key] = obj.value;
+    }
+    return acc;
+  }, {});
+
+  const handleSave = () => {
+    setSaved(!saved);
+  };
 
   return (
     <div className="convert-container">
-      <div className="convert-explainer">
-        <li className="p-4 pb-2 text-xs opacity-60 tracking-wide">Keys from API</li>
-      </div>
       <ul className="list bg-base-100 rounded-box shadow-md">
-        {keys.map((item, index) => (
-          <KeyList keyName={item} index={index} key={index}></KeyList>
+        {keys2.map((item, index) => (
+          <KeyList onToggle={handleToggle} keyName={item.key} index={index} key={index}></KeyList>
         ))}
       </ul>
+      <button className="btn btn-soft btn-accent" onClick={handleSave}>
+        Submit
+      </button>
+      {saved === true ? <JsonViewer json={newObj} /> : ""}
     </div>
   );
 };

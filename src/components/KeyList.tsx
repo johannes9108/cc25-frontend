@@ -1,22 +1,23 @@
+"use client";
+
 interface KeyListProps {
   keyName: string;
   index: number;
+  onToggle: (keyName: string) => void;
 }
 
-export const KeyList = ({ keyName, index }: KeyListProps) => {
+export const KeyList = ({ keyName, index, onToggle }: KeyListProps) => {
   return (
     <div className="keyListItem" key={index}>
       <p>{keyName}</p>
-      <select name="select-type" id="select-type">
-        <option value="default">---</option>
-        <option value="title">Title</option>
-        <option value="Info">Info</option>
-        <option value="Price">Price</option>
-        <option value="Amount">Amount</option>
-      </select>
-      <input type="text" placeholder="Custom key..." />
       <div>
-        <input type="checkbox" id="use" name="published" value="use" />
+        <input
+          type="checkbox"
+          id="use"
+          name="published"
+          value="use"
+          onChange={() => onToggle(keyName)}
+        />
       </div>
     </div>
   );
