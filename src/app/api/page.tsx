@@ -1,8 +1,8 @@
 "use client";
-import AsideNav from "../components/AsideNav";
+import AsideNav from "../../components/layout/AsideNav";
 import { useAPIStore, useDataStore } from "@/lib/store";
-import { Converter } from "../components/Converter";
-import { JsonViewer } from "../components/JsonView";
+import { Converter } from "../../components/Converter";
+import { JsonViewer } from "../../components/JsonView";
 import { useState } from "react";
 
 export default function Three() {
@@ -15,7 +15,7 @@ export default function Three() {
 
   const fetchApi = async () => {
     try {
-      const response = await fetch(api, {
+      const response = await fetch(api + "/1", {
         method: "GET",
         headers: {
           "Content-Type": "application/json",
@@ -35,7 +35,6 @@ export default function Three() {
   };
 
   return (
-    
     <main className="dashboard-main">
       <AsideNav />
       <div className="api-container">

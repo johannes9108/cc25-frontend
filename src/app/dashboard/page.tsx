@@ -1,4 +1,4 @@
-import AsideNav from "../components/AsideNav";
+import AsideNav from "../../components/layout/AsideNav";
 
 export default function DashboardPage() {
   return (
