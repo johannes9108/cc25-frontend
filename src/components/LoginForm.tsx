@@ -1,10 +1,10 @@
 "use client";
 
-import "../globals.css";
+import "../app/globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../AuthContext";
+import { useAuth } from "../context/AuthContext";
 import Cookies from "js-cookie";
 
 interface LogInFormInput {
@@ -26,7 +26,7 @@ export default function LoginForm() {
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch("http://localhost:3000/users/login", {
+      const response = await fetch("http://localhost:3000/dashboard/users/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -36,6 +36,7 @@ export default function LoginForm() {
 
       if (!response.ok) {
         alert("Wrong user or password");
+        console.log(response);
       } else {
         const responseData = await response.json();
         login(responseData.token, responseData.user);
@@ -77,9 +78,7 @@ export default function LoginForm() {
               {...register("email", { required: true })}
             />
           </label>
-          <p className="validator-hint hidden">
-            {`Enter valid email address, must include "@"`}
-          </p>
+          <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
         </fieldset>
 
         <fieldset>

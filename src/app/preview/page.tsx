@@ -1,5 +1,5 @@
 import React from "react";
-import { FinishedAPIpreviewContainer } from "../yourPreviewTesting/finishedAPIpreview/finishedAPIpreviewContainer";
+import { FinishedAPIpreviewContainer } from "./yourPreviewTesting/finishedAPIpreview/finishedAPIpreviewContainer";
 
 const Yourpreview = () => {
   return (

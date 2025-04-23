@@ -4,9 +4,7 @@ import {
   YourPreviewContainer,
   YourPreviewHandle,
 } from "../yourpreviewContainer/yourpreviewContainer";
-import { Button } from "../yourpreviewComponents/yourpreviewButton";
 import "./finishedAPIpreviewContainer.css";
-import AsideNav from "@/app/components/AsideNav";
 
 export const FinishedAPIpreviewContainer = () => {
   const [apiString, setApiString] = useState("");
@@ -20,7 +18,6 @@ export const FinishedAPIpreviewContainer = () => {
 
   return (
     <>
-      <AsideNav />
       <div className="this-main">
         <input type="text" className="api-input" onChange={(e) => setApiString(e.target.value)} />
         <button name="Show preview" className="btn btn-soft btn-accent" onClick={handleShowPreview}>

@@ -2,13 +2,13 @@
 @plugin "daisyui";
 
 :root {
-    --primary: #d4d6dd;
-    --secondary: #a0a0a8;
-    --off-white: #f4f4f4;
-    --off-black: #1a1c28;
-    --dark-secondary: #31323f;
-    --action-primary: #2ccde3;
-    --action-secondary: #4aabb8;
+  --primary: #d4d6dd;
+  --secondary: #a0a0a8;
+  --off-white: #f4f4f4;
+  --off-black: #1a1c28;
+  --dark-secondary: #31323f;
+  --action-primary: #2ccde3;
+  --action-secondary: #4aabb8;
 }
 
 body {
@@ -25,7 +25,7 @@ header {
   align-items: center;
   padding: 20px 24px;
   background-color: var(--off-black);
-/*   box-shadow: rgba(0, 0, 0, 0.362) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+  /*   box-shadow: rgba(0, 0, 0, 0.362) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
  */
   h3 {
     font-size: x-large;
@@ -51,7 +51,7 @@ header {
   /* border: 2px solid var(--primary); */
   padding: 12px;
   gap: 12px;
-  
+
   /* padding-top: 120px; */
   background-color: var(--off-black);
   width: fit-content;
@@ -84,7 +84,7 @@ header {
   min-height: 100vh;
   max-height: fit-content;
   /* align-items: center; */
- /*  gap: 10px; */
+  /*  gap: 10px; */
 }
 
 .signup-login-main {
@@ -117,7 +117,7 @@ header {
     fieldset {
       margin-bottom: 16px;
       width: 100%;
-/*       display: flex;
+      /*       display: flex;
       flex-direction: column;
       align-items: center; */
     }
@@ -231,5 +231,5 @@ header {
 }
 
 option {
-    color: var(--off-black);
+  color: var(--off-black);
 }
