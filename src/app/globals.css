@@ -2,13 +2,13 @@
 @plugin "daisyui";
 
 :root {
-  --primary: #d4d6dd;
-  --secondary: #a0a0a8;
-  --off-white: #f4f4f4;
+  --primary-gray: #f6f6f6;
+  --secondary-gray: #d9d9d9;
   --off-black: #1a1c28;
-  --dark-secondary: #31323f;
-  --action-primary: #2ccde3;
-  --action-secondary: #4aabb8;
+  --blue-primary: #1b2194;
+  --blue-secondary: #0279d4;
+  --action-primary: #00dcb7;
+  --light-blue: #d6e4fa;
 }
 
 body {
@@ -90,15 +90,64 @@ header {
 .signup-login-main {
   height: 100vh;
   display: flex;
+  background-color: var(--light-blue);
+  /* flex-direction: column; */
+  justify-content: space-around;
+  align-items: center;
+
+  label {
+    background-color: white;
+  }
+}
+
+.welcome-div {
+  /* opacity: 0; */
+  box-shadow: rgba(14, 30, 37, 0.12) 0px 2px 4px 0px, rgba(14, 30, 37, 0.32) 0px 2px 16px 0px;
+  position: absolute;
+  right: 0;
+  z-index: 4;
+  display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  gap: 20px;
+  width: 50%;
+  height: 100vh;
+  background-color: var(--blue-primary);
+  background-image: linear-gradient(160deg, #1B2194 40%, #0e3baeae, #0054c9ba, #01aac4af,#01e2bcc3);
+  transition: all 0.5s linear;
+  transform: translateX(0%);
+
+  &.register {
+    /* left: 0; */
+    transition: all 0.5s linear;
+    transform: translateX(-100%);
+  }
+
+  h1 {
+    font-size: xx-large;
+  }
+
+  p {
+    width: 60%;
+  }
+  
+  img {
+    width: 58%;
+    border-radius: 8px;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+  }
+
+  span {
+    font-weight: bold;
+  }
 }
 
-.signup-login-container {
+.signup-container, .login-container {
   width: 95%;
   max-width: 380px;
   min-width: 275px;
+  color: var(--off-black);
 
   h2 {
     text-align: center;
@@ -112,44 +161,60 @@ header {
     align-items: center;
     padding: 40px;
 
-    /* border-radius: 8px; */
-
     fieldset {
       margin-bottom: 16px;
       width: 100%;
-      /*       display: flex;
-      flex-direction: column;
-      align-items: center; */
     }
 
     button {
       all: unset;
       text-align: center;
-      width: 40%;
+      width: 70%;
       align-self: center;
-      padding: 10px 0;
-      /* margin-top: 12px; */
-      border-radius: 12px;
-      background-color: var(--action-secondary);
-      color: var(--off-white);
+      padding: 8px 0;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0);
+      background-color: var(--blue-primary);
+      color: white;
       cursor: pointer;
       transition: 0.3s;
 
       &:hover {
-        background-color: var(--action-primary);
+        background-color: rgba(255, 255, 255, 0);
+        border: 2px solid var(--blue-primary);
+        color: var(--blue-primary);
         transition: 0.3s;
       }
     }
   }
+}
 
-  .signup-login-redirect {
-    text-align: center;
-    color: var(--secondary);
+.signup-login-redirect {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+
+  span {
+    cursor: pointer;
   }
+}
 
-  a {
-    font-weight: bold;
-    text-decoration: none;
+.signup-container {
+  opacity: 0%;
+  transition: 1.5s;
+
+  &.register {
+    opacity: 100%;
+    transition: 1.5s;
+  }
+}
+
+.login-container {
+  opacity: 100%;
+  transition: 1.5s;
+
+  &.register {
+    opacity: 0%;
+    transition: 1.5s;
   }
 }
 
@@ -232,4 +297,8 @@ header {
 
 option {
   color: var(--off-black);
+}
+
+.loginAndSignUp  {
+ 
 }
