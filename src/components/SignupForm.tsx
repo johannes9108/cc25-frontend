@@ -1,6 +1,6 @@
 "use client";
 
-import "../globals.css";
+import "../app/globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -67,9 +67,7 @@ export default function SignupForm() {
               {...register("email", { required: true })}
             />
           </label>
-          <p className="validator-hint hidden">
-            {`Enter valid email address, must include "@"`}
-          </p>
+          <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
         </fieldset>
 
         <fieldset>

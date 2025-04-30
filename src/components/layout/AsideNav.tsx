@@ -11,6 +11,9 @@ export default function AsideNav() {
       <Link href="/preview">
         <li key="preview">Preview</li>
       </Link>
+      <Link href="/account">
+        <li key="account">Account</li>
+      </Link>
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g strokeWidth="0"></g>
         <g strokeLinecap="round" strokeLinejoin="round"></g>
