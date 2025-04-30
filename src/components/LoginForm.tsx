@@ -40,6 +40,7 @@ export default function LoginForm() {
       } else {
         const responseData = await response.json();
         login(responseData.token, responseData.user);
+        localStorage.setItem("user", responseData.user.email);
 
         Cookies.set("userData", JSON.stringify(responseData.user));
         router.push("/dashboard");

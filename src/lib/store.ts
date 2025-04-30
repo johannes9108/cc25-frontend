@@ -5,17 +5,48 @@ export interface APIState {
   setApi: (newApi: string) => void;
 }
 
+export interface DataState {
+  data: object[];
+  setData: (newData: object[]) => void;
+}
+
+export interface AllDataState {
+  allData: object[];
+  setAllData: (newData: object[]) => void;
+}
+
+export interface ChosenKeysState {
+  chosenKeys: string[];
+  setChosenKeys: (newChosenKeys: string[]) => void;
+}
+
+export interface FilteredJsonDataState {
+  filteredJsonData: object[];
+  setFilteredJsonData: (newFilteredJsonData: object[]) => void;
+}
+
 export const useAPIStore = create<APIState>()((set) => ({
   api: "",
   setApi: (newApi: string) => set(() => ({ api: newApi })),
 }));
 
-export interface DataState {
-  data: Object[];
-  setData: (newData: Object[]) => void;
-}
-
 export const useDataStore = create<DataState>()((set) => ({
   data: [],
-  setData: (newData: Object[]) => set(() => ({ data: newData })),
+  setData: (newData: object[]) => set(() => ({ data: newData })),
+}));
+
+export const useAllDataStore = create<AllDataState>()((set) => ({
+  allData: [],
+  setAllData: (newAllData: object[]) => set(() => ({ allData: newAllData })),
+}));
+
+export const useChosenKeysStore = create<ChosenKeysState>()((set) => ({
+  chosenKeys: [],
+  setChosenKeys: (newChosenKeys: string[]) => set(() => ({ chosenKeys: newChosenKeys })),
+}));
+
+export const useFilteredJsonDataStore = create<FilteredJsonDataState>()((set) => ({
+  filteredJsonData: [],
+  setFilteredJsonData: (newFilteredJsonData: object[]) =>
+    set(() => ({ filteredJsonData: newFilteredJsonData })),
 }));
