@@ -8,9 +8,10 @@ import { useRouter } from "next/navigation";
 interface SignupFormInput {
   email: string;
   password: string;
+  bussinessName: string;
 }
 
-export default function SignupForm({clicked}: any) {
+export default function SignupForm({ clicked }: any) {
   const router = useRouter();
 
   const { register, handleSubmit } = useForm<SignupFormInput>();
@@ -85,6 +86,35 @@ export default function SignupForm({clicked}: any) {
                 fill="none"
                 stroke="currentColor"
               >
+                <path d="M16 8a4 4 0 0 1-8 0"></path>
+                <path d="M12 12v6"></path>
+              </g>
+            </svg>
+            <input
+              type="text"
+              placeholder="Bussiness name"
+              required
+              {...register("bussinessName", { required: true })}
+              disabled={clicked ? false : true}
+            />
+          </label>
+          <p className="validator-hint hidden">Must be more than 4 characters</p>
+        </fieldset>
+
+        <fieldset>
+          <label className="input validator">
+            <svg
+              className="h-[1em] opacity-50"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <g
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                strokeWidth="2.5"
+                fill="none"
+                stroke="currentColor"
+              >
                 <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
                 <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
               </g>
@@ -111,9 +141,11 @@ export default function SignupForm({clicked}: any) {
           </p>
         </fieldset>
 
-        <button type="submit" disabled={clicked ? false : true}>Submit</button>
+        <button type="submit" disabled={clicked ? false : true}>
+          Submit
+        </button>
       </form>
-{/*       <p className="signup-login-redirect">
+      {/*       <p className="signup-login-redirect">
         Already have an account?{" "}
         <Link href="/" className="underline">
           Click here

@@ -1,16 +1,8 @@
 "use client";
-import { useState, useMemo, useEffect } from "react";
-
-import AsideNav from "../../components/layout/AsideNav";
-import {
-  useAPIStore,
-  useDataStore,
-  useAllDataStore,
-  useChosenKeysStore,
-  useFilteredJsonDataStore,
-} from "@/lib/store";
-import { Converter } from "../../components/Converter";
-import { JsonViewer } from "../../components/JsonView";
+import { useState, useMemo } from "react";
+import { useAPIStore, useDataStore, useAllDataStore, useChosenKeysStore } from "@/lib/store";
+import { Converter } from "@/components/Converter";
+import { JsonViewer } from "@/components/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
 import { fetchData } from "@/utils/fetchData";
@@ -99,51 +91,48 @@ export default function Api() {
   // TODO: State-variabel med user-id osv som ändras när man loggar in
   // TODO: Be användare att döpa API:n
   return (
-    <main className="dashboard-main">
-      <AsideNav />
-      <div className="api-container">
-        <label>Enter API here:</label>
-        <input
-          type="text"
-          name="api"
-          id="api"
-          className="api-page-input"
-          value={api}
-          onChange={(event) => setApi(event.target.value)}
-        />
+    <div className="api-container">
+      <label>Enter API here:</label>
+      <input
+        type="text"
+        name="api"
+        id="api"
+        className="api-page-input"
+        value={api}
+        onChange={(event) => setApi(event.target.value)}
+      />
 
-        <div className="api-buttons">
-          <button
-            className="btn btn-soft btn-accent"
-            onClick={() => {
-              fetchData(api, "/1", setData);
-              fetchData(api, "", setAllData);
-            }}
-          >
-            Submit
-          </button>
-          <button
-            className="btn btn-soft btn-accent"
-            onClick={() => {
-              setToggleJson((prev) => !prev);
-            }}
-          >
-            Change view
-          </button>
-        </div>
-        <div className="content">
-          {data.length === 0 ? (
-            <p> </p>
-          ) : toggleJson ? (
-            <JsonViewer json={allData} />
-          ) : (
-            <Converter data={data} />
-          )}
-          <button className="btn btn-soft btn-accent" onClick={saveData}>
-            Save
-          </button>
-        </div>
+      <div className="api-buttons">
+        <button
+          className="btn btn-soft btn-accent"
+          onClick={() => {
+            fetchData(api, "/1", setData);
+            fetchData(api, "", setAllData);
+          }}
+        >
+          Submit
+        </button>
+        <button
+          className="btn btn-soft btn-accent"
+          onClick={() => {
+            setToggleJson((prev) => !prev);
+          }}
+        >
+          Change view
+        </button>
       </div>
-    </main>
+      <div className="content">
+        {data.length === 0 ? (
+          <p> </p>
+        ) : toggleJson ? (
+          <JsonViewer json={allData} />
+        ) : (
+          <Converter data={data} />
+        )}
+        <button className="btn btn-soft btn-accent" onClick={saveData}>
+          Save
+        </button>
+      </div>
+    </div>
   );
 }

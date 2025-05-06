@@ -1,7 +1,7 @@
 export default function Header() {
   return (
     <header>
-      <h3> {` { logo } `} </h3>
+      <h3> {` { current page } `} </h3>
       <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g strokeWidth="0"></g>
         <g strokeLinecap="round" strokeLinejoin="round"></g>
