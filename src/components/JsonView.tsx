@@ -1,4 +1,4 @@
-import { JsonView, allExpanded, defaultStyles, darkStyles } from "react-json-view-lite";
+import { JsonView, allExpanded, defaultStyles } from "react-json-view-lite";
 import "react-json-view-lite/dist/index.css";
 
 interface JsonViewerProps {
