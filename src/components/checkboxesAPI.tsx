@@ -21,12 +21,9 @@ export default function CheckApi() {
 
   const fetchApi = async () => {
     try {
-      const response = await fetch(
-        "https://jsonplaceholder.typicode.com/todos",
-        {
-          method: "GET",
-        }
-      );
+      const response = await fetch("https://jsonplaceholder.typicode.com/todos", {
+        method: "GET",
+      });
 
       const data = await response.json();
       setAllDatan(data);
@@ -42,9 +39,7 @@ export default function CheckApi() {
   };
   const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { value, checked } = e.target;
-    setChosenKeys((prev) =>
-      checked ? [...prev, value] : prev.filter((item) => item !== value)
-    );
+    setChosenKeys((prev) => (checked ? [...prev, value] : prev.filter((item) => item !== value)));
     console.log(finsihedData);
   };
 

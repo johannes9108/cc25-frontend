@@ -14,6 +14,7 @@ import { JsonViewer } from "../../components/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
 import { fetchData } from "@/utils/fetchData";
+import Cookies from "js-cookie";
 
 type FilteredData = {
   key: string;
@@ -24,18 +25,19 @@ type ParsedObject = Record<string, any>;
 
 export default function Api() {
   const [toggleJson, setToggleJson] = useState(false);
+
   //#region states
   let api = useAPIStore((state) => state.api);
   let data = useDataStore((state) => state.data);
   let allData = useAllDataStore((state) => state.allData);
   let chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
-  let filteredJsonData = useFilteredJsonDataStore((state) => state.filteredJsonData);
+
   //#endregion
   //#region setStates
   const setApi = useAPIStore((state) => state.setApi);
   const setData = useDataStore((state) => state.setData);
   const setAllData = useAllDataStore((state) => state.setAllData);
-  const setFilteredJsonData = useFilteredJsonDataStore((state) => state.setFilteredJsonData);
+
   //#endregion
 
   const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(allData), [allData]);
@@ -67,17 +69,35 @@ export default function Api() {
     return result;
   }
 
-  function saveData() {
+  async function saveData() {
     const savedData = parseFlatArray(filteredData);
-    setFilteredJsonData(savedData);
+
+    try {
+      const userData = Cookies.get("userData");
+      if (userData) {
+        const parsedUserData = JSON.parse(userData);
+        const userId = parsedUserData.id;
+
+        const createFinishedAPI = await fetch("http://localhost:3000/dashboard/users/save-api", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            items: savedData,
+            userId: userId,
+          }),
+        });
+        const result = await createFinishedAPI.json();
+        console.log("Saved result:", result);
+      }
+    } catch (error) {
+      console.error("Error:", error);
+    }
   }
 
-  // TODO: Spara i Supabase i FinishedAPI-table.
   // TODO: State-variabel med user-id osv som ändras när man loggar in
-  useEffect(() => {
-    console.log("filteredJsonData:", filteredJsonData);
-  }, [filteredJsonData]);
-
+  // TODO: Be användare att döpa API:n
   return (
     <main className="dashboard-main">
       <AsideNav />
