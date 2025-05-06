@@ -44,17 +44,18 @@ header {
   /* display: flex;
   flex-direction: column;
    */
+  /* padding-top: 120px; */
+  /* border: 2px solid var(--primary); */
+
   align-self: flex-start;
   position: sticky;
   margin: 30px;
   border-radius: 10px;
-  /* border: 2px solid var(--primary); */
   padding: 12px;
   gap: 12px;
-
-  /* padding-top: 120px; */
   background-color: var(--off-black);
   width: fit-content;
+  height: 100vh;
 
   li {
     text-align: center;
@@ -77,14 +78,15 @@ header {
 }
 
 .dashboard-main {
-  position: relative;
-  display: flex;
-  /* grid-template-areas: "aside main main main main";
-  grid-area: main; */
-  min-height: 100vh;
-  max-height: fit-content;
   /* align-items: center; */
   /*  gap: 10px; */
+  /* grid-template-areas: "aside main main main main";
+  grid-area: main; */
+
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  max-height: fit-content;
 }
 
 .signup-login-main {
@@ -167,6 +169,7 @@ header {
     }
 
     button {
+      /* margin-top: 12px; */
       all: unset;
       text-align: center;
       width: 70%;
@@ -225,12 +228,11 @@ header {
   height: fit-content;
   align-items: center;
   padding: 10px;
-
   width: 100%;
 }
 
 .content {
-  width: 80%;
+  width: 70%;
 }
 
 .convert-container {
@@ -245,41 +247,15 @@ header {
   display: flex;
   justify-content: space-around;
   align-items: center;
-
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .keyListItem > p {
-  width: 150px;
-}
-
-.convert-explainer {
-  width: 100%;
-  display: flex;
-  justify-content: space-around;
-}
-
-.convert-explainer > p {
-  font-size: 12px;
-  color: #fff;
-  letter-spacing: 0.2px;
-}
-
-.jsonview-container {
-  margin-top: 20px;
-  height: 500px;
-  border: 2px solid #ddd;
-  padding: 10px;
-  overflow: hidden;
-}
-
-.json {
-  overflow: scroll;
-  height: 70vh;
+  width: 50px;
 }
 
 .api-page-input {
-  width: 80%;
+  width: 70%;
   padding: 10px;
   margin-top: 10px;
   margin-bottom: 10px;
@@ -299,6 +275,13 @@ option {
   color: var(--off-black);
 }
 
-.loginAndSignUp  {
- 
+.jsonview-container {
+  margin-top: 20px;
+  border: 2px solid #ddd;
+  padding: 10px;
+  overflow: scroll;
+}
+
+.json {
+  height: 70vh;
 }

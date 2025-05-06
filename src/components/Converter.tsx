@@ -1,81 +1,48 @@
 "use client";
 
-import { KeyList } from "./KeyList";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { JsonViewer } from "./JsonView";
+import { KeyList } from "./KeyList";
+import { useChosenKeysStore } from "@/lib/store";
+import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
+import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
 
 interface ConverterProps {
-  data: Object[];
+  data: object[];
 }
 
 export const Converter = ({ data }: ConverterProps) => {
-  const [chosenKeys, setChosenKeys] = useState<string[]>([]);
-  const [saved, setSaved] = useState<boolean>(false);
+  const { chosenKeys, setChosenKeys } = useChosenKeysStore();
+  const [saved, setSaved] = useState(false);
+
+  const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(data), [data]);
+
+  const filteredData = useMemo(() => {
+    return keyValuePairs.reduce((acc: any, { key, value }) => {
+      if (chosenKeys.includes(key)) {
+        acc[key] = value;
+      }
+      return acc;
+    }, {});
+  }, [keyValuePairs, chosenKeys]);
 
   const handleToggle = (key: string) => {
-    setChosenKeys((prevKeys) =>
-      prevKeys.includes(key) ? prevKeys.filter((k) => k !== key) : [...prevKeys, key]
+    setChosenKeys(
+      chosenKeys.includes(key) ? chosenKeys.filter((k) => k !== key) : [...chosenKeys, key]
     );
-  };
-
-  function extractKeyValuePairs(arr: Object[]): { key: string; value: any }[] {
-    const keyValuePairs: { key: string; value: any }[] = [];
-    function findPairs(obj: any, prefix = ""): void {
-      if (Array.isArray(obj)) {
-        if (obj.every((item) => typeof item !== "object" || item === null)) {
-          keyValuePairs.push({ key: prefix, value: obj });
-        } else {
-          obj.forEach((item, i) => findPairs(item, `${prefix}[${i}]`));
-        }
-      } else if (typeof obj === "object" && obj !== null) {
-        for (const [key, value] of Object.entries(obj)) {
-          if (key === "products") {
-            keyValuePairs.push({ key: key, value });
-            return;
-          }
-          if (Array.isArray(value)) {
-            if (value.every((item) => typeof item !== "object" || item === null)) {
-              keyValuePairs.push({ key, value });
-            } else {
-              value.forEach((item, i) => findPairs(item, `${key}[${i}]`));
-            }
-          } else if (typeof value === "object" && value !== null) {
-            keyValuePairs.push({ key: key, value });
-          } else {
-            keyValuePairs.push({ key, value });
-          }
-        }
-      }
-    }
-
-    arr.forEach((obj) => findPairs(obj));
-    return keyValuePairs;
-  }
-
-  const keys2 = extractKeyValuePairs(data);
-
-  const newObj = keys2.reduce((acc: any, obj) => {
-    if (chosenKeys.includes(obj.key)) {
-      acc[obj.key] = obj.value;
-    }
-    return acc;
-  }, {});
-
-  const handleSave = () => {
-    setSaved(!saved);
   };
 
   return (
     <div className="convert-container">
       <ul className="list bg-base-100 rounded-box shadow-md">
-        {keys2.map((item, index) => (
-          <KeyList onToggle={handleToggle} keyName={item.key} index={index} key={index}></KeyList>
+        {keyValuePairs.map((item, index) => (
+          <KeyList key={index} keyName={item.key} index={index} onToggle={handleToggle} />
         ))}
       </ul>
-      <button className="btn btn-soft btn-accent" onClick={handleSave}>
+      <button className="btn btn-soft btn-accent mt-4" onClick={() => setSaved((prev) => !prev)}>
         Submit
       </button>
-      {saved === true ? <JsonViewer json={newObj} /> : ""}
+      {saved && <JsonViewer json={filteredData} />}
     </div>
   );
 };
