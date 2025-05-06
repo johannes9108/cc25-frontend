@@ -1,0 +1,18 @@
+import AsideNav from "@/components/layout/AsideNav";
+import Header from "@/components/layout/Header";
+
+export default function dashboardLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <div className="dashboard-container">
+      <AsideNav />
+      <div className="dashboard-container-right">
+        <Header />
+        {children}
+      </div>
+    </div>
+  );
+}

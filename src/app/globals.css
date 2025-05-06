@@ -9,13 +9,16 @@
   --blue-secondary: #0279d4;
   --action-primary: #00dcb7;
   --light-blue: #d6e4fa;
+
+  --nav-text-white: #fcfcfd;
 }
 
 body {
-  background-color: var(--dark-secondary);
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  background-color: white;
+  color: var(--off-black);
 }
 
 header {
@@ -23,10 +26,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px;
-  background-color: var(--off-black);
-  /*   box-shadow: rgba(0, 0, 0, 0.362) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
- */
+  border-bottom: 0.5px solid var(--off-black);
   h3 {
     font-size: x-large;
   }
@@ -39,21 +39,11 @@ header {
 }
 
 .aside-nav {
-  /* grid-area: aside; */
-  /* z-index: 0; */
-  /* display: flex;
-  flex-direction: column;
-   */
-  /* padding-top: 120px; */
-  /* border: 2px solid var(--primary); */
-
   align-self: flex-start;
   position: sticky;
-  margin: 30px;
-  border-radius: 10px;
   padding: 12px;
   gap: 12px;
-  background-color: var(--off-black);
+  background-color: var(--blue-primary);
   width: fit-content;
   height: 100vh;
 
@@ -62,9 +52,10 @@ header {
     padding: 16px 100px;
     border-radius: 10px;
     transition: 0.3s;
+    color: var(--nav-text-white);
 
     &:hover {
-      background-color: var(--dark-secondary);
+      color: var(--action-primary);
     }
   }
 
@@ -75,18 +66,6 @@ header {
     border-radius: 50%;
     margin-top: 24px;
   }
-}
-
-.dashboard-main {
-  /* align-items: center; */
-  /*  gap: 10px; */
-  /* grid-template-areas: "aside main main main main";
-  grid-area: main; */
-
-  position: relative;
-  display: flex;
-  min-height: 100vh;
-  max-height: fit-content;
 }
 
 .signup-login-main {
@@ -116,7 +95,14 @@ header {
   width: 50%;
   height: 100vh;
   background-color: var(--blue-primary);
-  background-image: linear-gradient(160deg, #1B2194 40%, #0e3baeae, #0054c9ba, #01aac4af,#01e2bcc3);
+  background-image: linear-gradient(
+    160deg,
+    #1b2194 40%,
+    #0e3baeae,
+    #0054c9ba,
+    #01aac4af,
+    #01e2bcc3
+  );
   transition: all 0.5s linear;
   transform: translateX(0%);
 
@@ -133,7 +119,7 @@ header {
   p {
     width: 60%;
   }
-  
+
   img {
     width: 58%;
     border-radius: 8px;
@@ -145,7 +131,8 @@ header {
   }
 }
 
-.signup-container, .login-container {
+.signup-container,
+.login-container {
   width: 95%;
   max-width: 380px;
   min-width: 275px;
@@ -284,4 +271,19 @@ option {
 
 .json {
   height: 70vh;
+}
+
+.dashboard-container {
+  display: flex;
+}
+
+.dashboard-container-right {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboard-container-right > header {
+  padding: 0px 10px;
 }
