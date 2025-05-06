@@ -10,7 +10,7 @@ interface SignupFormInput {
   password: string;
 }
 
-export default function SignupForm() {
+export default function SignupForm({clicked}: any) {
   const router = useRouter();
 
   const { register, handleSubmit } = useForm<SignupFormInput>();
@@ -39,7 +39,7 @@ export default function SignupForm() {
   };
 
   return (
-    <div className="signup-login-container">
+    <div className={clicked ? `signup-container register` : `signup-container`}>
       <h2>Sign Up</h2>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
@@ -65,6 +65,7 @@ export default function SignupForm() {
               placeholder="mail@site.com"
               required
               {...register("email", { required: true })}
+              disabled={clicked ? false : true}
             />
           </label>
           <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
@@ -89,6 +90,7 @@ export default function SignupForm() {
               </g>
             </svg>
             <input
+              disabled={clicked ? false : true}
               type="password"
               required
               placeholder="Password"
@@ -109,14 +111,14 @@ export default function SignupForm() {
           </p>
         </fieldset>
 
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={clicked ? false : true}>Submit</button>
       </form>
-      <p className="signup-login-redirect">
+{/*       <p className="signup-login-redirect">
         Already have an account?{" "}
         <Link href="/" className="underline">
           Click here
         </Link>
-      </p>
+      </p> */}
     </div>
   );
 }

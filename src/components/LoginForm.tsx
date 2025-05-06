@@ -12,7 +12,7 @@ interface LogInFormInput {
   password: string;
 }
 
-export default function LoginForm() {
+export default function LoginForm({clicked}: any) {
   /* TODO: ta in auth context */
   const router = useRouter();
   const authContext = useAuth();
@@ -51,7 +51,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="signup-login-container">
+    <div className={clicked ? `login-container register`: `login-container`}>
       <h2>Login</h2>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
@@ -77,6 +77,7 @@ export default function LoginForm() {
               placeholder="mail@site.com"
               required
               {...register("email", { required: true })}
+              disabled={clicked ? true : false}
             />
           </label>
           <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
@@ -105,6 +106,7 @@ export default function LoginForm() {
               required
               placeholder="Password"
               {...register("password", { required: true })}
+              disabled={clicked ? true : false}
             />
           </label>
           <p className="validator-hint hidden">
@@ -118,14 +120,14 @@ export default function LoginForm() {
           </p>
         </fieldset>
 
-        <button type="submit">Submit</button>
+        <button type="submit" disabled={clicked ? true : false}>Submit</button>
       </form>
-      <p className="signup-login-redirect">
+{/*       <p className="signup-login-redirect">
         Not registered?{" "}
         <Link href="/sign-up" className="underline">
           Click here
         </Link>
-      </p>
+      </p> */}
     </div>
   );
 }
