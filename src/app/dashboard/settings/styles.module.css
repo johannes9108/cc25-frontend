@@ -1,0 +1,111 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
+.container {
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  background-color: #fcfcfd;
+  height: 100%;
+}
+
+.settings {
+  width: 914px;
+  height: 575px;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 26px;
+  gap: 20px;
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  border: 0.5px solid #c4c4c4;
+  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border-radius: 10px;
+}
+
+.button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 7.19783px;
+  gap: 7.2px;
+
+  width: 303px;
+  height: 66px;
+  left: 753px;
+  top: 828px;
+
+  background: #19219a;
+  background: color(display-p3 0.106 0.129 0.58);
+  border-radius: 17.9946px;
+
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+
+  color: #ffffff;
+  color: color(display-p3 1 1 1);
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+
+  cursor: pointer;
+  transition: 0.2s background-color;
+
+  &:hover {
+    background-color: var(--action-primary);
+    color: var(--blue-primary);
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+}
+
+.select {
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  border: 0.5px solid #c4c4c4;
+  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.input {
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  border: 0.5px solid #c4c4c4;
+  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.preferences {
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  border: 0.5px solid #c4c4c4;
+  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.h2 {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  display: flex;
+  align-items: center;
+
+  color: #1f1f1f;
+  color: color(display-p3 0.122 0.122 0.122);
+}
+
+/* Rectangle 3283 */
