@@ -8,16 +8,30 @@ export default function Settings() {
   return (
     <div className={styles.container}>
       <div className={styles.settings}>
-        <h2 className={styles.h2}>Language</h2>
-        <select className={styles.select} name="" id="">
-          <option value="English">English</option>
-        </select>
-        <h2 className={styles.h2}>Profile</h2>
-        <input className={styles.input} type="text" placeholder={name} />
-        <input className={styles.input} type="text" placeholder="" />
-        <h2 className={styles.h2}>Preferences</h2>
-        <input type="text" />
-        <div className={styles.preferences}>Email notifications </div>
+        <div className={styles.div}>
+          <h2 className={styles.h2}>Language</h2>
+          <select className={styles.select} name="" id="">
+            <option value="English">English</option>
+          </select>
+        </div>
+
+        <div className={styles.div}>
+          <h2 className={styles.h2}>Profile</h2>
+          <div className={styles.change}>
+            <input className={styles.input + " " + styles.name} type="text" value={name} />
+            <button>Change</button>
+          </div>
+          <input className={styles.input} type="text" placeholder="" />
+        </div>
+
+        <div className={styles.div}>
+          <h2 className={styles.h2}>Preferences</h2>
+          <div className={styles.preferences}>
+            <p>Email notifications </p>
+            <input type="checkbox" />
+          </div>
+        </div>
+
       </div>
       <button className={styles.button}>Save settings</button>
     </div>
