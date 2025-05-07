@@ -1,0 +1,114 @@
+@import url("../../globals.css");
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.container {
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  background-color: #fcfcfd;
+  height: 100%;
+
+  h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 58px;
+    color: #1f1f1f;
+  }
+
+  h3 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    color: #4b4b4b;
+  }
+}
+
+.grid {
+  width: 950px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-areas:
+    "S P RA "
+    "SR SR RA";
+  height: 365px;
+  gap: 10px;
+}
+
+.dash {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 26px;
+  gap: 20px;
+  background: #ffffff;
+  background: color(display-p3 1 1 1);
+  border: 0.5px solid #c4c4c4;
+  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border-radius: 10px;
+
+  h3 {
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 36px;
+    color: #1f1f1f;
+  }
+}
+.status {
+  grid-area: S;
+}
+
+.products {
+  grid-area: P;
+}
+
+.recent {
+  grid-area: RA;
+}
+
+.support {
+  grid-area: SR;
+}
+.button {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 7.19783px;
+  gap: 7.2px;
+
+  width: 303px;
+  height: 66px;
+  left: 753px;
+  top: 828px;
+
+  background: #19219a;
+  background: color(display-p3 0.106 0.129 0.58);
+  border-radius: 17.9946px;
+
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+
+  color: #ffffff;
+  color: color(display-p3 1 1 1);
+
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+
+  cursor: pointer;
+  transition: 0.2s background-color;
+
+  &:hover {
+    background-color: var(--action-primary);
+    color: var(--blue-primary);
+  }
+
+  &:active {
+    scale: 0.95;
+  }
+}
