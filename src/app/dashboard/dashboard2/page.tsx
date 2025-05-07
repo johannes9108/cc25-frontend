@@ -8,12 +8,20 @@ export default function dashboard2() {
   return (
     <div className={styles.container}>
       <h1>Welcome {name} to your Dashboard</h1>
-      <h3>Manage your API´s, products and website content easily.</h3>
+      <h3>Manage your APIs, products and website content easily.</h3>
       <div className={styles.grid}>
-        <div className={styles.dash + " " + styles.status}></div>
-        <div className={styles.dash + " " + styles.products}></div>
-        <div className={styles.dash + " " + styles.recent}></div>
-        <div className={styles.dash + " " + styles.support}></div>
+        <div className={styles.dash + " " + styles.status}>
+          <h3>API Status</h3>
+        </div>
+        <div className={styles.dash + " " + styles.products}>
+          <h3>Number of Products</h3>
+        </div>
+        <div className={styles.dash + " " + styles.recent}>
+          <h3>Recent Activity</h3>
+        </div>
+        <div className={styles.dash + " " + styles.support}>
+          <h3>Support Replies</h3>
+        </div>
       </div>
       <button className={styles.button}>Go to your API settings</button>
     </div>
