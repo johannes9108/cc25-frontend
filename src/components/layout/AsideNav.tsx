@@ -12,6 +12,9 @@ export default function AsideNav() {
       <Link href="/dashboard/api">
         <li key="api">API</li>
       </Link>
+      <Link href="/dashboard/products">
+        <li key="products">Products</li>
+      </Link>
       <Link href="/dashboard/preview">
         <li key="preview">Preview</li>
       </Link>
