@@ -1,12 +1,20 @@
-import React from "react";
-import { FinishedAPIpreviewContainer } from "./yourPreviewTesting/finishedAPIpreview/finishedAPIpreviewContainer";
+"use client";
+import React, { useRef, useState } from "react";
+import { PreviewContainer, HandleSubmit } from "@/components/preview/PreviewContainer";
 
-const Yourpreview = () => {
+export default function FinishedAPIpreviewContainer() {
+  const [apiString, setApiString] = useState("");
+  const previewRef = useRef<HandleSubmit>(null);
+
+  const handleShowPreview = () => {
+    if (previewRef.current) {
+      previewRef.current.showPreview();
+    }
+  };
+
   return (
-    <main className="dashboard-main">
-      <FinishedAPIpreviewContainer />
-    </main>
+    <>
+      <PreviewContainer API={apiString} ref={previewRef} />
+    </>
   );
-};
-
-export default Yourpreview;
+}
