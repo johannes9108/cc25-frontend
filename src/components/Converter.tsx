@@ -3,9 +3,10 @@
 import { useState, useMemo } from "react";
 import { JsonViewer } from "./JsonView";
 import { KeyList } from "./KeyList";
-import { useChosenKeysStore } from "@/lib/store";
+import { useChosenKeysStore, useShowPreviewStore } from "@/lib/store";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
+import styles from "../app/dashboard/api/api.module.css"
 
 interface ConverterProps {
   data: object[];
@@ -13,7 +14,8 @@ interface ConverterProps {
 
 export const Converter = ({ data }: ConverterProps) => {
   const { chosenKeys, setChosenKeys } = useChosenKeysStore();
-  const [saved, setSaved] = useState(false);
+  let showPreview = useShowPreviewStore((state) => state.showPreview);
+  const setShowPreview = useShowPreviewStore((state)=> state.setShowPreview);
 
   const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(data), [data]);
 
@@ -33,16 +35,23 @@ export const Converter = ({ data }: ConverterProps) => {
   };
 
   return (
-    <div className="convert-container">
-      <ul className="list bg-base-100 rounded-box shadow-md">
+    <>
+    <div className={styles.covertedKeys}>
+      <ul className={styles.keyList}>
         {keyValuePairs.map((item, index) => (
           <KeyList key={index} keyName={item.key} index={index} onToggle={handleToggle} />
         ))}
       </ul>
-      <button className="btn btn-soft btn-accent mt-4" onClick={() => setSaved((prev) => !prev)}>
-        Submit
-      </button>
-      {saved && <JsonViewer json={filteredData} />}
+
+      
+      
+      
+      { showPreview === true && <JsonViewer json={filteredData} />}
+    
     </div>
+
+    
+    </>
+    
   );
 };
