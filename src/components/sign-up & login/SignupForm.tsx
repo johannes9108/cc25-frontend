@@ -1,9 +1,9 @@
 "use client";
 
-import "../app/globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import styles from "./signup-login.module.css";
 
 interface SignupFormInput {
   email: string;
@@ -40,39 +40,11 @@ export default function SignupForm({ clicked }: any) {
   };
 
   return (
-    <div className={clicked ? `signup-container register` : `signup-container`}>
-      <h2>Sign Up</h2>
+    <div className={clicked ? `${styles.signupContainer} ${styles.register}` : `${styles.signupContainer}`}>
+      <h2 className={`${styles.header} ${styles.signup}`}>Create your account</h2>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <fieldset>
-          <label className="input validator">
-            <svg
-              className="h-[1em] opacity-50"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-            >
-              <g
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                strokeWidth="2.5"
-                fill="none"
-                stroke="currentColor"
-              >
-                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-              </g>
-            </svg>
-            <input
-              type="email"
-              placeholder="mail@site.com"
-              required
-              {...register("email", { required: true })}
-              disabled={clicked ? false : true}
-            />
-          </label>
-          <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
-        </fieldset>
-
-        <fieldset>
+      <fieldset>
+        <p className={styles.inputLabel}>Business name</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -92,7 +64,7 @@ export default function SignupForm({ clicked }: any) {
             </svg>
             <input
               type="text"
-              placeholder="Bussiness name"
+              placeholder="Type your business name"
               required
               {...register("bussinessName", { required: true })}
               disabled={clicked ? false : true}
@@ -100,8 +72,39 @@ export default function SignupForm({ clicked }: any) {
           </label>
           <p className="validator-hint hidden">Must be more than 4 characters</p>
         </fieldset>
+        
+        <fieldset>
+          <p className={styles.inputLabel}>E-mail</p>
+          <label className="input validator">
+            <svg
+              className="h-[1em] opacity-50"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+            >
+              <g
+                strokeLinejoin="round"
+                strokeLinecap="round"
+                strokeWidth="2.5"
+                fill="none"
+                stroke="currentColor"
+              >
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </g>
+            </svg>
+            <input
+              type="email"
+              placeholder="Type your e-mail"
+              required
+              {...register("email", { required: true })}
+              disabled={clicked ? false : true}
+            />
+          </label>
+          <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
+        </fieldset>
 
         <fieldset>
+        <p className={styles.inputLabel}>Password</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -130,8 +133,9 @@ export default function SignupForm({ clicked }: any) {
               title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
             />
           </label>
+          <p className={`${styles.forgot} ${styles.signup}`}>Must be 8 characters at least</p>
           <p className="validator-hint hidden">
-            Must be more than 8 characters, including
+            Must also include:
             <br />
             At least one number
             <br />
@@ -139,6 +143,8 @@ export default function SignupForm({ clicked }: any) {
             <br />
             At least one uppercase letter
           </p>
+
+          <p className={`${styles.forgot} ${styles.terms}`}><input type="checkbox" /> By creating an account means you agree to the Terms and Conditions, and our Privacy Policy</p>
         </fieldset>
 
         <button type="submit" disabled={clicked ? false : true}>

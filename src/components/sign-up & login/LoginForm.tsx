@@ -1,11 +1,11 @@
 "use client";
 
-import "../app/globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../../context/AuthContext";
 import Cookies from "js-cookie";
+import styles from "./signup-login.module.css";
 
 interface LogInFormInput {
   email: string;
@@ -51,10 +51,12 @@ export default function LoginForm({clicked}: any) {
   };
 
   return (
-    <div className={clicked ? `login-container register`: `login-container`}>
-      <h2>Login</h2>
+    <div className={clicked ? `${styles.loginContainer} ${styles.register}`: `${styles.loginContainer}`}>
+      <h2 className={styles.header}>Welcome back!</h2>
+      <p className={styles.loginMsg}>Access your dashboard to stay connected and in control.</p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
+          <p className={styles.inputLabel}>E-mail</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -74,7 +76,7 @@ export default function LoginForm({clicked}: any) {
             </svg>
             <input
               type="email"
-              placeholder="mail@site.com"
+              placeholder="Type your e-mail"
               required
               {...register("email", { required: true })}
               disabled={clicked ? true : false}
@@ -84,6 +86,7 @@ export default function LoginForm({clicked}: any) {
         </fieldset>
 
         <fieldset>
+        <p className={styles.inputLabel}>Password</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -104,11 +107,12 @@ export default function LoginForm({clicked}: any) {
             <input
               type="password"
               required
-              placeholder="Password"
+              placeholder="Type your password"
               {...register("password", { required: true })}
               disabled={clicked ? true : false}
             />
           </label>
+          <p className={styles.forgot}>Forgot password?</p>
           <p className="validator-hint hidden">
             Must be more than 8 characters, including
             <br />
@@ -122,12 +126,6 @@ export default function LoginForm({clicked}: any) {
 
         <button type="submit" disabled={clicked ? true : false}>Submit</button>
       </form>
-{/*       <p className="signup-login-redirect">
-        Not registered?{" "}
-        <Link href="/sign-up" className="underline">
-          Click here
-        </Link>
-      </p> */}
     </div>
   );
 }
