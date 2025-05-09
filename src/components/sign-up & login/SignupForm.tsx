@@ -46,22 +46,10 @@ export default function SignupForm({ clicked }: any) {
       <fieldset>
         <p className={styles.inputLabel}>Business name</p>
           <label className="input validator">
-            <svg
-              className="h-[1em] opacity-50"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-            >
-              <g
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                strokeWidth="2.5"
-                fill="none"
-                stroke="currentColor"
-              >
-                <path d="M16 8a4 4 0 0 1-8 0"></path>
-                <path d="M12 12v6"></path>
-              </g>
-            </svg>
+
+          <svg className="h-[1em] opacity-50"
+               fill="#000000" viewBox="-2 0 16 16" id="company-16px" xmlns="http://www.w3.org/2000/svg"><g stroke-width="0"></g><g stroke-linecap="round" stroke-linejoin="round"></g><g> <path id="Path_133" data-name="Path 133" d="M323.5-192h-9a1.5,1.5,0,0,0-1.5,1.5V-176h12v-14.5A1.5,1.5,0,0,0,323.5-192ZM318-177v-3h2v3Zm6,0h-3v-3.5a.5.5,0,0,0-.5-.5h-3a.5.5,0,0,0-.5.5v3.5h-3v-13.5a.5.5,0,0,1,.5-.5h9a.5.5,0,0,1,.5.5Zm-8-12h2v2h-2Zm4,0h2v2h-2Zm-4,4h2v2h-2Zm4,0h2v2h-2Z" transform="translate(-313 192)"></path> </g>
+          </svg>
             <input
               type="text"
               placeholder="Type your business name"
