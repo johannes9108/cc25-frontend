@@ -124,7 +124,7 @@ export default function LoginForm({clicked}: any) {
           </p>
         </fieldset>
 
-        <button type="submit" disabled={clicked ? true : false}>Submit</button>
+        <button type="submit" disabled={clicked ? true : false}>Sign In</button>
       </form>
     </div>
   );
