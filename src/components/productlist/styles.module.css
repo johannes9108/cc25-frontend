@@ -7,7 +7,9 @@
 }
 
 .container {
-  max-width: 1500px;
+  max-width: 100%;
+  overflow-x: auto;
+  display: block;
   height: 70vh;
   overflow-y: scroll;
   overflow-x: scroll;
@@ -23,6 +25,8 @@
 
 .row {
   display: flex;
+  width: 100%;
+  flex-wrap: nowrap;
   align-items: center;
   border-bottom: 1px solid #ddd;
   padding: 8px 0;
@@ -36,14 +40,26 @@
 .header {
   font-weight: bold;
   color: var(--off-black);
+  text-align: center;
 }
 
 .cell {
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 150px;
   text-align: center;
+  padding: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-right: 1px solid #eee;
 }
+
+.cellImage    { width: 70px; }
+.cellId       { width: 60px; }
+.cellTitle    { width: 150px; }
+.cellDesc     { width: 250px; }
+.cellAmount   { width: 80px; }
+.cellDiscount { width: 100px; }
+.cellSku      { width: 200px; }
+.cellAdd      { width: 60px; }
 
 .image {
   display: flex;
