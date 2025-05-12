@@ -1,10 +1,62 @@
 "use client";
 
-import { useState } from "react";
+import { use, useEffect, useState } from "react";
 import styles from "./styles.module.css";
+import { useRouter } from "next/navigation";
+import { useOriginalAPIStore, useAPIKeyStore } from "@/lib/store";
+
+interface Api {
+  id: string;
+  items: {}[];
+}
 
 export default function dashboard2() {
-  const [name, setName] = useState("Nextract");
+  const [name, setName] = useState<string>("Nextract");
+  const [apiList, setApiList] = useState<Api[]>([]);
+
+  let APIKey = useAPIKeyStore((state) => state.key);
+
+  const setApi = useOriginalAPIStore((state) => state.setApi);
+  const setAPIkey = useAPIKeyStore((state) => state.setKey);
+
+  const router = useRouter();
+
+  useEffect(() => {
+    setAPIkey("");
+    setApi("");
+    fetch("http://localhost:3000/dashboard/users/finishedapis", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        //Ta bord denna
+        userId: "5ba117b6-9b93-4c3d-a949-b158124d57cc",
+      }),
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `Server responded with error: ${response.status} ${response.statusText}`
+          );
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setApiList(data);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        setApiList([]);
+      });
+  }, []);
+
+  const handleClick = (apiUrl: any) => {
+    setApi(apiUrl.originalApi.apiUrl);
+    setAPIkey("test");
+
+    router.push("/dashboard/api?preset=true");
+  };
 
   return (
     <div className={styles.container}>
@@ -19,6 +71,21 @@ export default function dashboard2() {
         </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Recent Activity</h3>
+          <ul>
+            {Array.isArray(apiList) &&
+              apiList.map((item, index) => {
+                return (
+                  <li key={item.id}>
+                    <button
+                      onClick={() => {
+                        handleClick(item);
+                      }}
+                      className={styles.button}
+                    >{`Api number: ${index + 1}`}</button>
+                  </li>
+                );
+              })}
+          </ul>
         </div>
         <div className={styles.dash + " " + styles.support}>
           <h3>Support Replies</h3>

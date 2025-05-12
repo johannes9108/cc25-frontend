@@ -18,7 +18,11 @@ export default function Settings() {
         <div className={styles.div}>
           <h2 className={styles.h2}>Profile</h2>
           <div className={styles.change}>
-            <input className={styles.input + " " + styles.name} type="text" value={name} />
+            <input
+              className={styles.input + " " + styles.name}
+              type="text"
+              value={name}
+            />
             <button>Change</button>
           </div>
           <input className={styles.input} type="text" placeholder="" />
@@ -31,7 +35,6 @@ export default function Settings() {
             <input type="checkbox" />
           </div>
         </div>
-
       </div>
       <button className={styles.button}>Save settings</button>
     </div>

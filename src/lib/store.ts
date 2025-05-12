@@ -3,6 +3,18 @@ import { create } from "zustand";
 export interface APIState {
   api: string;
   setApi: (newApi: string) => void;
+  clearApi: () => void;
+}
+export interface OriginalAPIState {
+  originalAPI: string;
+  setApi: (newApi: string) => void;
+  clearApi: () => void;
+}
+
+export interface APIKey {
+  key: string;
+  setKey: (newKey: string) => void;
+  clearKey: () => void;
 }
 
 export interface DataState {
@@ -25,7 +37,7 @@ export interface FilteredJsonDataState {
   setFilteredJsonData: (newFilteredJsonData: object[]) => void;
 }
 
-export interface PreviewState{
+export interface PreviewState {
   showPreview: boolean;
   setShowPreview: () => void;
 }
@@ -33,6 +45,19 @@ export interface PreviewState{
 export const useAPIStore = create<APIState>()((set) => ({
   api: "",
   setApi: (newApi: string) => set(() => ({ api: newApi })),
+  clearApi: () => set(() => ({ api: "" })),
+}));
+
+export const useOriginalAPIStore = create<OriginalAPIState>()((set) => ({
+  originalAPI: "",
+  setApi: (newApi: string) => set(() => ({ originalAPI: newApi })),
+  clearApi: () => set(() => ({ originalAPI: "" })),
+}));
+
+export const useAPIKeyStore = create<APIKey>()((set) => ({
+  key: "",
+  setKey: (newKey: string) => set(() => ({ key: newKey })),
+  clearKey: () => set(() => ({ key: "" })),
 }));
 
 export const useDataStore = create<DataState>()((set) => ({
@@ -47,16 +72,19 @@ export const useAllDataStore = create<AllDataState>()((set) => ({
 
 export const useChosenKeysStore = create<ChosenKeysState>()((set) => ({
   chosenKeys: [],
-  setChosenKeys: (newChosenKeys: string[]) => set(() => ({ chosenKeys: newChosenKeys })),
+  setChosenKeys: (newChosenKeys: string[]) =>
+    set(() => ({ chosenKeys: newChosenKeys })),
 }));
 
-export const useFilteredJsonDataStore = create<FilteredJsonDataState>()((set) => ({
-  filteredJsonData: [],
-  setFilteredJsonData: (newFilteredJsonData: object[]) =>
-    set(() => ({ filteredJsonData: newFilteredJsonData })),
-}));
+export const useFilteredJsonDataStore = create<FilteredJsonDataState>()(
+  (set) => ({
+    filteredJsonData: [],
+    setFilteredJsonData: (newFilteredJsonData: object[]) =>
+      set(() => ({ filteredJsonData: newFilteredJsonData })),
+  })
+);
 
 export const useShowPreviewStore = create<PreviewState>()((set) => ({
   showPreview: false,
-  setShowPreview: () => set((state) => ({showPreview: !state.showPreview}))
+  setShowPreview: () => set((state) => ({ showPreview: !state.showPreview })),
 }));

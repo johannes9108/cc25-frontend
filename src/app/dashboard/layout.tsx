@@ -1,6 +1,8 @@
+"use client";
+export const dynamic = "force-dynamic";
+
 import AsideNav from "@/components/layout/AsideNav";
 import Header from "@/components/layout/Header";
-
 
 export default function dashboardLayout({
   children,
