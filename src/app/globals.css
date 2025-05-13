@@ -23,23 +23,6 @@ body {
   color: var(--off-black);
 }
 
-header {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 0.5px solid var(--off-black);
-  h3 {
-    font-size: x-large;
-  }
-
-  svg {
-    height: 56px;
-    border: 2px solid var(--off-white);
-    border-radius: 50%;
-  }
-}
-
 .aside-nav {
   align-self: flex-start;
   position: sticky;

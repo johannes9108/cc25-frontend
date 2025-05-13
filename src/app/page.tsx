@@ -1,10 +1,11 @@
 "use client"
+import LandingPage from "../components/LandingPage/LandingPage"
 
-
-
-export default function LandingPage() {
+export default function LandingPageDisplay() {
 
   return (
-    <><h1>Home</h1></>
+    <>
+      <LandingPage />
+    </>
   );
 }
