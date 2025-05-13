@@ -22,7 +22,7 @@ export default function AsideNav() {
     <Image className="NextLogo" src={logo} alt="Nextract logo"/>
       
       <Link href="/dashboard">
-        <li key="dashboard"><MdOutlineSpaceDashboard style={{fontSize:"25px"}}/><p>dashboard</p></li>
+        <li key="dashboard"><MdOutlineSpaceDashboard style={{fontSize:"25px"}}/><p>Dashboard</p></li>
       </Link>
       <Link href="/dashboard/api">
         <li key="api"><FaKey style={{fontSize:"25px"}}/><p>API</p></li>
