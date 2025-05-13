@@ -5,6 +5,7 @@ import { Converter } from "@/components/Converter";
 import { JsonViewer } from "@/components/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
+import ApiPreviewModal from "@/components/ApiPreviewModal/ApiPreviewModal";
 import { fetchData } from "@/utils/fetchData";
 import Cookies from "js-cookie";
 import FileUpload from "@/components/FileUpload";
@@ -19,6 +20,7 @@ type ParsedObject = Record<string, any>;
 
 export default function Api() {
   const [toggleJson, setToggleJson] = useState(false);
+  const [showModal, setShowModal] = useState(false);
 
   //#region states
   let api = useAPIStore((state) => state.api);
@@ -64,6 +66,8 @@ export default function Api() {
     }
     return result;
   }
+
+ 
 
   async function saveData() {
     const savedData = parseFlatArray(filteredData);
