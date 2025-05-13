@@ -1,5 +1,5 @@
 import { create } from "zustand";
-
+// States för att kunna uppdatera // Simon
 export interface APIState {
   api: string;
   setApi: (newApi: string) => void;
@@ -17,6 +17,12 @@ export interface APIKey {
   clearKey: () => void;
 }
 
+export interface APIid {
+  id: string;
+  setId: (newId: string) => void;
+  clearId: () => void;
+}
+////////////////////////////////
 export interface DataState {
   data: object[];
   setData: (newData: object[]) => void;
@@ -30,6 +36,7 @@ export interface AllDataState {
 export interface ChosenKeysState {
   chosenKeys: string[];
   setChosenKeys: (newChosenKeys: string[]) => void;
+  resetChosenKeys: () => void;
 }
 
 export interface FilteredJsonDataState {
@@ -59,7 +66,11 @@ export const useAPIKeyStore = create<APIKey>()((set) => ({
   setKey: (newKey: string) => set(() => ({ key: newKey })),
   clearKey: () => set(() => ({ key: "" })),
 }));
-
+export const useApiIdStore = create<APIid>()((set) => ({
+  id: "",
+  setId: (newId: string) => set(() => ({ id: newId })),
+  clearId: () => set(() => ({ id: "" })),
+}));
 export const useDataStore = create<DataState>()((set) => ({
   data: [],
   setData: (newData: object[]) => set(() => ({ data: newData })),
@@ -74,6 +85,7 @@ export const useChosenKeysStore = create<ChosenKeysState>()((set) => ({
   chosenKeys: [],
   setChosenKeys: (newChosenKeys: string[]) =>
     set(() => ({ chosenKeys: newChosenKeys })),
+  resetChosenKeys: () => set(() => ({ chosenKeys: [] })),
 }));
 
 export const useFilteredJsonDataStore = create<FilteredJsonDataState>()(

@@ -3,7 +3,12 @@
 import { use, useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
-import { useOriginalAPIStore, useAPIKeyStore } from "@/lib/store";
+import {
+  useOriginalAPIStore,
+  useAPIKeyStore,
+  useApiIdStore,
+} from "@/lib/store";
+import { set } from "react-hook-form";
 
 interface Api {
   id: string;
@@ -16,6 +21,7 @@ export default function dashboard2() {
 
   let APIKey = useAPIKeyStore((state) => state.key);
 
+  const setApiId = useApiIdStore((state) => state.setId);
   const setApi = useOriginalAPIStore((state) => state.setApi);
   const setAPIkey = useAPIKeyStore((state) => state.setKey);
 
@@ -30,7 +36,7 @@ export default function dashboard2() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        //Ta bord denna
+        //Ta bord denna och lägg till dynamiskt
         userId: "5ba117b6-9b93-4c3d-a949-b158124d57cc",
       }),
     })
@@ -53,8 +59,9 @@ export default function dashboard2() {
 
   const handleClick = (apiUrl: any) => {
     setApi(apiUrl.originalApi.apiUrl);
-    setAPIkey("test");
-
+    //Utrymme för apiKey
+    setAPIkey("Test");
+    setApiId(apiUrl.id);
     router.push("/dashboard/api?preset=true");
   };
 

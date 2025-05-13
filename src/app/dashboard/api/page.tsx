@@ -8,6 +8,7 @@ import {
   useShowPreviewStore,
   useAPIKeyStore,
   useOriginalAPIStore,
+  useApiIdStore,
 } from "@/lib/store";
 import { Converter } from "@/components/Converter";
 import { JsonViewer } from "@/components/JsonView";
@@ -18,6 +19,7 @@ import Cookies from "js-cookie";
 import FileUpload from "@/components/FileUpload";
 import styles from "./api.module.css";
 import { useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type FilteredData = {
   key: string;
@@ -29,9 +31,12 @@ type ParsedObject = Record<string, any>;
 export default function Api() {
   const [toggleJson, setToggleJson] = useState(false);
   const [apiKey, setApiKey] = useState<string>("");
+  const [isUpdateMode, setIsUpdateMode] = useState<boolean>(false);
 
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
+
+  const router = useRouter();
 
   //#region states
   let api = useAPIStore((state) => state.api);
@@ -41,6 +46,7 @@ export default function Api() {
   let chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
   let showPreview = useShowPreviewStore((state) => state.showPreview);
   let originalApi = useOriginalAPIStore((state) => state.originalAPI);
+  let APIId = useApiIdStore((state) => state.id);
 
   //#endregion
   //#region setStates
@@ -50,12 +56,15 @@ export default function Api() {
   const setShowPreview = useShowPreviewStore((state) => state.setShowPreview);
   const setAPIkey = useAPIKeyStore((state) => state.setKey);
   const setOriginalApi = useOriginalAPIStore((state) => state.setApi);
+  const setAPIId = useApiIdStore((state) => state.setId);
 
   //#endregion
   //#region clearStates
   const clearApi = useAPIStore((state) => state.clearApi);
   const clearKey = useAPIKeyStore((state) => state.clearKey);
   const clearOriginalApi = useOriginalAPIStore((state) => state.clearApi);
+  const clearAPIId = useApiIdStore((state) => state.clearId);
+  const resetChosenKeys = useChosenKeysStore((state) => state.resetChosenKeys);
   //#endregion
 
   const keyValuePairs = useMemo<KeyValuePair[]>(
@@ -122,17 +131,50 @@ export default function Api() {
     }
   }
 
+  async function updateApi() {
+    const updatedData = parseFlatArray(filteredData);
+
+    try {
+      const updatedAPI = await fetch(
+        "http://localhost:3000/dashboard/users/update-api",
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            items: updatedData,
+            APIId: APIId,
+          }),
+        }
+      );
+      const result = await updatedAPI.json();
+      console.log("Updated result:", result);
+    } catch (error) {
+      console.error("Error updating API:", error);
+    }
+    router.push("/dashboard");
+  }
+
   useEffect(() => {
     if (preset === "true" && originalApi) {
       fetchData(originalApi, "/1", setData);
       fetchData(originalApi, "", setAllData);
+      setIsUpdateMode(true);
       // eslint-disable-next-line react-hooks/exhaustive-deps
     } else {
       clearOriginalApi();
       clearKey();
+      clearAPIId();
       data.length = 0;
+      setIsUpdateMode(false);
     }
   }, [api]);
+  useEffect(() => {
+    if (isUpdateMode) {
+      resetChosenKeys(); // Reset chosen keys when in update mode
+    }
+  }, [isUpdateMode, resetChosenKeys]);
 
   // TODO: State-variabel med user-id osv som ändras när man loggar in
   // TODO: Be användare att döpa API:n
@@ -208,15 +250,28 @@ export default function Api() {
         )}
       </div>
       <div>
-        <button
-          className={styles.buttonConnect}
-          onClick={() => setShowPreview()}
-        >
-          Preview
-        </button>
-        <button className={styles.buttonSave} onClick={saveData}>
-          Save
-        </button>
+        {originalApi ? (
+          <>
+            <button onClick={updateApi} className={styles.buttonConnect}>
+              Update
+            </button>{" "}
+            <button className={styles.buttonSave}>Cancel</button>
+          </>
+        ) : (
+          <>
+            <button
+              className={styles.buttonConnect}
+              onClick={() => {
+                setShowPreview();
+              }}
+            >
+              Preview
+            </button>
+            <button className={styles.buttonSave} onClick={saveData}>
+              Save
+            </button>
+          </>
+        )}
       </div>
     </div>
   );
