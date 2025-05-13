@@ -100,8 +100,6 @@ export default function Api() {
     return result;
   }
 
- 
-
   async function saveData() {
     const savedData = parseFlatArray(filteredData);
 
@@ -185,22 +183,22 @@ export default function Api() {
     <div className={styles.container}>
       <div className={styles.buttoncontainer}>
         <button
-            className={!toggleJson ? styles.activeLeft: styles.inactive}
-            onClick={() => {
-              setToggleJson((false));
-            }}
-          >
-            Simple view
-          </button>
-          <button
-            className={toggleJson ? styles.activeRight : styles.inactive}
-            onClick={() => {
-              setToggleJson((true));
-            }}
-          >
-            Advanced view
-          </button>
-       </div>
+          className={!toggleJson ? styles.activeLeft : styles.inactive}
+          onClick={() => {
+            setToggleJson(false);
+          }}
+        >
+          Simple view
+        </button>
+        <button
+          className={toggleJson ? styles.activeRight : styles.inactive}
+          onClick={() => {
+            setToggleJson(true);
+          }}
+        >
+          Advanced view
+        </button>
+      </div>
 
       <div className={styles.inputContanier}>
         <label>URL</label>
@@ -252,7 +250,7 @@ export default function Api() {
           <Converter data={data} />
         )}
       </div>
-      <div>
+      <div className={styles.saveConnectButtonContainer}>
         {originalApi ? (
           <>
             <button onClick={updateApi} className={styles.buttonConnect}>
