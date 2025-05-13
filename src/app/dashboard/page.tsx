@@ -9,6 +9,7 @@ import {
   useApiIdStore,
 } from "@/lib/store";
 import { set } from "react-hook-form";
+import Cookies from "js-cookie";
 
 interface Api {
   id: string;
@@ -18,6 +19,8 @@ interface Api {
 export default function dashboard2() {
   const [name, setName] = useState<string>("Nextract");
   const [apiList, setApiList] = useState<Api[]>([]);
+
+  const userId = Cookies.get("userData");
 
   let APIKey = useAPIKeyStore((state) => state.key);
 
@@ -37,7 +40,7 @@ export default function dashboard2() {
       },
       body: JSON.stringify({
         //Ta bord denna och lägg till dynamiskt
-        userId: "5ba117b6-9b93-4c3d-a949-b158124d57cc",
+        userId: JSON.parse(userId!).id,
       }),
     })
       .then((response) => {
