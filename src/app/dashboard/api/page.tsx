@@ -98,7 +98,7 @@ export default function Api() {
     <div className={styles.container}>
        <div className={styles.buttoncontainer}>
         <button
-            className={!toggleJson ? styles.active : styles.inactive}
+            className={!toggleJson ? styles.activeLeft: styles.inactive}
             onClick={() => {
               setToggleJson((false));
             }}
@@ -106,7 +106,7 @@ export default function Api() {
             Simple view
           </button>
           <button
-            className={toggleJson ? styles.active : styles.inactive}
+            className={toggleJson ? styles.activeRight : styles.inactive}
             onClick={() => {
               setToggleJson((true));
             }}
@@ -165,7 +165,7 @@ export default function Api() {
         )}
         
       </div>
-      <div>
+      <div className={styles.saveConnectButtonContainer}>
       <button className={styles.buttonConnect} onClick={() => setShowPreview()}>
       Preview
     </button>
