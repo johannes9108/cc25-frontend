@@ -2,7 +2,6 @@
 
 .container {
   width: 100%;
-  height: 950px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -15,20 +14,34 @@
   width: 700px;
   margin-bottom: 50px;
   border: #4b4b4b 2px solid;
-  border-radius: 25px;
+  border-radius: 10px;
+  height: 50px;
+  overflow: hidden;
 }
 
-.active {
+
+.activeRight {
   background-color: #4b4b4b;
   width: 100%;
-  border-radius: 10px;
-
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 31px;
   color: #fcfcfd;
+  font-family: 'Manrope';
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 31px;
+  margin: 0;
+  padding: 0;
+}
+
+.activeLeft {
+  background-color: #4b4b4b;
+  width: 100%;
+  color: #fcfcfd;
+  font-family: 'Manrope';
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 31px;
+  margin: 0;
+  padding: 0;
 }
 
 .inactive {
@@ -37,7 +50,7 @@
   font-family: "Manrope";
   font-style: normal;
   font-weight: 500;
-  font-size: 22px;
+  font-size: 17px;
   line-height: 31px;
   color: black;
 }
@@ -137,14 +150,15 @@
 /* Key selection */
 .keyContainer {
   width: 1000px;
-  height: 925px;
+  height: 400px;
   margin-top: 24px;
-  padding: 10px 30px 10px 30px;
-
-  border: solid 0.5px #c4c4c4;
+  padding: 10px 30px;
+  border: 0.5px solid #C4C4C4;
   border-radius: 8px;
-
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .keyList {
@@ -153,13 +167,10 @@
 }
 
 .keyListItem {
-  height: 50px;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 70px 100px 130px 40px;
   align-items: center;
-  font-size: 15px;
-  padding: 0 10px;
-  border-bottom: 1px solid #ddd;
+  gap: 200px;
 }
 
 .keyListItem > select {
@@ -207,12 +218,27 @@
   margin-bottom: 0.5rem;
 }
 
-.buttonSave {
-  color: red;
+.saveConnectButtonContainer{
+  display: flex;
+  margin-top: 20px;
+  flex-direction: row;
+  gap: 20px;
 }
 
-.buttonConnect {
-  color: green;
+.buttonSave{
+  background-color: #1B2194;
+  color: #FFFFFF;
+  width: 200px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.buttonConnect{
+  background-color: #1B2194;
+  color: #FFFFFF;
+  width: 200px;
+  height: 40px;
+  border-radius: 10px;
 }
 
 .keyButton {

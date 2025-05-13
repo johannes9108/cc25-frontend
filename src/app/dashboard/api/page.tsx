@@ -14,6 +14,7 @@ import { Converter } from "@/components/Converter";
 import { JsonViewer } from "@/components/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
+import ApiPreviewModal from "@/components/ApiPreviewModal/ApiPreviewModal";
 import { fetchData } from "@/utils/fetchData";
 import Cookies from "js-cookie";
 import FileUpload from "@/components/FileUpload";
@@ -99,6 +100,8 @@ export default function Api() {
     return result;
   }
 
+ 
+
   async function saveData() {
     const savedData = parseFlatArray(filteredData);
 
@@ -182,22 +185,22 @@ export default function Api() {
     <div className={styles.container}>
       <div className={styles.buttoncontainer}>
         <button
-          className={!toggleJson ? styles.active : styles.inactive}
-          onClick={() => {
-            setToggleJson(false);
-          }}
-        >
-          Simple view
-        </button>
-        <button
-          className={toggleJson ? styles.active : styles.inactive}
-          onClick={() => {
-            setToggleJson(true);
-          }}
-        >
-          Advanced view
-        </button>
-      </div>
+            className={!toggleJson ? styles.activeLeft: styles.inactive}
+            onClick={() => {
+              setToggleJson((false));
+            }}
+          >
+            Simple view
+          </button>
+          <button
+            className={toggleJson ? styles.activeRight : styles.inactive}
+            onClick={() => {
+              setToggleJson((true));
+            }}
+          >
+            Advanced view
+          </button>
+       </div>
 
       <div className={styles.inputContanier}>
         <label>URL</label>
