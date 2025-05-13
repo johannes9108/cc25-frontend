@@ -1,6 +1,7 @@
 "use client";
 import "../../app/globals.css";
 import Link from "next/link";
+import { LogoutBtn } from "../LogoutButton/logoutBtn";
 
 export default function AsideNav() {
   return (
@@ -21,6 +22,7 @@ export default function AsideNav() {
       <Link href="/dashboard/settings">
         <li key="settings">Settings</li>
       </Link>
+      <LogoutBtn />
     </ul>
   );
 }

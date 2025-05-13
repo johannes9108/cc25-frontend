@@ -25,6 +25,11 @@ export interface FilteredJsonDataState {
   setFilteredJsonData: (newFilteredJsonData: object[]) => void;
 }
 
+export interface PreviewState{
+  showPreview: boolean;
+  setShowPreview: () => void;
+}
+
 export const useAPIStore = create<APIState>()((set) => ({
   api: "",
   setApi: (newApi: string) => set(() => ({ api: newApi })),
@@ -49,4 +54,9 @@ export const useFilteredJsonDataStore = create<FilteredJsonDataState>()((set) =>
   filteredJsonData: [],
   setFilteredJsonData: (newFilteredJsonData: object[]) =>
     set(() => ({ filteredJsonData: newFilteredJsonData })),
+}));
+
+export const useShowPreviewStore = create<PreviewState>()((set) => ({
+  showPreview: false,
+  setShowPreview: () => set((state) => ({showPreview: !state.showPreview}))
 }));

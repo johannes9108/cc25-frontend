@@ -1,12 +1,14 @@
 "use client";
 import { useState, useMemo } from "react";
-import { useAPIStore, useDataStore, useAllDataStore, useChosenKeysStore } from "@/lib/store";
+import { useAPIStore, useDataStore, useAllDataStore, useChosenKeysStore, useShowPreviewStore } from "@/lib/store";
 import { Converter } from "@/components/Converter";
 import { JsonViewer } from "@/components/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
 import { fetchData } from "@/utils/fetchData";
 import Cookies from "js-cookie";
+import FileUpload from "@/components/FileUpload";
+import styles from "./api.module.css"
 
 type FilteredData = {
   key: string;
@@ -23,12 +25,14 @@ export default function Api() {
   let data = useDataStore((state) => state.data);
   let allData = useAllDataStore((state) => state.allData);
   let chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
+  let showPreview = useShowPreviewStore((state) => state.showPreview);
 
   //#endregion
   //#region setStates
   const setApi = useAPIStore((state) => state.setApi);
   const setData = useDataStore((state) => state.setData);
   const setAllData = useAllDataStore((state) => state.setAllData);
+  const setShowPreview = useShowPreviewStore((state)=> state.setShowPreview);
 
   //#endregion
 
@@ -91,45 +95,81 @@ export default function Api() {
   // TODO: State-variabel med user-id osv som ändras när man loggar in
   // TODO: Be användare att döpa API:n
   return (
-    <div className="api-container">
-      <label>Enter API here:</label>
-      <input
-        type="text"
-        name="api"
-        id="api"
-        className="api-page-input"
-        value={api}
-        onChange={(event) => setApi(event.target.value)}
-      />
+    <div className={styles.container}>
+       <div className={styles.buttoncontainer}>
+        <button
+            className={!toggleJson ? styles.active : styles.inactive}
+            onClick={() => {
+              setToggleJson((false));
+            }}
+          >
+            Simple view
+          </button>
+          <button
+            className={toggleJson ? styles.active : styles.inactive}
+            onClick={() => {
+              setToggleJson((true));
+            }}
+          >
+            Advanced view
+          </button>
+       </div>
 
-      <div className="api-buttons">
-        <button
-          className="btn btn-soft btn-accent"
-          onClick={() => {
-            fetchData(api, "/1", setData);
-            fetchData(api, "", setAllData);
-          }}
-        >
-          Submit
-        </button>
-        <button
-          className="btn btn-soft btn-accent"
-          onClick={() => {
-            setToggleJson((prev) => !prev);
-          }}
-        >
-          Change view
-        </button>
-      </div>
-      <div className="content">
+       
+      <div className={styles.inputContanier}>
+        <label>URL</label>
+        
+        <div className={styles.urlInput}>
+          <input
+              type="text"
+              name="api"
+              id="api"
+              placeholder="API URL"
+              className={styles.apiInput}
+              value={api}
+              onChange={(event) => setApi(event.target.value)}
+            />
+            <div className={styles.file}> 
+              <FileUpload/>
+            </div>
+
+            <button
+              className={styles.submitButton}
+              onClick={() => {
+                fetchData(api, "/1", setData);
+                fetchData(api, "", setAllData);
+              }}
+            >
+              Submit
+            </button>
+        </div>
+
+        <label>API Key</label>
+        <input
+          type="text"
+          name="api-key"
+          placeholder="API KEY"
+          id="api-key"
+          className={styles.apiInput} 
+          />
+        
+    </div>
+
+      <div className={styles.keyContainer}>
         {data.length === 0 ? (
-          <p> </p>
+          <p> Api key list </p>
         ) : toggleJson ? (
           <JsonViewer json={allData} />
         ) : (
           <Converter data={data} />
         )}
-        <button className="btn btn-soft btn-accent" onClick={saveData}>
+        
+      </div>
+      <div>
+      <button className={styles.buttonConnect} onClick={() => setShowPreview()}>
+      Preview
+    </button>
+      <button className={styles.buttonSave} onClick={saveData}>
           Save
         </button>
       </div>

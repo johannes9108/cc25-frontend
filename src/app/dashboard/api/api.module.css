@@ -1,0 +1,229 @@
+
+/* API container */
+
+.container {
+  width: 100%;
+  height: 950px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px;
+
+  
+}
+
+/* View Toggle Buttons */
+.buttoncontainer {
+  display: flex;
+  width: 700px;
+  margin-bottom: 50px;
+  border: #4b4b4b 2px solid;
+  border-radius: 25px;
+}
+
+.active {
+  background-color: #4b4b4b;
+  width: 100%;
+  border-radius: 10px;
+
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+  color: #fcfcfd;
+}
+
+.inactive {
+  width: 100%;
+
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+  color: black;
+}
+
+/* Input Section */
+.inputContanier {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin-top: 4px;
+}
+
+.urlInput{
+  width: 1000px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  column-gap: 20px;
+  
+}
+
+.urlInput .apiInput{
+  flex-grow: 1;
+}
+
+.apiInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid #C4C4C4;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+
+  color: lightblue;
+  font-style: italic;
+  
+}
+
+.submitButton {
+  background-color: #1b2194;
+  
+  height: 40px;
+  width: 140px;
+  padding: 5px;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+
+
+  font-weight: 400;
+
+}
+
+.file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hiddenDefaultInput {
+  display: none;
+}
+
+.iconButton {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #C4C4C4;
+  border-radius: 50%;
+  padding: 5px;
+  box-sizing: border-box;
+}
+
+.error {
+  color: red;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.response {
+  background-color: #f4f4f4;
+  padding: 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}
+
+/* Key selection */
+.keyContainer {
+  width: 1000px;
+  height: 925px;
+  margin-top: 24px;
+  padding: 10px 30px 10px 30px;
+
+  border: solid 0.5px #C4C4C4;
+  border-radius: 8px;
+
+  overflow-y: auto;
+}
+
+.keyList {
+  list-style: none;
+  margin: 0;
+}
+
+.keyListItem {
+  height: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 15px;
+  padding: 0 10px;
+  border-bottom: 1px solid #ddd;
+}
+
+.keyListItem > select{
+  background-color: white;
+  border: solid 0.5px #C4C4C4;
+  color: #1b2194;
+}
+
+.keyListItem p {
+  margin: 0;
+  font-weight: 500;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  appearance: none;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.checkbox:checked {
+  background: #00DCB7;
+}
+
+
+/* API buttons */
+.api-buttons {
+  display: flex;
+  gap: 20px;
+}
+
+/* JSON Viewer */
+.jsonViewerContainer {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  background-color: #f9f9f9;
+  border-radius: 6px;
+  margin-top: 1rem;
+}
+
+.jsonViewerContainer p {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.buttonSave{
+  color: red;
+}
+
+.buttonConnect{
+  color: green;
+}
+
+.keyButton{
+  position: fixed;
+  
+}
