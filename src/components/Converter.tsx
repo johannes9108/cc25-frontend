@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { JsonViewer } from "./JsonView";
 import { KeyList } from "./KeyList";
 import { useChosenKeysStore, useShowPreviewStore } from "@/lib/store";
@@ -16,7 +16,7 @@ interface ConverterProps {
 export const Converter = ({ data }: ConverterProps) => {
   const { chosenKeys, setChosenKeys } = useChosenKeysStore();
   let showPreview = useShowPreviewStore((state) => state.showPreview);
-  const setShowPreview = useShowPreviewStore((state)=> state.setShowPreview);
+  const setShowPreview = useShowPreviewStore((state) => state.setShowPreview);
 
 
   const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(data), [data]);
@@ -32,7 +32,9 @@ export const Converter = ({ data }: ConverterProps) => {
 
   const handleToggle = (key: string) => {
     setChosenKeys(
-      chosenKeys.includes(key) ? chosenKeys.filter((k) => k !== key) : [...chosenKeys, key]
+      chosenKeys.includes(key)
+        ? chosenKeys.filter((k) => k !== key)
+        : [...chosenKeys, key]
     );
   };
 

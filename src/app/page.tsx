@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import LoginForm from "../components/sign-up & login/LoginForm";
 import SignupForm from "../components/sign-up & login/SignupForm";
@@ -13,8 +13,8 @@ export default function Home() {
   const [clicked, setClicked] = useState(false);
 
   const changeView = () => {
-    setClicked(prev => !prev);
-  }
+    setClicked((prev) => !prev);
+  };
 
   return (
     <main className={styles.main}>

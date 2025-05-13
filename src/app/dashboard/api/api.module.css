@@ -1,4 +1,3 @@
-
 /* API container */
 
 .container {
@@ -48,7 +47,7 @@
 .inactive {
   width: 100%;
 
-  font-family: 'Manrope';
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 500;
   font-size: 17px;
@@ -64,16 +63,15 @@
   margin-top: 4px;
 }
 
-.urlInput{
+.urlInput {
   width: 1000px;
   display: flex;
   flex-direction: row;
   align-items: center;
   column-gap: 20px;
-  
 }
 
-.urlInput .apiInput{
+.urlInput .apiInput {
   flex-grow: 1;
 }
 
@@ -81,19 +79,18 @@
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid #C4C4C4;
+  border: 1px solid #c4c4c4;
   border-radius: 8px;
   font-size: 16px;
   outline: none;
 
   color: lightblue;
   font-style: italic;
-  
 }
 
 .submitButton {
   background-color: #1b2194;
-  
+
   height: 40px;
   width: 140px;
   padding: 5px;
@@ -103,9 +100,7 @@
   font-weight: bold;
   cursor: pointer;
 
-
   font-weight: 400;
-
 }
 
 .file {
@@ -132,7 +127,7 @@
 .icon {
   width: 40px;
   height: 40px;
-  border: 1px solid #C4C4C4;
+  border: 1px solid #c4c4c4;
   border-radius: 50%;
   padding: 5px;
   box-sizing: border-box;
@@ -178,9 +173,9 @@
   gap: 200px;
 }
 
-.keyListItem > select{
+.keyListItem > select {
   background-color: white;
-  border: solid 0.5px #C4C4C4;
+  border: solid 0.5px #c4c4c4;
   color: #1b2194;
 }
 
@@ -200,9 +195,8 @@
 }
 
 .checkbox:checked {
-  background: #00DCB7;
+  background: #00dcb7;
 }
-
 
 /* API buttons */
 .api-buttons {
@@ -247,7 +241,6 @@
   border-radius: 10px;
 }
 
-.keyButton{
+.keyButton {
   position: fixed;
-  
 }
