@@ -1,24 +1,32 @@
 "use client";
 
-import "../app/globals.css";
 import { useForm, SubmitHandler } from "react-hook-form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useAuth } from "../../context/AuthContext";
+import Cookies from "js-cookie";
+import styles from "./signup-login.module.css";
 
-interface SignupFormInput {
+interface LogInFormInput {
   email: string;
   password: string;
-  bussinessName: string;
 }
 
-export default function SignupForm({ clicked }: any) {
+export default function LoginForm({clicked}: any) {
+  /* TODO: ta in auth context */
   const router = useRouter();
+  const authContext = useAuth();
 
-  const { register, handleSubmit } = useForm<SignupFormInput>();
-  const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
+  if (!authContext) {
+    throw new Error("AuthContext is missing");
+  }
+
+  const { login } = authContext;
+  const { register, handleSubmit } = useForm<LogInFormInput>();
+  const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`http://localhost:3000/users/register`, {
+      const response = await fetch("http://localhost:3000/dashboard/users/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -26,13 +34,16 @@ export default function SignupForm({ clicked }: any) {
         body: JSON.stringify(data),
       });
 
-      if (response.ok) {
-        const responseData = await response.json();
-        console.log(responseData);
-
-        router.push("/"); // för att redirectas till login
+      if (!response.ok) {
+        alert("Wrong user or password");
+        console.log(response);
       } else {
-        throw new Error("Could not fetch from server");
+        const responseData = await response.json();
+        login(responseData.token, responseData.user);
+        localStorage.setItem("user", responseData.user.email);
+
+        Cookies.set("userData", JSON.stringify(responseData.user));
+        router.push("/dashboard");
       }
     } catch (error) {
       alert(`No connection to server, error: ${error}`);
@@ -40,10 +51,12 @@ export default function SignupForm({ clicked }: any) {
   };
 
   return (
-    <div className={clicked ? `signup-container register` : `signup-container`}>
-      <h2>Sign Up</h2>
+    <div className={clicked ? `${styles.loginContainer} ${styles.register}`: `${styles.loginContainer}`}>
+      <h2 className={styles.header}>Welcome back!</h2>
+      <p className={styles.loginMsg}>Access your dashboard to stay connected and in control.</p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
+          <p className={styles.inputLabel}>E-mail</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -63,45 +76,17 @@ export default function SignupForm({ clicked }: any) {
             </svg>
             <input
               type="email"
-              placeholder="mail@site.com"
+              placeholder="Type your e-mail"
               required
               {...register("email", { required: true })}
-              disabled={clicked ? false : true}
+              disabled={clicked ? true : false}
             />
           </label>
           <p className="validator-hint hidden">{`Enter valid email address, must include "@"`}</p>
         </fieldset>
 
         <fieldset>
-          <label className="input validator">
-            <svg
-              className="h-[1em] opacity-50"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-            >
-              <g
-                strokeLinejoin="round"
-                strokeLinecap="round"
-                strokeWidth="2.5"
-                fill="none"
-                stroke="currentColor"
-              >
-                <path d="M16 8a4 4 0 0 1-8 0"></path>
-                <path d="M12 12v6"></path>
-              </g>
-            </svg>
-            <input
-              type="text"
-              placeholder="Bussiness name"
-              required
-              {...register("bussinessName", { required: true })}
-              disabled={clicked ? false : true}
-            />
-          </label>
-          <p className="validator-hint hidden">Must be more than 4 characters</p>
-        </fieldset>
-
-        <fieldset>
+        <p className={styles.inputLabel}>Password</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -120,16 +105,14 @@ export default function SignupForm({ clicked }: any) {
               </g>
             </svg>
             <input
-              disabled={clicked ? false : true}
               type="password"
               required
-              placeholder="Password"
+              placeholder="Type your password"
               {...register("password", { required: true })}
-              minLength={8}
-              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
-              title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
+              disabled={clicked ? true : false}
             />
           </label>
+          <p className={styles.forgot}>Forgot password?</p>
           <p className="validator-hint hidden">
             Must be more than 8 characters, including
             <br />
@@ -141,16 +124,8 @@ export default function SignupForm({ clicked }: any) {
           </p>
         </fieldset>
 
-        <button type="submit" disabled={clicked ? false : true}>
-          Submit
-        </button>
+        <button type="submit" disabled={clicked ? true : false}>Sign In</button>
       </form>
-      {/*       <p className="signup-login-redirect">
-        Already have an account?{" "}
-        <Link href="/" className="underline">
-          Click here
-        </Link>
-      </p> */}
     </div>
   );
 }
