@@ -1,13 +1,12 @@
 "use client";
-
 import { useState, useMemo, useEffect } from "react";
 import { JsonViewer } from "./JsonView";
 import { KeyList } from "./KeyList";
 import { useChosenKeysStore, useShowPreviewStore } from "@/lib/store";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
-import styles from "../app/dashboard/api/api.module.css"
-import ApiPreviewModal from "./ApiPreviewModal/ApiPreviewModal";
+import styles from "@/app/dashboard/api/api.module.css";
+import ApiPreviewModal from "../apiPreviewModal/ApiPreviewModal";
 
 interface ConverterProps {
   data: object[];
@@ -18,8 +17,10 @@ export const Converter = ({ data }: ConverterProps) => {
   let showPreview = useShowPreviewStore((state) => state.showPreview);
   const setShowPreview = useShowPreviewStore((state) => state.setShowPreview);
 
-
-  const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(data), [data]);
+  const keyValuePairs = useMemo<KeyValuePair[]>(
+    () => extractKeyValuePairs(data),
+    [data]
+  );
 
   const filteredData = useMemo(() => {
     return keyValuePairs.reduce((acc: any, { key, value }) => {
@@ -46,14 +47,25 @@ export const Converter = ({ data }: ConverterProps) => {
 
   return (
     <>
-    <div className={styles.covertedKeys}>
-      <ul className={styles.keyList}>
-        {keyValuePairs.map((item, index) => (
-          <KeyList key={index} keyName={item.key} index={index} onToggle={handleToggle} />
-        ))}
-      </ul>
-      { showPreview && <ApiPreviewModal children={<JsonViewer json={filteredData} />} isOpen={showPreview} onClose={handleCloseModal} /> }
-    </div>
+      <div className={styles.covertedKeys}>
+        <ul className={styles.keyList}>
+          {keyValuePairs.map((item, index) => (
+            <KeyList
+              key={index}
+              keyName={item.key}
+              index={index}
+              onToggle={handleToggle}
+            />
+          ))}
+        </ul>
+        {showPreview && (
+          <ApiPreviewModal
+            children={<JsonViewer json={filteredData} />}
+            isOpen={showPreview}
+            onClose={handleCloseModal}
+          />
+        )}
+      </div>
     </>
   );
 };

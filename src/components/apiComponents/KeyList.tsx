@@ -1,6 +1,6 @@
 "use client";
 
-import styles from "../app/dashboard/api/api.module.css";
+import styles from "@/app/dashboard/api/api.module.css";
 
 interface KeyListProps {
   keyName: string;

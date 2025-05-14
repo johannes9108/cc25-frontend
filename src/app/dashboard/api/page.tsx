@@ -10,14 +10,14 @@ import {
   useOriginalAPIStore,
   useApiIdStore,
 } from "@/lib/store";
-import { Converter } from "@/components/Converter";
-import { JsonViewer } from "@/components/JsonView";
+import { Converter } from "@/components/apiComponents/Converter";
+import { JsonViewer } from "@/components/apiComponents/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
-import ApiPreviewModal from "@/components/ApiPreviewModal/ApiPreviewModal";
+import ApiPreviewModal from "@/components/apiPreviewModal/ApiPreviewModal";
 import { fetchData } from "@/utils/fetchData";
 import Cookies from "js-cookie";
-import FileUpload from "@/components/FileUpload";
+import FileUpload from "@/components/apiComponents/FileUpload";
 import styles from "./api.module.css";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
@@ -177,7 +177,6 @@ export default function Api() {
     }
   }, [isUpdateMode, resetChosenKeys]);
 
-  // TODO: State-variabel med user-id osv som ändras när man loggar in
   // TODO: Be användare att döpa API:n
   return (
     <div className={styles.container}>
