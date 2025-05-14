@@ -16,7 +16,7 @@ interface Api {
   items: {}[];
 }
 
-export default function dashboard2() {
+export default function Dashboard() {
   const [name, setName] = useState<string>("Nextract");
   const [apiList, setApiList] = useState<Api[]>([]);
 

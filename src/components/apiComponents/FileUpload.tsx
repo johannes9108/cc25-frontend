@@ -1,6 +1,6 @@
-'use client';
-import { useRef, useState } from 'react';
-import styles from '../app/dashboard/api/api.module.css';
+"use client";
+import { useRef, useState } from "react";
+import styles from "@/app/dashboard/api/api.module.css";
 
 export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -10,17 +10,17 @@ export default function FileUpload() {
 
   const handleUpload = async (selectedFile: File) => {
     const formData = new FormData();
-    formData.append('file', selectedFile);
+    formData.append("file", selectedFile);
 
     try {
-      const res = await fetch('http://localhost:3000/upload', {
-        method: 'POST',
+      const res = await fetch("http://localhost:3000/upload", {
+        method: "POST",
         body: formData,
       });
 
       if (!res.ok) {
         const errData = await res.json();
-        throw new Error(errData.error || 'Upload failed');
+        throw new Error(errData.error || "Upload failed");
       }
 
       const data = await res.json();
