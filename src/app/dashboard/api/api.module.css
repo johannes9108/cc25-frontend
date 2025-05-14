@@ -19,12 +19,11 @@
   overflow: hidden;
 }
 
-
 .activeRight {
   background-color: #4b4b4b;
   width: 100%;
   color: #fcfcfd;
-  font-family: 'Manrope';
+  font-family: "Manrope";
   font-weight: 500;
   font-size: 17px;
   line-height: 31px;
@@ -36,7 +35,7 @@
   background-color: #4b4b4b;
   width: 100%;
   color: #fcfcfd;
-  font-family: 'Manrope';
+  font-family: "Manrope";
   font-weight: 500;
   font-size: 17px;
   line-height: 31px;
@@ -153,7 +152,7 @@
   height: 400px;
   margin-top: 24px;
   padding: 10px 30px;
-  border: 0.5px solid #C4C4C4;
+  border: 0.5px solid #c4c4c4;
   border-radius: 8px;
   overflow-y: auto;
   display: flex;
@@ -218,24 +217,24 @@
   margin-bottom: 0.5rem;
 }
 
-.saveConnectButtonContainer{
+.saveConnectButtonContainer {
   display: flex;
   margin-top: 20px;
   flex-direction: row;
   gap: 20px;
 }
 
-.buttonSave{
-  background-color: #1B2194;
-  color: #FFFFFF;
+.buttonSave {
+  background-color: #1b2194;
+  color: #ffffff;
   width: 200px;
   height: 40px;
   border-radius: 10px;
 }
 
-.buttonConnect{
-  background-color: #1B2194;
-  color: #FFFFFF;
+.buttonConnect {
+  background-color: #1b2194;
+  color: #ffffff;
   width: 200px;
   height: 40px;
   border-radius: 10px;
@@ -243,4 +242,52 @@
 
 .keyButton {
   position: fixed;
+}
+.modalContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modalContent {
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  width: 500px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.modalContent > input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.modalContent > button {
+  margin: 0 auto;
+  cursor: pointer;
+}
+.modalContent > button:hover {
+  background-color: var(--action-primary);
+  color: var(--blue-primary);
+}
+.closebutton {
+  position: absolute;
+  top: -2px;
+  right: 15px;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
 }

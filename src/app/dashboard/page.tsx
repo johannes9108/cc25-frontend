@@ -14,11 +14,13 @@ import Cookies from "js-cookie";
 interface Api {
   id: string;
   items: {}[];
+  APIname: string;
 }
 
 export default function Dashboard() {
   const [name, setName] = useState<string>("Nextract");
   const [apiList, setApiList] = useState<Api[]>([]);
+  const [productCount, setProductCount] = useState<number>(0);
 
   const userId = Cookies.get("userData");
 
@@ -53,6 +55,11 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
+        data.forEach((item: any) => {
+          if (item.items) {
+            setProductCount((prevCount) => prevCount + item.items.length);
+          }
+        });
       })
       .catch((error) => {
         console.error("Error:", error);
@@ -78,6 +85,7 @@ export default function Dashboard() {
         </div>
         <div className={styles.dash + " " + styles.products}>
           <h3>Number of Products</h3>
+          <h4>{productCount}</h4>
         </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Recent Activity</h3>
@@ -91,7 +99,9 @@ export default function Dashboard() {
                         handleClick(item);
                       }}
                       className={styles.button}
-                    >{`Api number: ${index + 1}`}</button>
+                    >
+                      {item.APIname ? item.APIname : "Unnamed API: " + index}
+                    </button>
                   </li>
                 );
               })}
