@@ -1,7 +1,6 @@
 "use client";
 import "../../app/globals.css";
 import Link from "next/link";
-import { LogoutBtn } from "../logoutButton/logoutBtn";
 import Image from "next/image";
 import logo from "../../public/Nextract-logo.svg";
 import { log } from "console";

@@ -8,7 +8,7 @@ import styles from "./signup-login.module.css";
 interface SignupFormInput {
   email: string;
   password: string;
-  bussinessName: string;
+  company: string;
 }
 
 export default function SignupForm({ clicked }: any) {
@@ -54,7 +54,7 @@ export default function SignupForm({ clicked }: any) {
               type="text"
               placeholder="Type your business name"
               required
-              {...register("bussinessName", { required: true })}
+              {...register("company", { required: true })}
               disabled={clicked ? false : true}
             />
           </label>

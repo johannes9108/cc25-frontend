@@ -4,8 +4,6 @@ import styles from './styles.module.css'
 import Cookies from 'js-cookie';
 
 
-
-
 export const LogoutBtn: React.FC = () => {
     const router = useRouter();
     const onLogout = () => {
