@@ -36,7 +36,6 @@ export default function AsideNav() {
       <Link href="/dashboard/settings">
         <li key="settings"><CiSettings style={{fontSize:"25px"}}/><p>Settings</p></li>
       </Link>
-      <LogoutBtn />
     </ul>
     </>
   );
