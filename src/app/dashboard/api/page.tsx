@@ -32,6 +32,8 @@ export default function Api() {
   const [toggleJson, setToggleJson] = useState(false);
   const [apiKey, setApiKey] = useState<string>("");
   const [isUpdateMode, setIsUpdateMode] = useState<boolean>(false);
+  const [showModal, setShowModal] = useState<boolean>(false);
+  const [apiName, setApiName] = useState<string>("");
 
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
@@ -120,6 +122,7 @@ export default function Api() {
               userId: userId,
               apiUrl: api,
               apiKey: apiKey,
+              APIname: apiName.charAt(0).toUpperCase() + apiName.slice(1),
             }),
           }
         );
@@ -178,100 +181,137 @@ export default function Api() {
 
   // TODO: Be användare att döpa API:n
   return (
-    <div className={styles.container}>
-      <div className={styles.buttoncontainer}>
-        <button
-          className={!toggleJson ? styles.activeLeft : styles.inactive}
-          onClick={() => {
-            setToggleJson(false);
-          }}
-        >
-          Simple view
-        </button>
-        <button
-          className={toggleJson ? styles.activeRight : styles.inactive}
-          onClick={() => {
-            setToggleJson(true);
-          }}
-        >
-          Advanced view
-        </button>
-      </div>
-
-      <div className={styles.inputContanier}>
-        <label>URL</label>
-
-        <div className={styles.urlInput}>
-          <input
-            disabled={originalApi ? true : false}
-            type="text"
-            name="api"
-            id="api"
-            placeholder="API URL"
-            className={styles.apiInput}
-            value={originalApi ? originalApi : api}
-            onChange={(event) => setApi(event.target.value)}
-          />
-          <div className={styles.file}>
-            <FileUpload />
+    <>
+      {showModal ? (
+        <div className={styles.modalContainer}>
+          <div className={styles.modalContent}>
+            <label>Please name your API</label>
+            <input
+              type="text"
+              onChange={(e) => {
+                setApiName(e.target.value);
+              }}
+            />
+            <button
+              className={styles.buttonSave}
+              onClick={() => {
+                saveData();
+                setShowModal(!showModal);
+              }}
+            >
+              Save
+            </button>
+            <button
+              className={styles.closebutton}
+              onClick={() => setShowModal(!showModal)}
+            >
+              Close
+            </button>
           </div>
-
+        </div>
+      ) : (
+        ""
+      )}
+      <div className={styles.container}>
+        <div className={styles.buttoncontainer}>
           <button
-            className={styles.submitButton}
+            className={!toggleJson ? styles.activeLeft : styles.inactive}
             onClick={() => {
-              fetchData(api, "/1", setData);
-              fetchData(api, "", setAllData);
+              setToggleJson(false);
             }}
           >
-            Submit
+            Simple view
+          </button>
+          <button
+            className={toggleJson ? styles.activeRight : styles.inactive}
+            onClick={() => {
+              setToggleJson(true);
+            }}
+          >
+            Advanced view
           </button>
         </div>
 
-        <label>API Key</label>
-        <input
-          disabled={originalApiKey ? true : false}
-          type="text"
-          name="api-key"
-          placeholder={originalApiKey ? "**********" : "API Key"}
-          id="api-key"
-          className={styles.apiInput}
-          onChange={(event) => setApiKey(event.target.value)}
-        />
-      </div>
+        <div className={styles.inputContanier}>
+          <label>URL</label>
 
-      <div className={styles.keyContainer}>
-        {data.length === 0 ? (
-          <p> Api key list </p>
-        ) : toggleJson ? (
-          <JsonViewer json={allData} />
-        ) : (
-          <Converter data={data} />
-        )}
-      </div>
-      <div className={styles.saveConnectButtonContainer}>
-        {originalApi ? (
-          <>
-            <button onClick={updateApi} className={styles.buttonConnect}>
-              Update
-            </button>{" "}
-            <button className={styles.buttonSave}>Cancel</button>
-          </>
-        ) : (
-          <>
+          <div className={styles.urlInput}>
+            <input
+              disabled={originalApi ? true : false}
+              type="text"
+              name="api"
+              id="api"
+              placeholder="API URL"
+              className={styles.apiInput}
+              value={originalApi ? originalApi : api}
+              onChange={(event) => setApi(event.target.value)}
+            />
+            <div className={styles.file}>
+              <FileUpload />
+            </div>
+
             <button
-              className={styles.buttonConnect}
+              className={styles.submitButton}
               onClick={() => {
-                setShowPreview();
+                fetchData(api, "/1", setData);
+                fetchData(api, "", setAllData);
               }}
             >
-              Preview
+              Submit
             </button>
-            <button className={styles.buttonSave} onClick={saveData}>
-              Save
-            </button>
-          </>
-        )}
+          </div>
+
+          <label>API Key</label>
+          <input
+            disabled={originalApiKey ? true : false}
+            type="text"
+            name="api-key"
+            placeholder={originalApiKey ? "**********" : "API Key"}
+            id="api-key"
+            className={styles.apiInput}
+            onChange={(event) => setApiKey(event.target.value)}
+          />
+        </div>
+
+        <div className={styles.keyContainer}>
+          {data.length === 0 ? (
+            <p> Api key list </p>
+          ) : toggleJson ? (
+            <JsonViewer json={allData} />
+          ) : (
+            <Converter data={data} />
+          )}
+        </div>
+        <div className={styles.saveConnectButtonContainer}>
+          {originalApi ? (
+            <>
+              <button onClick={updateApi} className={styles.buttonConnect}>
+                Update
+              </button>{" "}
+              <button className={styles.buttonSave}>Cancel</button>
+            </>
+          ) : (
+            <>
+              <button
+                className={styles.buttonConnect}
+                onClick={() => {
+                  setShowPreview();
+                }}
+              >
+                Preview
+              </button>
+              <button
+                className={styles.buttonSave}
+                onClick={() => {
+                  setShowModal(!showModal);
+                }}
+              >
+                Save
+              </button>
+            </>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
