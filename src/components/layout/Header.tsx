@@ -1,6 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import DropDownMenu from "../DropDownMenu/DropDownMenu";
+import { LogoutBtn } from "../LogoutButton/logoutBtn";
 
 export default function Header() {
 
@@ -14,11 +16,7 @@ export default function Header() {
       : pathname.replace("/dashboard/", "").charAt(0).toUpperCase() +
         pathname.replace("/dashboard/", "").slice(1);
 
-
-  return (
-    <header>
-      <h3>  {currentPage} </h3>
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        const profileSvg = <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <g strokeWidth="0"></g>
         <g strokeLinecap="round" strokeLinejoin="round"></g>
         <g>
@@ -38,6 +36,15 @@ export default function Header() {
           ></path>{" "}
         </g>
       </svg>
+
+      const childElements = [];
+      childElements.push(LogoutBtn);
+
+
+  return (
+    <header>
+      <h3>  {currentPage} </h3>
+      <DropDownMenu hoverElement={profileSvg} listItems={childElements}/>
     </header>
   );
 }
