@@ -14,7 +14,6 @@ import { Converter } from "@/components/apiComponents/Converter";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
-import ApiPreviewModal from "@/components/apiPreviewModal/ApiPreviewModal";
 import { fetchData } from "@/utils/fetchData";
 import Cookies from "js-cookie";
 import FileUpload from "@/components/apiComponents/FileUpload";

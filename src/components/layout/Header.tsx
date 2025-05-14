@@ -1,8 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import DropDownMenu from "../dropDownMenu/DropDownMenu";
-import { LogoutBtn } from "../logoutButton/logoutBtn";
+import DropDownMenu from "../DropDownMenu/DropDownMenu";
+import { LogoutBtn } from "../LogoutButton/logoutBtn";
 
 export default function Header() {
   const pathname = usePathname();
