@@ -8,6 +8,7 @@ export const fetchData = async (api: string, endpoint = "", setState: any) => {
     });
 
     const result = await response.json();
+
     if (response.ok) {
       setState(Array.isArray(result) ? result : [result]);
     }

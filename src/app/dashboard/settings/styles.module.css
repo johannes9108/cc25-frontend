@@ -75,7 +75,8 @@
   scale: 0.95;
 }
 
-.select, .change {
+.select,
+.change {
   background: #ffffff;
   background: color(display-p3 1 1 1);
   border: 0.5px solid #c4c4c4;
@@ -111,7 +112,6 @@
     margin: 0 12px;
     transform: scale(1.3);
 }
-
 
 .h2 {
   font-family: "Manrope";
