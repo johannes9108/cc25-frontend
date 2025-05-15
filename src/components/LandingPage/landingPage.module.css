@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+.main {
+    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    background-color: #091E43;
+/*     background-image: url("../../public/background.jpg");
+    background-blend-mode: screen; */
+    color: white;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    padding: 33px 0;
+    border-bottom: 1px solid white;
+    padding: 33px 122px;
+}
+
+.header span {
+    font-size: 40px;
+    font-weight: 200;
+    display: none;
+}
+
+.header ul {
+    display: flex;
+    gap: 30px;
+}
+
+.header ul > :first-child {
+    border-left: 2px solid white;
+    padding-left: 30px;
+}
+
+.header ul li {
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.content {
+    padding: 160px 122px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.content .text {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+    width: 550px;
+}
+
+.content .text h1, .mission h1 {
+    font-weight: 700;
+    font-size: 48px;
+}
+
+.content .text p {
+    font-weight: 600;
+    font-size: 28px;
+}
+
+.content button {
+    width: 192px;
+    height: 48px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 20px;
+    border-radius: 90px;
+    cursor: pointer;
+}
+
+.signupBtn {
+    background-color: #00DCB7;
+    color: #091E43;
+    margin-right: 32px;
+}
+
+.signinBtn {
+    background-color: #091E43;
+    border: 2px solid white;
+}
+
+.mission {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 0 122px;
+}
+
+.mission img {
+    margin: 0 50px;
+}
+
+.mission section {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.mission section p {
+    font-weight: 500;
+    font-size: 20px;
+    width: 590px;
+}

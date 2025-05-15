@@ -3,6 +3,7 @@
 import { usePathname } from "next/navigation";
 import DropDownMenu from "../DropDownMenu/DropDownMenu";
 import { LogoutBtn } from "../LogoutButton/logoutBtn";
+import styles from "./styles.module.css"
 
 export default function Header() {
   const pathname = usePathname();
@@ -42,7 +43,7 @@ export default function Header() {
   childElements.push(LogoutBtn);
 
   return (
-    <header>
+    <header className={styles.header}>
       <h3> {currentPage} </h3>
       <DropDownMenu hoverElement={profileSvg} listItems={childElements} />
     </header>
