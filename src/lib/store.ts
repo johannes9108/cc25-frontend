@@ -1,4 +1,6 @@
 import { create } from "zustand";
+import { Product } from "@/components/productlist/ProductList";
+
 // States för att kunna uppdatera // Simon
 export interface APIState {
   api: string;
@@ -49,6 +51,30 @@ export interface PreviewState {
   setShowPreview: () => void;
 }
 
+export interface SelectedProductsState {
+  selectedProducts: Product[];
+  setSelectedProducts: (
+    newSelectedProducts: Product[] | ((prev: Product[]) => Product[])
+  ) => void;
+}
+
+export const useSelectedProductsStore = create<SelectedProductsState>()(
+  (set) => ({
+    selectedProducts: [],
+    setSelectedProducts: (
+      newSelectedProducts: Product[] | ((prev: Product[]) => Product[])
+    ) =>
+      set(() => ({
+        selectedProducts:
+          typeof newSelectedProducts === "function"
+            ? newSelectedProducts(
+                useSelectedProductsStore.getState().selectedProducts
+              )
+            : newSelectedProducts,
+      })),
+  })
+);
+
 export const useAPIStore = create<APIState>()((set) => ({
   api: "",
   setApi: (newApi: string) => set(() => ({ api: newApi })),
@@ -66,11 +92,13 @@ export const useAPIKeyStore = create<APIKey>()((set) => ({
   setKey: (newKey: string) => set(() => ({ key: newKey })),
   clearKey: () => set(() => ({ key: "" })),
 }));
+
 export const useApiIdStore = create<APIid>()((set) => ({
   id: "",
   setId: (newId: string) => set(() => ({ id: newId })),
   clearId: () => set(() => ({ id: "" })),
 }));
+
 export const useDataStore = create<DataState>()((set) => ({
   data: [],
   setData: (newData: object[]) => set(() => ({ data: newData })),

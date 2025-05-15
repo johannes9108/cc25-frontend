@@ -20,6 +20,7 @@ import FileUpload from "@/components/apiComponents/FileUpload";
 import styles from "./api.module.css";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
+import ConfirmationModal from "@/components/apiComponents/confirmationModal";
 
 type FilteredData = {
   key: string;
@@ -34,6 +35,9 @@ export default function Api() {
   const [isUpdateMode, setIsUpdateMode] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [apiName, setApiName] = useState<string>("");
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(
+    null
+  );
 
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
@@ -179,7 +183,6 @@ export default function Api() {
     }
   }, [isUpdateMode, resetChosenKeys]);
 
-  // TODO: Be användare att döpa API:n
   return (
     <>
       {showModal ? (
@@ -196,6 +199,7 @@ export default function Api() {
               className={styles.buttonSave}
               onClick={() => {
                 saveData();
+                setConfirmationMessage("API saved successfully!");
                 setShowModal(!showModal);
               }}
             >
@@ -246,9 +250,6 @@ export default function Api() {
               value={originalApi ? originalApi : api}
               onChange={(event) => setApi(event.target.value)}
             />
-            <div className={styles.file}>
-              <FileUpload />
-            </div>
 
             <button
               className={styles.submitButton}
@@ -259,6 +260,9 @@ export default function Api() {
             >
               Submit
             </button>
+            <div className={styles.file}>
+              <FileUpload />
+            </div>
           </div>
 
           <label>API Key</label>
@@ -278,17 +282,21 @@ export default function Api() {
             <p> Api key list </p>
           ) : toggleJson ? (
             <>
-              <h2 className={styles.sectionTitle}>View: Your Data in JSON Format</h2>
+              <h2 className={styles.sectionTitle}>
+                View: Your Data in JSON Format
+              </h2>
               <p className={styles.subText}>
-                This is the structured JSON representation of the file you uploaded.  
-                You can use it for API integration, validation, or as a reference for further processing.
+                This is the structured JSON representation of the file you
+                uploaded. You can use it for API integration, validation, or as
+                a reference for further processing.
               </p>
               <JsonViewer json={allData} />
             </>
-             ) : ( <Converter data={data} />)
-             }
-            </div>
-        
+          ) : (
+            <Converter data={data} />
+          )}
+        </div>
+
         <div className={styles.saveConnectButtonContainer}>
           {originalApi ? (
             <>
@@ -302,7 +310,9 @@ export default function Api() {
               <button
                 className={styles.buttonConnect}
                 onClick={() => {
-                  setShowPreview();
+                  if (chosenKeys && chosenKeys.length > 0) {
+                    setShowPreview();
+                  }
                 }}
               >
                 Preview
@@ -310,7 +320,14 @@ export default function Api() {
               <button
                 className={styles.buttonSave}
                 onClick={() => {
-                  setShowModal(!showModal);
+                  if (
+                    api &&
+                    api.trim().length > 0 &&
+                    chosenKeys &&
+                    chosenKeys.length > 0
+                  ) {
+                    setShowModal(!showModal);
+                  }
                 }}
               >
                 Save
@@ -318,6 +335,15 @@ export default function Api() {
             </>
           )}
         </div>
+        {confirmationMessage && (
+          <ConfirmationModal
+            isOpen={true}
+            message={confirmationMessage}
+            onConfirm={() => {
+              setConfirmationMessage(null);
+            }}
+          />
+        )}
       </div>
     </>
   );

@@ -1,14 +1,15 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import ProductImageModal from "./ProductImageModal";
 import styles from "./styles.module.css";
+import { useSelectedProductsStore } from "@/lib/store";
 
-interface Product {
+export interface Product {
   [key: string]: string | string[] | any;
 }
 
 const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
-  const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
+  const { selectedProducts, setSelectedProducts } = useSelectedProductsStore();
   const [showModal, setShowModal] = useState(false);
   const [productImage, setProductImage] = useState<string | null>(null);
 
@@ -17,7 +18,7 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
   };
 
   const toggleProductSelection = (product: Product) => {
-    setSelectedProducts((prev) =>
+    setSelectedProducts((prev: Product[]) =>
       isProductSelected(product)
         ? prev.filter((p) => p !== product)
         : [...prev, product]
@@ -41,9 +42,17 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
   };
 
   const isImageUrl = (value: any): boolean => {
-    if (typeof value === "string") return value.startsWith("http");
+    if (typeof value === "string")
+      return (
+        value.endsWith("jpg") ||
+        value.endsWith("png") ||
+        value.endsWith("jpeg") ||
+        value.endsWith("gif") ||
+        value.endsWith("svg") ||
+        value.endsWith("webp")
+      );
     if (Array.isArray(value) && value.length > 0)
-      return typeof value[0] === "string" && value[0].startsWith("http");
+      return typeof value[0] === "string" && isImageUrl(value[0]);
     return false;
   };
 
@@ -72,10 +81,6 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
     return 0;
   });
 
-  useEffect(() => {
-    console.log(selectedProducts);
-  }, [selectedProducts]);
-
   return (
     <>
       {showModal && (
@@ -101,7 +106,11 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
               <li key={index} className={styles.row}>
                 {uniqueKeys.map((key, index) => (
                   <span key={index + 1000} className={styles.cell}>
-                    {renderCell(product, key)}
+                    {isImageUrl(product[key])
+                      ? renderCell(product, key)
+                      : typeof product[key] === "object"
+                      ? JSON.stringify(product[key])
+                      : renderCell(product, key)}
                   </span>
                 ))}
                 <span className={styles.cell}>
