@@ -1,0 +1,11 @@
+.confirmationMessage {
+  background-color: #e0ffe0;
+  color: #2e7d32;
+  padding: 1rem;
+  margin: 1rem auto;
+  border: 1px solid #a5d6a7;
+  border-radius: 8px;
+  width: fit-content;
+  text-align: center;
+  font-weight: 500;
+}
