@@ -38,7 +38,6 @@ export default function Products() {
   }, [selectedApi]);
 
   // TODO: GÖR SÅ ATT VI INTE FETCHAR VARJE GÅNG
-  console.log("data", data);
   return (
     <>
       <select
