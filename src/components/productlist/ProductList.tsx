@@ -1,20 +1,67 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import ProductImageModal from "./ProductImageModal";
 import styles from "./styles.module.css";
 
-const ProductList = ({ allProducts }: any) => {
-  const [selectedProducts, setSelectedProducts] = useState([]);
+interface Product {
+  [key: string]: string | string[] | any;
+}
+
+const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
+  const [selectedProducts, setSelectedProducts] = useState<Product[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [productImage, setProductImage] = useState<string | null>(null);
 
-  const handleImageClick = (product: any) => {
+  const isProductSelected = (product: Product): boolean => {
+    return selectedProducts.some((p) => p === product);
+  };
+
+  const toggleProductSelection = (product: Product) => {
+    setSelectedProducts((prev) =>
+      isProductSelected(product)
+        ? prev.filter((p) => p !== product)
+        : [...prev, product]
+    );
+  };
+
+  const handleImageClick = (product: Product) => {
     setShowModal(true);
     setProductImage(product.image);
   };
+
   const handleCloseModal = () => {
     setShowModal(false);
     setProductImage(null);
+  };
+
+  const getProductValue = (product: Product, key: string): string | any => {
+    const value = product[key];
+    if (Array.isArray(value)) return value[0];
+    return value;
+  };
+
+  const isImageUrl = (value: any): boolean => {
+    if (typeof value === "string") return value.startsWith("http");
+    if (Array.isArray(value) && value.length > 0)
+      return typeof value[0] === "string" && value[0].startsWith("http");
+    return false;
+  };
+
+  const renderCell = (product: Product, key: string) => {
+    const value = getProductValue(product, key);
+
+    if (isImageUrl(product[key])) {
+      return (
+        <img
+          src={value}
+          alt="Product Image"
+          className={styles.image}
+          onClick={() => handleImageClick(product)}
+        />
+      );
+    }
+
+    return value;
   };
 
   const uniqueKeys = Array.from(
@@ -24,6 +71,10 @@ const ProductList = ({ allProducts }: any) => {
     if (/(img|image|images|thumbnail)/i.test(b as string)) return 1;
     return 0;
   });
+
+  useEffect(() => {
+    console.log(selectedProducts);
+  }, [selectedProducts]);
 
   return (
     <>
@@ -50,23 +101,15 @@ const ProductList = ({ allProducts }: any) => {
               <li key={index} className={styles.row}>
                 {uniqueKeys.map((key, index) => (
                   <span key={index + 1000} className={styles.cell}>
-                    {typeof product[key as keyof typeof product] === "string" &&
-                    (product[key as keyof typeof product] as string).startsWith(
-                      "http"
-                    ) ? (
-                      <img
-                        src={product[key as keyof typeof product] as string}
-                        alt="Product Image"
-                        className={styles.image}
-                        onClick={() => handleImageClick(product)}
-                      />
-                    ) : (
-                      product[key as keyof typeof product]
-                    )}
+                    {renderCell(product, key)}
                   </span>
                 ))}
                 <span className={styles.cell}>
-                  <input type="checkbox" />{" "}
+                  <input
+                    type="checkbox"
+                    checked={isProductSelected(product)}
+                    onChange={() => toggleProductSelection(product)}
+                  />
                 </span>
               </li>
             ))}
@@ -77,7 +120,7 @@ const ProductList = ({ allProducts }: any) => {
         className={styles.previewbutton}
         onClick={() => alert(JSON.stringify(selectedProducts))}
       >
-        Add to preview
+        Preview
       </button>
     </>
   );

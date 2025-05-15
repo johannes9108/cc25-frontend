@@ -243,51 +243,39 @@
 .keyButton {
   position: fixed;
 }
-.modalContainer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
+
+/* JSON-VIEWER */
+.sectionTitle {
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
 }
-.modalContent {
-  background: white;
-  border-radius: 8px;
-  text-align: center;
-  position: relative;
-  width: 500px;
-  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-  padding: 100px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+
+.subText {
+  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 1rem;
 }
-.modalContent > input {
-  padding: 10px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-}
-.modalContent > button {
-  margin: 0 auto;
-  cursor: pointer;
-}
-.modalContent > button:hover {
-  background-color: var(--action-primary);
-  color: var(--blue-primary);
-}
-.closebutton {
-  position: absolute;
-  top: -2px;
-  right: 15px;
-  color: black;
-  border: none;
-  border-radius: 50%;
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
+
+.jsonView {
+  / Override the internal JsonView styles */ :global(.rjv-container),
+  :global(._2IvMF) {
+    background-color: #f4f4f4 !important;
+    font-size: 0.95rem;
+    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    line-height: 1.4;
+    color: #1a1c28;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  :global(._vGjyY) {
+    color: #1e88e5;
+  }
+
+  :global(._1bQdo) {
+    color: #43a047;
+  }
 }
