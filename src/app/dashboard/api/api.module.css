@@ -260,7 +260,7 @@
 }
 
 .jsonView {
-  / Override the internal JsonView styles */ :global(.rjv-container),
+  :global(.rjv-container),
   :global(._2IvMF) {
     background-color: #f4f4f4 !important;
     font-size: 0.95rem;
