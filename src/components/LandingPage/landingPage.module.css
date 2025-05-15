@@ -3,6 +3,8 @@
 .main {
     font-family: "Manrope", Arial, Helvetica, sans-serif;
     background-color: #091E43;
+/*     background-image: url("../../public/background.jpg");
+    background-blend-mode: screen; */
     color: white;
 }
 
@@ -49,7 +51,7 @@
     width: 550px;
 }
 
-.content .text h1 {
+.content .text h1, .mission h1 {
     font-weight: 700;
     font-size: 48px;
 }
@@ -78,4 +80,27 @@
 .signinBtn {
     background-color: #091E43;
     border: 2px solid white;
+}
+
+.mission {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+    padding: 0 122px;
+}
+
+.mission img {
+    margin: 0 50px;
+}
+
+.mission section {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.mission section p {
+    font-weight: 500;
+    font-size: 20px;
+    width: 590px;
 }
