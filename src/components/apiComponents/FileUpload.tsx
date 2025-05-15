@@ -1,19 +1,22 @@
 "use client";
+
 import { useRef, useState } from "react";
-import styles from "@/app/dashboard/api/api.module.css";
+import { useDataStore, useAllDataStore } from "@/lib/store";
+import styles from "@/app/dashboard/api/api.module.css"
 
 export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-  const [file, setFile] = useState<File | null>(null);
-  const [response, setResponse] = useState<any>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const handleUpload = async (selectedFile: File) => {
+  const uploadFile = async (file: File) => {
+    const { setData } = useDataStore.getState();
+    const { setAllData } = useAllDataStore.getState();
+
     const formData = new FormData();
-    formData.append("file", selectedFile);
+    formData.append("file", file);
 
     try {
-      const res = await fetch("http://localhost:3000/upload", {
+      const res = await fetch("http://localhost:3000/dashboard/upload", {
         method: "POST",
         body: formData,
       });
@@ -24,19 +27,50 @@ export default function FileUpload() {
       }
 
       const data = await res.json();
-      setResponse(data);
+
+      
+      let normalized = Array.isArray(data)
+          ? data
+          : data.catalog?.product ||
+            data.catalog ||
+            data.products?.product ||
+            data.items ||
+            [data];
+
+      if (
+        Array.isArray(normalized) &&
+        normalized.length === 1 &&
+        typeof normalized[0] === "object" &&
+        Array.isArray((normalized[0] as any).catalog)
+      ) {
+        normalized = (normalized[0] as any).catalog;
+      }
+
+      const seen = new Set<string>();
+      const duplicates = normalized.map((item: Record<string, any>) => {
+        const result: any = {};
+        for (const [key, value] of Object.entries(item)) {
+          if (!seen.has(key)) {
+            seen.add(key);
+            result[key] = value;
+          }
+        }
+        return result;
+      });
+
+      setData(duplicates);
+      setAllData(duplicates);
       setError(null);
     } catch (err: any) {
-      setResponse(null);
+      console.error("Upload failed:", err);
       setError(err.message);
     }
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const selected = e.target.files?.[0];
-    if (selected) {
-      setFile(selected);
-      handleUpload(selected);
+  const onFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      await uploadFile(file);
     }
   };
 
@@ -47,7 +81,7 @@ export default function FileUpload() {
         type="file"
         accept=".xml,.csv,.xlsx"
         className={styles.hiddenDefaultInput}
-        onChange={handleFileChange}
+        onChange={onFileChange}
       />
       <button
         type="button"
@@ -71,11 +105,6 @@ export default function FileUpload() {
       </button>
 
       {error && <p className={styles.error}>{error}</p>}
-      {response && (
-        <pre className={styles.response}>
-          {JSON.stringify(response, null, 2)}
-        </pre>
-      )}
     </div>
   );
 }

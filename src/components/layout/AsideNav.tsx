@@ -46,6 +46,13 @@ export default function AsideNav() {
             <p>Settings</p>
           </li>
         </Link>
+        <Link href="/dashboard/support">
+        <li key="support">
+          {/* <CiSettings style={{ fontSize: "25px" }} /> */}
+          <p>Support</p>
+        </li>
+      </Link>
+
       </ul>
     </>
   );
