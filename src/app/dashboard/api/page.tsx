@@ -277,11 +277,18 @@ export default function Api() {
           {data.length === 0 ? (
             <p> Api key list </p>
           ) : toggleJson ? (
-            <JsonViewer json={allData} />
-          ) : (
-            <Converter data={data} />
-          )}
-        </div>
+            <>
+              <h2 className={styles.sectionTitle}>View: Your Data in JSON Format</h2>
+              <p className={styles.subText}>
+                This is the structured JSON representation of the file you uploaded.  
+                You can use it for API integration, validation, or as a reference for further processing.
+              </p>
+              <JsonViewer json={allData} />
+            </>
+             ) : ( <Converter data={data} />)
+             }
+            </div>
+        
         <div className={styles.saveConnectButtonContainer}>
           {originalApi ? (
             <>

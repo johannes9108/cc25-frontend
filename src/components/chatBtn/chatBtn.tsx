@@ -2,8 +2,12 @@
 
 import { useState } from "react";
 import styles from "./styles.module.css";
-import ContactModal from "../contactModal/ContactModal"; // se till att sökvägen stämmer
+import ContactForm from "../contactModal/ContactForm"; // se till att sökvägen stämmer
 import { MdOutlineSupportAgent } from "react-icons/md";
+import Link from "next/link";
+
+
+
 
 export default function ChatBtn() {
   const [clicked, setClicked] = useState(false);
@@ -14,10 +18,13 @@ export default function ChatBtn() {
 
   return (
     <>
-      <button onClick={handleClick} className={styles.chatBtn}>
-        <MdOutlineSupportAgent className="w-100 h-10" />
-      </button>
-      {clicked ? <ContactModal isOpen={clicked} onClose={handleClick} /> : null}
+      <Link href="/dashboard/contact">
+        <button className={styles.chatBtn}>
+          <MdOutlineSupportAgent className="w-100 h-10" />
+        </button>
+      </Link>
+
+      {/* {clicked ? <ContactForm isOpen={clicked} onClose={handleClick} /> : null} */}
     </>
   );
 }
