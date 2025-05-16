@@ -1,6 +1,5 @@
 "use client";
-import { useState, forwardRef, useImperativeHandle } from "react";
-import { PreviewHeader as Header } from "./PreviewHeader";
+import { forwardRef, useImperativeHandle } from "react";
 import styles from "./style.module.css";
 import { useSelectedProductsStore } from "@/lib/store";
 import { Product } from "@/components/productlist/ProductList";
@@ -11,69 +10,67 @@ export interface HandleSubmit {
 
 export const PreviewContainer = forwardRef<HandleSubmit, { API: string }>(
   (props, ref) => {
-    const { selectedProducts, setSelectedProducts } =
-      useSelectedProductsStore();
+    const { selectedProducts } = useSelectedProductsStore();
 
-    const [data, setData] = useState<
-      | {
-          id: number;
-          title: string;
-          image?: string;
-          images?: string[];
-          price?: string;
-        }[]
-      | null
-    >(null);
+    // const [data, setData] = useState<
+    //   | {
+    //       id: number;
+    //       title: string;
+    //       image?: string;
+    //       images?: string[];
+    //       price?: string;
+    //     }[]
+    //   | null
+    // >(null);
 
-    useImperativeHandle(ref, () => ({
-      showPreview: async () => {
-        const url = "https://dummyjson.com/products";
+    // useImperativeHandle(ref, () => ({
+    //   showPreview: async () => {
+    //     const url = "https://dummyjson.com/products";
 
-        try {
-          const response = await fetch(url);
-          if (!response.ok) {
-            throw new Error(`Response status: ${response.status}`);
-          }
+    //     try {
+    //       const response = await fetch(url);
+    //       if (!response.ok) {
+    //         throw new Error(`Response status: ${response.status}`);
+    //       }
 
-          const json = await response.json();
+    //       const json = await response.json();
 
-          const normalizeProduct = (item: any, index: number): Product => ({
-            id: item.id || item._id || item.product_id || index,
-            title: item.title || item.name || item.product_name || "No title",
-            price: item.price || item.cost || null,
-            image:
-              item.image ||
-              (item.images && item.images[0]) ||
-              item.thumbnail ||
-              item.image_link ||
-              null,
-          });
+    //       const normalizeProduct = (item: any, index: number): Product => ({
+    //         id: item.id || item._id || item.product_id || index,
+    //         title: item.title || item.name || item.product_name || "No title",
+    //         price: item.price || item.cost || null,
+    //         image:
+    //           item.image ||
+    //           (item.images && item.images[0]) ||
+    //           item.thumbnail ||
+    //           item.image_link ||
+    //           null,
+    //       });
 
-          let normalizedData = [];
+    //       let normalizedData = [];
 
-          if (Array.isArray(json)) {
-            normalizedData = json.map(normalizeProduct);
-          } else if (json.products && Array.isArray(json.products)) {
-            normalizedData = json.products.map(normalizeProduct);
-          } else if (typeof json === "object") {
-            normalizedData = Object.keys(json).map((key, i) =>
-              normalizeProduct(json[key], i)
-            );
-          }
+    //       if (Array.isArray(json)) {
+    //         normalizedData = json.map(normalizeProduct);
+    //       } else if (json.products && Array.isArray(json.products)) {
+    //         normalizedData = json.products.map(normalizeProduct);
+    //       } else if (typeof json === "object") {
+    //         normalizedData = Object.keys(json).map((key, i) =>
+    //           normalizeProduct(json[key], i)
+    //         );
+    //       }
 
-          setData(normalizedData);
-        } catch (error: any) {
-          console.error(error.message);
-        }
-      },
-    }));
+    //       setData(normalizedData);
+    //     } catch (error: any) {
+    //       console.error(error.message);
+    //     }
+    //   },
+    // }));
 
     return (
       <div className={styles.previewcontainer}>
-        <Header />
         <ul className={styles.productlist}>
-          {data &&
-            data.map((item: any) => (
+          {selectedProducts &&
+            selectedProducts.map((item: any) => (
               <li key={item.id}>
                 {item.image ? (
                   <img src={item.image} alt={item.title} />

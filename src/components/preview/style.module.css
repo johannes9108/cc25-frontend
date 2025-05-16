@@ -1,15 +1,15 @@
 /* CONTAINER */
 .previewcontainer {
   height: auto;
-  max-height: 600px;
-  width: 50vw;
+  max-height: 700px;
+  width: 70vw;
   background-color: #fff;
   border: 1px solid #ddd;
   color: black;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
-  overflow: auto;
+  overflow: scroll;
   margin: 2rem auto;
 }
 
@@ -20,7 +20,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  background-color: blue;
 
   li {
     background: #fff;

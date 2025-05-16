@@ -9,14 +9,14 @@
   height: 100%;
 }
 
-.container h1{
+.container h1 {
   font-size: 48px;
   font-weight: 800;
   line-height: 58px;
   color: #1f1f1f;
 }
 
-.container h3{
+.container h3 {
   font-weight: 600;
   font-size: 28px;
   line-height: 36px;
@@ -47,10 +47,10 @@
 }
 
 .dash h3 {
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 36px;
-    color: #1f1f1f;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  color: #1f1f1f;
 }
 
 .status {
@@ -63,6 +63,8 @@
 
 .recent {
   grid-area: RA;
+  max-height: 365px;
+  overflow: scroll;
 }
 
 .support {
@@ -102,11 +104,11 @@
   transition: 0.2s background-color;
 }
 
-.button:hover{
+.button:hover {
   background-color: var(--action-primary);
   color: var(--blue-primary);
 }
 
-.button:active{
+.button:active {
   scale: 0.95;
 }
