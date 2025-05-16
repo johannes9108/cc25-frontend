@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import ProductList from "@/components/productlist/ProductList";
-
+import { helpButton as HelpButton } from "@/components/HelpButton/helpBtn";
 import Cookies from "js-cookie";
 
 export default function Products() {
@@ -41,6 +41,7 @@ export default function Products() {
   console.log("data", data);
   return (
     <>
+      <HelpButton title={"hello"} />
       <select
         name="select"
         id="select"
