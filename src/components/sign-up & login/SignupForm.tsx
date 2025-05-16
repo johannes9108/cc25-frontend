@@ -36,7 +36,7 @@ export default function SignupForm({ clicked }: any) {
         console.log(responseData);
         setShowSuccessModal(true);
         setTimeout(() => {
-          router.push("/");
+          router.push("/dashboard");
         }, 2000);
       } else {
         throw new Error("Could not fetch from server");
