@@ -8,7 +8,7 @@ import styles from "./signup-login.module.css";
 interface SignupFormInput {
   email: string;
   password: string;
-  bussinessName: string;
+  company: string;
 }
 
 export default function SignupForm({ clicked }: any) {
@@ -18,7 +18,7 @@ export default function SignupForm({ clicked }: any) {
   const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`http://localhost:3000/users/register`, {
+      const response = await fetch(`http://localhost:3000/dashboard/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -54,7 +54,7 @@ export default function SignupForm({ clicked }: any) {
               type="text"
               placeholder="Type your business name"
               required
-              {...register("bussinessName", { required: true })}
+              {...register("company", { required: true })}
               disabled={clicked ? false : true}
             />
           </label>

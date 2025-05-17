@@ -1,15 +1,11 @@
-
 /* API container */
 
 .container {
   width: 100%;
-  height: 950px;
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 10px;
-
-  
 }
 
 /* View Toggle Buttons */
@@ -18,29 +14,42 @@
   width: 700px;
   margin-bottom: 50px;
   border: #4b4b4b 2px solid;
-  border-radius: 25px;
+  border-radius: 10px;
+  height: 50px;
+  overflow: hidden;
 }
 
-.active {
+.activeRight {
   background-color: #4b4b4b;
   width: 100%;
-  border-radius: 10px;
-
-  font-family: 'Manrope';
-  font-style: normal;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 31px;
   color: #fcfcfd;
+  font-family: "Manrope";
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 31px;
+  margin: 0;
+  padding: 0;
+}
+
+.activeLeft {
+  background-color: #4b4b4b;
+  width: 100%;
+  color: #fcfcfd;
+  font-family: "Manrope";
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 31px;
+  margin: 0;
+  padding: 0;
 }
 
 .inactive {
   width: 100%;
 
-  font-family: 'Manrope';
+  font-family: "Manrope";
   font-style: normal;
   font-weight: 500;
-  font-size: 22px;
+  font-size: 17px;
   line-height: 31px;
   color: black;
 }
@@ -53,16 +62,15 @@
   margin-top: 4px;
 }
 
-.urlInput{
+.urlInput {
   width: 1000px;
   display: flex;
   flex-direction: row;
   align-items: center;
   column-gap: 20px;
-  
 }
 
-.urlInput .apiInput{
+.urlInput .apiInput {
   flex-grow: 1;
 }
 
@@ -70,19 +78,18 @@
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid #C4C4C4;
+  border: 1px solid #c4c4c4;
   border-radius: 8px;
   font-size: 16px;
   outline: none;
 
   color: lightblue;
   font-style: italic;
-  
 }
 
 .submitButton {
   background-color: #1b2194;
-  
+
   height: 40px;
   width: 140px;
   padding: 5px;
@@ -92,9 +99,7 @@
   font-weight: bold;
   cursor: pointer;
 
-
   font-weight: 400;
-
 }
 
 .file {
@@ -121,7 +126,7 @@
 .icon {
   width: 40px;
   height: 40px;
-  border: 1px solid #C4C4C4;
+  border: 1px solid #c4c4c4;
   border-radius: 50%;
   padding: 5px;
   box-sizing: border-box;
@@ -144,14 +149,15 @@
 /* Key selection */
 .keyContainer {
   width: 1000px;
-  height: 925px;
+  height: 400px;
   margin-top: 24px;
-  padding: 10px 30px 10px 30px;
-
-  border: solid 0.5px #C4C4C4;
+  padding: 10px 30px;
+  border: 0.5px solid #c4c4c4;
   border-radius: 8px;
-
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .keyList {
@@ -160,18 +166,15 @@
 }
 
 .keyListItem {
-  height: 50px;
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 70px 100px 130px 40px;
   align-items: center;
-  font-size: 15px;
-  padding: 0 10px;
-  border-bottom: 1px solid #ddd;
+  gap: 200px;
 }
 
-.keyListItem > select{
+.keyListItem > select {
   background-color: white;
-  border: solid 0.5px #C4C4C4;
+  border: solid 0.5px #c4c4c4;
   color: #1b2194;
 }
 
@@ -191,9 +194,8 @@
 }
 
 .checkbox:checked {
-  background: #00DCB7;
+  background: #00dcb7;
 }
-
 
 /* API buttons */
 .api-buttons {
@@ -215,15 +217,77 @@
   margin-bottom: 0.5rem;
 }
 
-.buttonSave{
-  color: red;
+.saveConnectButtonContainer {
+  display: flex;
+  margin-top: 20px;
+  flex-direction: row;
+  gap: 20px;
 }
 
-.buttonConnect{
-  color: green;
+.buttonSave {
+  background-color: #1b2194;
+  color: #ffffff;
+  width: 200px;
+  height: 40px;
+  border-radius: 10px;
 }
 
-.keyButton{
+.buttonConnect {
+  background-color: #1b2194;
+  color: #ffffff;
+  width: 200px;
+  height: 40px;
+  border-radius: 10px;
+}
+
+.keyButton {
   position: fixed;
-  
+}
+.modalContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.modalContent {
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  width: 500px;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.modalContent > input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+.modalContent > button {
+  margin: 0 auto;
+  cursor: pointer;
+}
+.modalContent > button:hover {
+  background-color: var(--action-primary);
+  color: var(--blue-primary);
+}
+.closebutton {
+  position: absolute;
+  top: -2px;
+  right: 15px;
+  color: black;
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
 }

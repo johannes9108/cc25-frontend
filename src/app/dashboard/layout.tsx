@@ -1,6 +1,9 @@
+"use client";
+export const dynamic = "force-dynamic";
+
 import AsideNav from "@/components/layout/AsideNav";
 import Header from "@/components/layout/Header";
-
+import ChatBtn from "@/components/chatBtn/chatBtn";
 
 export default function dashboardLayout({
   children,
@@ -14,6 +17,7 @@ export default function dashboardLayout({
         <Header />
         {children}
       </div>
+      <ChatBtn />
     </div>
   );
 }

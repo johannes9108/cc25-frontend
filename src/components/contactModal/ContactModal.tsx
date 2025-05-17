@@ -17,7 +17,9 @@ export default function ContactModal({ isOpen, onClose }: Props) {
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -47,7 +49,10 @@ export default function ContactModal({ isOpen, onClose }: Props) {
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50">
       <div className="bg-white p-6 rounded-lg shadow-lg w-full max-w-md relative">
-        <button className="absolute top-2 right-3 text-gray-500 hover:text-black" onClick={onClose}>
+        <button
+          className="absolute top-2 right-3 text-gray-500 hover:text-black"
+          onClick={onClose}
+        >
           ✕
         </button>
         <h2 className="text-xl font-semibold mb-4">Kontakta oss</h2>
@@ -101,7 +106,10 @@ export default function ContactModal({ isOpen, onClose }: Props) {
             className="border p-2 rounded"
           />
 
-          <button type="submit" className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+          <button
+            type="submit"
+            className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+          >
             Skicka
           </button>
         </form>
