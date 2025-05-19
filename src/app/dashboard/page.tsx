@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
 import {
@@ -10,6 +10,8 @@ import {
 } from "@/lib/store";
 import Cookies from "js-cookie";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
+import Image from "next/image";
+import tickCircle from "@/public/tick-circle.svg";
 
 interface Api {
   id: string;
@@ -126,10 +128,11 @@ export default function Dashboard() {
           <h4>{productCount}</h4>
         </div>
         <div className={styles.dash + " " + styles.products}>
-          <h3>Activity</h3>
+          <h3>Number of Products</h3>
+          <h4>{productCount}</h4>
         </div>
         <div className={styles.dash + " " + styles.recent}>
-          <h3>Recent Activity</h3>
+          <h3>Your API's</h3>
 
           {showModal ? (
             <div
@@ -169,16 +172,19 @@ export default function Dashboard() {
             {Array.isArray(apiList) &&
               apiList.map((item, index) => {
                 return (
-                  <li key={item.id}>
+                  <li className={styles.listItem} key={item.id}>
                     <button
                       onClick={() => {
                         handleClick(item);
                         setShowModal(true);
                       }}
-                      className={styles.button}
+                      className={styles.listBtn}
                     >
                       {item.APIname ? item.APIname : "Unnamed API: " + index}
                     </button>
+                    <span className={styles.active}>
+                      <Image height={20} src={tickCircle} alt="" />
+                    </span>
                   </li>
                 );
               })}

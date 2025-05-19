@@ -68,6 +68,15 @@
 .support {
   grid-area: SR;
 }
+.listItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.active {
+  color: rgb(103, 202, 103);
+  font-style: italic;
+}
 .button {
   display: flex;
   flex-direction: row;
