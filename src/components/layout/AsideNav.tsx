@@ -34,12 +34,6 @@ export default function AsideNav() {
             <p>Products</p>
           </li>
         </Link>
-        <Link href="/dashboard/preview">
-          <li key="preview">
-            <VscOpenPreview style={{ fontSize: "25px" }} />
-            <p>Preview</p>
-          </li>
-        </Link>
         <Link href="/dashboard/settings">
           <li key="settings">
             <CiSettings style={{ fontSize: "25px" }} />
@@ -47,12 +41,11 @@ export default function AsideNav() {
           </li>
         </Link>
         <Link href="/dashboard/support">
-        <li key="support">
-          {/* <CiSettings style={{ fontSize: "25px" }} /> */}
-          <p>Support</p>
-        </li>
-      </Link>
-
+          <li key="support">
+            {/* <CiSettings style={{ fontSize: "25px" }} /> */}
+            <p>Support</p>
+          </li>
+        </Link>
       </ul>
     </>
   );
