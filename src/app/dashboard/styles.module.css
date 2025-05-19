@@ -44,6 +44,7 @@
   border: 0.5px solid #c4c4c4;
   border: 0.5px solid color(display-p3 0.769 0.769 0.769);
   border-radius: 10px;
+  text-align: center;
 }
 
 .dash h3 {
@@ -63,6 +64,7 @@
 
 .recent {
   grid-area: RA;
+  width: 150%;
 }
 
 .support {
@@ -72,6 +74,8 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
 }
 .active {
   color: rgb(103, 202, 103);
@@ -104,8 +108,21 @@
   cursor: pointer;
   transition: 0.2s background-color;
 }
+.listBtn {
+  width: 80%;
+  cursor: pointer;
+  background: #19219a;
+  border-radius: 17.9946px;
+  font-family: "Manrope";
+  font-weight: 500;
+  font-size: 22px;
 
-.button:hover {
+  color: #ffffff;
+  transition: 0.2s background-color;
+}
+
+.button:hover,
+.listBtn:hover {
   background-color: var(--action-primary);
   color: var(--blue-primary);
 }

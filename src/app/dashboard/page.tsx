@@ -24,7 +24,7 @@ interface Api {
 }
 
 export default function Dashboard() {
-  const [name, setName] = useState<string>("Nextract");
+  const [name, setName] = useState<string>("you whitout a name");
   const [apiList, setApiList] = useState<Api[]>([]);
   const [productCount, setProductCount] = useState<number>(0);
   const [showModal, setShowModal] = useState(false);
@@ -65,11 +65,15 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
-        // Räkna produkter på nytt baserat på nya data
+
         const count = data.reduce((acc: number, item: any) => {
           return acc + (Array.isArray(item.items) ? item.items.length : 0);
         }, 0);
         setProductCount(count);
+        setName(
+          JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
+            JSON.parse(rawCookie).company.slice(1)
+        );
       })
       .catch((error) => {
         console.error("Error:", error);
@@ -133,7 +137,6 @@ export default function Dashboard() {
         </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Your API's</h3>
-
           {showModal ? (
             <div
               onClick={(e) => {
@@ -183,7 +186,7 @@ export default function Dashboard() {
                       {item.APIname ? item.APIname : "Unnamed API: " + index}
                     </button>
                     <span className={styles.active}>
-                      <Image height={20} src={tickCircle} alt="" />
+                      <Image height={20} src={tickCircle} alt="tickcircle" />
                     </span>
                   </li>
                 );
