@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
@@ -12,6 +11,7 @@ import Cookies from "js-cookie";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
 import Image from "next/image";
 import tickCircle from "@/public/tick-circle.svg";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 
 interface Api {
   id: string;
@@ -31,12 +31,14 @@ export default function Dashboard() {
   const [activeAPI, setActiveAPI] = useState<Api | null>(null);
 
   const userId = Cookies.get("userData");
-
   let APIKey = useAPIKeyStore((state) => state.key);
 
   const setApiId = useApiIdStore((state) => state.setId);
   const setApi = useOriginalAPIStore((state) => state.setApi);
   const setAPIkey = useAPIKeyStore((state) => state.setKey);
+
+  const count = useMotionValue(0);
+  const rounded = useTransform(() => Math.round(count.get()));
 
   const router = useRouter();
 
@@ -70,9 +72,12 @@ export default function Dashboard() {
           return acc + (Array.isArray(item.items) ? item.items.length : 0);
         }, 0);
         setProductCount(count);
+
         setName(
-          JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
-            JSON.parse(rawCookie).company.slice(1)
+          JSON.parse(rawCookie).company
+            ? JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
+                JSON.parse(rawCookie).company.slice(1)
+            : "you whitout a name"
         );
       })
       .catch((error) => {
@@ -87,6 +92,10 @@ export default function Dashboard() {
     fetchApis();
   }, []);
 
+  useEffect(() => {
+    const controls = animate(count, productCount, { duration: 2 });
+    return () => controls.stop();
+  }, [productCount]);
   const handleClick = (apiUrl: any) => {
     setActiveAPI(apiUrl);
   };
@@ -133,7 +142,9 @@ export default function Dashboard() {
         </div>
         <div className={styles.dash + " " + styles.products}>
           <h3>Number of Products</h3>
-          <h4>{productCount}</h4>
+          <h4>
+            <motion.pre>{rounded}</motion.pre>
+          </h4>
         </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Your API's</h3>
