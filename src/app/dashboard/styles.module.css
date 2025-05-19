@@ -1,5 +1,21 @@
+.dashboardContainer {
+  display: flex;
+}
+
+.dashboardContainerRight {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dashboardContainerRight > header {
+  padding: 0px 10px;
+}
+
+
 .container {
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-manrope);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -7,10 +23,11 @@
   align-items: center;
   background-color: #fcfcfd;
   height: 100%;
+  border-radius: var(--container-border-radius);
 }
 
-.container h1 {
-  font-size: 48px;
+.container h1{
+  font-size: var(--h1-font-size);
   font-weight: 800;
   line-height: 58px;
   color: #1f1f1f;
@@ -18,7 +35,7 @@
 
 .container h3 {
   font-weight: 600;
-  font-size: 28px;
+  font-size: var(--h3-font-size);
   line-height: 36px;
   color: #4b4b4b;
 }
@@ -39,26 +56,32 @@
   flex-direction: column;
   padding: 16px 26px;
   gap: 20px;
-  background: #ffffff;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid #c4c4c4;
   border: 0.5px solid color(display-p3 0.769 0.769 0.769);
-  border-radius: 10px;
+  border-radius: var(--container-border-radius);
 }
 
 .dash h3 {
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 36px;
-  color: #1f1f1f;
+    font-weight: 600;
+    font-size: var(--h3-font-size);
+    line-height: 36px;
+    color: #1f1f1f;
 }
 
 .status {
   grid-area: S;
 }
 
+.status h4 {
+  font-size: var(--h4-font-size);
+}
+
 .products {
   grid-area: P;
+}
+
+.products h4 {
+  font-size: var(--h4-font-size);
 }
 
 .recent {
@@ -67,39 +90,41 @@
   overflow: scroll;
 }
 
+.recent h4 {
+  font-size: var(--h4-font-size);
+}
+
 .support {
   grid-area: SR;
 }
+
+.support h4 {
+  font-size: var(--h4-font-size);
+}
+
 .button {
   display: flex;
   flex-direction: row;
   justify-content: center;
   align-items: center;
-  padding: 7.19783px;
+  padding: 7.2px;
   gap: 7.2px;
 
-  width: 303px;
-  height: 66px;
+  width: var(--button-width);
+  height: var(--button-height);
   left: 753px;
   top: 828px;
-
-  background: #19219a;
   background: color(display-p3 0.106 0.129 0.58);
-  border-radius: 17.9946px;
-
-  font-family: "Manrope";
+  border-radius: var(--button-border-radius);
+  font-family: var(--font-family-manrope);
   font-style: normal;
   font-weight: 500;
-  font-size: 22px;
+  font-size: var(--regular-font-size);
   line-height: 31px;
-
-  color: #ffffff;
   color: color(display-p3 1 1 1);
-
   flex: none;
   order: 0;
   flex-grow: 0;
-
   cursor: pointer;
   transition: 0.2s background-color;
 }

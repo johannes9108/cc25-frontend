@@ -1,7 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+
 
 .container {
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
+  font-family: var(--font-family-manrope);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -42,33 +42,26 @@
 }
 
 .button {
-  width: 280px;
-  height: 66px;
+  width: var(--button-width);
+  height: var(--button-height);
   left: 753px;
   top: 828px;
-
-  background: #19219a;
   background: color(display-p3 0.106 0.129 0.58);
   border-radius: 17.9946px;
-
-  font-family: "Manrope";
+  font-family: var(--font-family-manrope);
   font-weight: 500;
-  font-size: 20px;
-
-  color: #ffffff;
+  font-size: var(--regular-font-size);
   color: color(display-p3 1 1 1);
-
   flex: none;
   order: 0;
   flex-grow: 0;
-
   cursor: pointer;
   transition: 0.2s background-color;
 }
 
 .button:hover{
   background-color: var(--action-primary);
-    color: var(--blue-primary);
+  color: var(--blue-primary);
 }
 
 .button:active{
@@ -77,35 +70,27 @@
 
 .select,
 .change {
-  background: #ffffff;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid #c4c4c4;
   border: 0.5px solid color(display-p3 0.769 0.769 0.769);
-  border-radius: 5px;
+  border-radius: var(--input-border-radius);
   padding: 5px;
   width: 100%;
 }
 
 .input {
-  background: #ffffff;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid #c4c4c4;
   border: 0.5px solid color(display-p3 0.769 0.769 0.769);
-  border-radius: 5px;
+  border-radius: var(--input-border-radius);
   padding: 5px;
 }
 
 .preferences {
   display: flex;
   justify-content: space-between;
-  background: #ffffff;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid #c4c4c4;
   border: 0.5px solid color(display-p3 0.769 0.769 0.769);
-  border-radius: 5px;
+  border-radius: var(--input-border-radius);
   padding: 5px;
-
- 
 }
 
 .preferences input{
@@ -114,15 +99,13 @@
 }
 
 .h2 {
-  font-family: "Manrope";
+  font-family: var(--font-family-manrope);
   font-style: normal;
   font-weight: 600;
-  font-size: 28px;
+  font-size: var(--h2-font-size);
   line-height: 36px;
   display: flex;
   align-items: center;
-
-  color: #1f1f1f;
   color: color(display-p3 0.122 0.122 0.122);
 }
 

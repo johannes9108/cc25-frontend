@@ -4,7 +4,7 @@
   background-color: #00dcb7;
   color: #091e43;
   border: 1px solid #ffff;
-  border-radius: 50px;
+  border-radius: var(--circle-border-radius);
   width: 55px;
   height: 55px;
   display: flex;
@@ -12,26 +12,18 @@
   align-items: center;
   cursor: pointer;
   position: absolute;
-  font-family: "manrope";
+  font-family: var(--font-family-manrope);
   padding: 10px;
   transition: ease-in-out 0.3s;
-  &:hover {
-    transition: ease-in-out 0.3s;
-    background-color: #00dcb7;
-    color: #ffff;
-    border: 1px solid #00dcb7;
-    width: 60px;
-    height: 60px;
-  }
+  
 }
 
-/* .chatBtnContainer{
-    background-color: red;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    justify-content: end;
-    align-items: end;
-  
-    
-} */
+.chatBtn:hover {
+  transition: ease-in-out 0.3s;
+  background-color: #00dcb7;
+  color: #ffff;
+  border: 1px solid #00dcb7;
+  width: 60px;
+  height: 60px;
+}
+

@@ -1,5 +1,6 @@
 "use client";
 import "../../app/globals.css";
+import styles from './styles.module.css'
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../public/Nextract-logo.svg";
@@ -15,9 +16,8 @@ import {
 export default function AsideNav() {
   return (
     <>
-      <ul className="aside-nav">
-        <Image className="NextLogo" src={logo} alt="Nextract logo" />
-
+      <ul className={styles.asideNav}>
+        <Image className={styles.NextLogo} src={logo} alt="Nextract logo" />
         <Link href="/dashboard">
           <li key="dashboard">
             <MdOutlineSpaceDashboard style={{ fontSize: "25px" }} />

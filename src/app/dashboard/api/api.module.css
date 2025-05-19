@@ -23,9 +23,9 @@
   background-color: #4b4b4b;
   width: 100%;
   color: #fcfcfd;
-  font-family: "Manrope";
+  font-family: var(--font-family-manrope);
   font-weight: 500;
-  font-size: 17px;
+  font-size: var(--regular-font-size);
   line-height: 31px;
   margin: 0;
   padding: 0;
@@ -35,9 +35,9 @@
   background-color: #4b4b4b;
   width: 100%;
   color: #fcfcfd;
-  font-family: "Manrope";
+  font-family: var(--font-family-manrope);
   font-weight: 500;
-  font-size: 17px;
+  font-size: var(--regular-font-size);
   line-height: 31px;
   margin: 0;
   padding: 0;
@@ -45,11 +45,10 @@
 
 .inactive {
   width: 100%;
-
-  font-family: "Manrope";
+  font-family: var(--font-family-manrope);
   font-style: normal;
   font-weight: 500;
-  font-size: 17px;
+  font-size: var(--regular-font-size);
   line-height: 31px;
   color: black;
 }
@@ -68,6 +67,7 @@
   flex-direction: row;
   align-items: center;
   column-gap: 20px;
+  border-radius: var(--input-border-radius);
 }
 
 .urlInput .apiInput {
@@ -79,12 +79,18 @@
   height: 40px;
   padding: 0 12px;
   border: 1px solid #c4c4c4;
-  border-radius: 8px;
-  font-size: 16px;
+  border-radius: var(--input-border-radius);
+  font-size: var(--regular-font-size);
   outline: none;
 
   color: lightblue;
   font-style: italic;
+}
+
+
+.apiButtons {
+  display: flex;
+  gap: 20px;
 }
 
 .submitButton {
@@ -95,7 +101,7 @@
   padding: 5px;
   color: white;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--button-border-radius);
   font-weight: bold;
   cursor: pointer;
 
@@ -127,14 +133,14 @@
   width: 40px;
   height: 40px;
   border: 1px solid #c4c4c4;
-  border-radius: 50%;
+  border-radius: var(--circle-border-radius);
   padding: 5px;
   box-sizing: border-box;
 }
 
 .error {
   color: red;
-  font-size: 0.9rem;
+  font-size: var(--regular-font-size);
   margin-top: 0.5rem;
 }
 
@@ -142,7 +148,7 @@
   background-color: #f4f4f4;
   padding: 1rem;
   margin-top: 0.5rem;
-  font-size: 0.9rem;
+  font-size: var(--regular-font-size);
   white-space: pre-wrap;
 }
 
@@ -153,7 +159,7 @@
   margin-top: 24px;
   padding: 10px 30px;
   border: 0.5px solid #c4c4c4;
-  border-radius: 8px;
+  border-radius: var(--container-border-radius);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -191,14 +197,15 @@
 .keyListItem p {
   margin: 0;
   font-weight: 500;
+  font-size: var(--regular-font-size);
 }
 
 .checkbox {
   width: 16px;
   height: 16px;
   appearance: none;
-  border: 1px solid;
-  border-radius: 50px;
+  border: 1px solid #ccc;
+  border-radius: var(--circle-border-radius);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -218,13 +225,14 @@
   padding: 1rem;
   border: 1px solid #ddd;
   background-color: #f9f9f9;
-  border-radius: 6px;
+  border-radius: var(--container-border-radius);
   margin-top: 1rem;
 }
 
 .jsonViewerContainer p {
   font-weight: bold;
   margin-bottom: 0.5rem;
+  font-size: var(--regular-font-size);
 }
 
 .saveConnectButtonContainer {
@@ -239,7 +247,8 @@
   color: #ffffff;
   width: 200px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--button-border-radius);
+  font-size: var(--regular-font-size);
 }
 
 .buttonConnect {
@@ -247,7 +256,8 @@
   color: #ffffff;
   width: 200px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--button-border-radius);
+  font-size: var(--regular-font-size);
 }
 
 .keyButton {
@@ -256,15 +266,15 @@
 
 /* JSON-VIEWER */
 .sectionTitle {
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
-  font-size: 1.25rem;
+  font-family: var(--font-family-manrope);
+  font-size: var(--h2-font-size);
   font-weight: 600;
   margin-bottom: 0.5rem;
 }
 
 .subText {
-  font-family: "Manrope", Arial, Helvetica, sans-serif;
-  font-size: 0.95rem;
+  font-family: var(--font-family-manrope);
+  font-size: var(--regular-font-size);
   color: #555;
   margin-bottom: 1rem;
 }
@@ -273,8 +283,8 @@
   :global(.rjv-container),
   :global(._2IvMF) {
     background-color: #f4f4f4 !important;
-    font-size: 0.95rem;
-    font-family: "Manrope", Arial, Helvetica, sans-serif;
+    font-size: var(--regular-font-size);
+    font-family: var(--font-family-manrope);
     line-height: 1.4;
     color: #1a1c28;
     padding: 1rem;
@@ -304,7 +314,7 @@
 }
 .modalContent {
   background: white;
-  border-radius: 8px;
+  border-radius: var(--container-border-radius);
   text-align: center;
   position: relative;
   width: 500px;
@@ -317,11 +327,13 @@
 .modalContent > input {
   padding: 10px;
   border: 1px solid #ccc;
-  border-radius: 8px;
+  border-radius: var(--input-border-radius);
 }
 .modalContent > button {
   margin: 0 auto;
   cursor: pointer;
+  border-radius: var(--button-border-radius);
+  font-size: var(--regular-font-size);
 }
 .modalContent > button:hover {
   background-color: var(--action-primary);
@@ -333,7 +345,7 @@
   right: 15px;
   color: black;
   border: none;
-  border-radius: 50%;
+  border-radius: var(--circle-border-radius);
   width: 30px;
   height: 30px;
   cursor: pointer;
