@@ -3,12 +3,14 @@ import "../../app/globals.css";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../public/Nextract-logo.svg";
-import { log } from "console";
-import { MdOutlineSpaceDashboard } from "react-icons/md";
-import { FaKey } from "react-icons/fa6";
-import { AiOutlineProduct } from "react-icons/ai";
-import { VscOpenPreview } from "react-icons/vsc";
-import { CiSettings } from "react-icons/ci";
+
+import {
+  MdOutlineSpaceDashboard,
+  MdOutlineContactSupport,
+  MdOutlineBallot,
+  MdOutlineSettings,
+  MdCode,
+} from "react-icons/md";
 
 export default function AsideNav() {
   return (
@@ -24,25 +26,25 @@ export default function AsideNav() {
         </Link>
         <Link href="/dashboard/api">
           <li key="api">
-            <FaKey style={{ fontSize: "25px" }} />
+            <MdCode style={{ fontSize: "25px" }} />
             <p>API</p>
           </li>
         </Link>
         <Link href="/dashboard/products">
           <li key="products">
-            <AiOutlineProduct style={{ fontSize: "25px" }} />
+            <MdOutlineBallot style={{ fontSize: "25px" }} />
             <p>Products</p>
           </li>
         </Link>
         <Link href="/dashboard/settings">
           <li key="settings">
-            <CiSettings style={{ fontSize: "25px" }} />
+            <MdOutlineSettings style={{ fontSize: "25px" }} />
             <p>Settings</p>
           </li>
         </Link>
         <Link href="/dashboard/support">
           <li key="support">
-            {/* <CiSettings style={{ fontSize: "25px" }} /> */}
+            <MdOutlineContactSupport style={{ fontSize: "25px" }} />
             <p>Support</p>
           </li>
         </Link>
