@@ -1,15 +1,15 @@
 /* CONTAINER */
 .previewcontainer {
-  height: auto;
-  max-height: 600px;
-  width: 50vw;
+  min-height: 80%;
+  max-height: 80%;
+  width: 70vw;
   background-color: #fff;
   border: 1px solid #ddd;
   color: black;
   border-radius: var(--container-border-radius);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
-  overflow: auto;
+  overflow: scroll;
   margin: 2rem auto;
 }
 
@@ -20,9 +20,10 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  background-color: blue;
 
   li {
+    max-height: 250px;
+    overflow: scroll;
     background: #fff;
     border: 1px solid #ddd;
     border-radius: var(--input-border-radius);

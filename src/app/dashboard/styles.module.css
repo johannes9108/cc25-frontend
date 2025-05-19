@@ -33,7 +33,7 @@
   color: #1f1f1f;
 }
 
-.container h3{
+.container h3 {
   font-weight: 600;
   font-size: var(--h3-font-size);
   line-height: 36px;
@@ -86,6 +86,8 @@
 
 .recent {
   grid-area: RA;
+  max-height: 365px;
+  overflow: scroll;
 }
 
 .recent h4 {
@@ -127,11 +129,11 @@
   transition: 0.2s background-color;
 }
 
-.button:hover{
+.button:hover {
   background-color: var(--action-primary);
   color: var(--blue-primary);
 }
 
-.button:active{
+.button:active {
   scale: 0.95;
 }

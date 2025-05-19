@@ -171,7 +171,17 @@
   margin: 0;
 }
 
+.keyListItem:nth-child(odd) {
+  background-color: rgba(128, 128, 128, 0.2);
+  color: black;
+}
+
+.keyListItem:nth-child(even) {
+  color: black;
+}
+
 .keyListItem {
+  padding: 5px;
   display: grid;
   grid-template-columns: 70px 100px 130px 40px;
   align-items: center;
