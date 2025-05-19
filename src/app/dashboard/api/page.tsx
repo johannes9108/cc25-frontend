@@ -179,7 +179,7 @@ export default function Api() {
   }, [api]);
   useEffect(() => {
     if (isUpdateMode) {
-      resetChosenKeys(); // Reset chosen keys when in update mode
+      resetChosenKeys();
     }
   }, [isUpdateMode, resetChosenKeys]);
 

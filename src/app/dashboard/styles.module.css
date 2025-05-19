@@ -9,14 +9,14 @@
   height: 100%;
 }
 
-.container h1{
+.container h1 {
   font-size: 48px;
   font-weight: 800;
   line-height: 58px;
   color: #1f1f1f;
 }
 
-.container h3{
+.container h3 {
   font-weight: 600;
   font-size: 28px;
   line-height: 36px;
@@ -47,10 +47,10 @@
 }
 
 .dash h3 {
-    font-weight: 600;
-    font-size: 28px;
-    line-height: 36px;
-    color: #1f1f1f;
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 36px;
+  color: #1f1f1f;
 }
 
 .status {
@@ -75,38 +75,95 @@
   align-items: center;
   padding: 7.19783px;
   gap: 7.2px;
-
   width: 303px;
   height: 66px;
   left: 753px;
   top: 828px;
-
   background: #19219a;
   background: color(display-p3 0.106 0.129 0.58);
   border-radius: 17.9946px;
-
   font-family: "Manrope";
   font-style: normal;
   font-weight: 500;
   font-size: 22px;
   line-height: 31px;
-
   color: #ffffff;
   color: color(display-p3 1 1 1);
-
   flex: none;
   order: 0;
   flex-grow: 0;
-
   cursor: pointer;
   transition: 0.2s background-color;
 }
 
-.button:hover{
+.button:hover {
   background-color: var(--action-primary);
   color: var(--blue-primary);
 }
 
-.button:active{
+.button:active {
+  scale: 0.95;
+}
+
+.modalContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.apiModal {
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  height: 80%;
+  width: 80%;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1001;
+  align-items: center;
+}
+.jsonView {
+  height: 80%;
+  width: 100%;
+  overflow-y: auto;
+}
+.updateBtn,
+.deleteBtn {
+  background-color: var(--blue-primary);
+  border-radius: 17.9946px;
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+  color: #ffffff;
+  color: color(display-p3 1 1 1);
+  cursor: pointer;
+  transition: 0.2s background-color;
+  width: 303px;
+  height: 66px;
+}
+.deleteBtn {
+  background-color: var(--delete-button-red);
+}
+.deleteBtn:hover {
+  background-color: var(--delete-button-red-hover);
+}
+.updateBtn:hover {
+  background-color: var(--action-primary);
+  color: var(--blue-primary);
+}
+.updateBtn:active,
+.deleteBtn:active {
   scale: 0.95;
 }

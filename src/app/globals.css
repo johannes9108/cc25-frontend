@@ -13,6 +13,8 @@
   --light-blue: #d6e4fa;
   --aside-nav-color: #091e43;
   --nav-text-white: #fcfcfd;
+  --delete-button-red: #ff4d4f;
+  --delete-button-red-hover: #ff7875;
 }
 
 body {
@@ -43,17 +45,11 @@ body {
     align-items: center;
     gap: 30px;
     padding: 20px;
-    
-    
-
-    
 
     &:hover {
       color: var(--action-primary);
     }
   }
-
-  
 }
 
 /* API-sida */
@@ -136,12 +132,11 @@ option {
   padding: 0px 10px;
 }
 
-.aside-nav p{
-font-size: 20px;
-font-family: "Manrope";
-
+.aside-nav p {
+  font-size: 20px;
+  font-family: "Manrope";
 }
 
-.NextLogo{
-margin-bottom: 100px;
+.NextLogo {
+  margin-bottom: 100px;
 }

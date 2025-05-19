@@ -8,19 +8,25 @@ import {
   useAPIKeyStore,
   useApiIdStore,
 } from "@/lib/store";
-import { set } from "react-hook-form";
 import Cookies from "js-cookie";
+import { JsonViewer } from "@/components/apiComponents/JsonView";
 
 interface Api {
   id: string;
-  items: {}[];
+  items: [];
   APIname: string;
+  name: string;
+  originalApi: {
+    apiUrl: string;
+  };
 }
 
 export default function Dashboard() {
   const [name, setName] = useState<string>("Nextract");
   const [apiList, setApiList] = useState<Api[]>([]);
   const [productCount, setProductCount] = useState<number>(0);
+  const [showModal, setShowModal] = useState(false);
+  const [activeAPI, setActiveAPI] = useState<Api | null>(null);
 
   const userId = Cookies.get("userData");
 
@@ -32,16 +38,18 @@ export default function Dashboard() {
 
   const router = useRouter();
 
-  useEffect(() => {
-    setAPIkey("");
-    setApi("");
+  const fetchApis = () => {
+    const rawCookie = Cookies.get("userData");
+    if (!rawCookie) {
+      console.error("User cookie not found");
+      return;
+    }
     fetch("http://localhost:3000/dashboard/users/finishedapis", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        //Ta bord denna och lägg till dynamiskt
         userId: JSON.parse(userId!).id,
       }),
     })
@@ -55,24 +63,57 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
-        data.forEach((item: any) => {
-          if (item.items) {
-            setProductCount((prevCount) => prevCount + item.items.length);
-          }
-        });
+        // Räkna produkter på nytt baserat på nya data
+        const count = data.reduce((acc: number, item: any) => {
+          return acc + (Array.isArray(item.items) ? item.items.length : 0);
+        }, 0);
+        setProductCount(count);
       })
       .catch((error) => {
         console.error("Error:", error);
         setApiList([]);
       });
+  };
+
+  useEffect(() => {
+    setAPIkey("");
+    setApi("");
+    fetchApis();
   }, []);
 
   const handleClick = (apiUrl: any) => {
-    setApi(apiUrl.originalApi.apiUrl);
-    //Utrymme för apiKey
+    setActiveAPI(apiUrl);
+  };
+
+  const updateApi = (activeAPI: any) => {
+    setApi(activeAPI.originalApi.apiUrl);
     setAPIkey("Test");
-    setApiId(apiUrl.id);
+    setApiId(activeAPI.id);
     router.push("/dashboard/api?preset=true");
+  };
+
+  const deleteApi = async (id: string) => {
+    try {
+      const res = await fetch(
+        "http://localhost:3000/dashboard/users/delete-api",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ APIId: id }),
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
+      }
+
+      const data = await res.json();
+      console.log("API deleted:", data);
+      fetchApis();
+      setShowModal(false);
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
   };
 
   return (
@@ -81,14 +122,49 @@ export default function Dashboard() {
       <h3>Manage your APIs, products and website content easily.</h3>
       <div className={styles.grid}>
         <div className={styles.dash + " " + styles.status}>
-          <h3>API Status</h3>
-        </div>
-        <div className={styles.dash + " " + styles.products}>
           <h3>Number of Products</h3>
           <h4>{productCount}</h4>
         </div>
+        <div className={styles.dash + " " + styles.products}>
+          <h3>Activity</h3>
+        </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Recent Activity</h3>
+
+          {showModal ? (
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setShowModal(false);
+                }
+              }}
+              className={styles.modalContainer}
+            >
+              <div className={styles.apiModal}>
+                <h1>{activeAPI?.APIname}</h1>
+                <div className={styles.jsonView}>
+                  <JsonViewer json={activeAPI?.items || []} />
+                </div>
+                <button
+                  onClick={() => {
+                    updateApi(activeAPI);
+                  }}
+                  className={styles.updateBtn}
+                >
+                  Update this API
+                </button>
+                <button
+                  onClick={() => {
+                    deleteApi(activeAPI ? activeAPI.id : "");
+                  }}
+                  className={styles.deleteBtn}
+                >
+                  Delete this API
+                </button>
+              </div>
+            </div>
+          ) : null}
+
           <ul>
             {Array.isArray(apiList) &&
               apiList.map((item, index) => {
@@ -97,6 +173,7 @@ export default function Dashboard() {
                     <button
                       onClick={() => {
                         handleClick(item);
+                        setShowModal(true);
                       }}
                       className={styles.button}
                     >
