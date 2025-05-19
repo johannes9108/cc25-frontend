@@ -12,7 +12,7 @@
     background-color: white;
     min-width: 180px;
     padding: 12px;
-    border-radius: 10px;
+    border-radius: var(--container-border-radius);
     box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.08);
     z-index: 1000;
     opacity: 0;
@@ -40,7 +40,7 @@
     padding: 10px 16px;
     cursor: pointer;
     transition: background-color 0.2s ease;
-    border-radius: 6px;
+    border-radius: var(--container-border-radius);
     white-space: nowrap;
   }
   

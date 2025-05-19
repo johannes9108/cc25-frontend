@@ -13,6 +13,18 @@
   --light-blue: #d6e4fa;
   --aside-nav-color: #091e43;
   --nav-text-white: #fcfcfd;
+  --button-border-radius: 10px;
+  --input-border-radius: 5px;
+  --container-border-radius: 10px;
+  --h1-font-size: 2.1rem;
+  --h2-font-size: 2.1rem;
+  --h3-font-size: 2.1rem;
+  --h4-font-size: 1.4rem;
+  --regular-font-size: 1rem;
+  --circle-border-radius: 50%;
+  --font-familiy-manrope: "Manrope", Arial, Helvetica, sans-serif;
+  --button-width: 200px;
+  --button-height: 50px;
 }
 
 body {
@@ -21,127 +33,14 @@ body {
   box-sizing: border-box;
   background-color: white;
   color: var(--off-black);
+  font-family: var(--font-familiy-manrope);
+  font-style: "Manrope";
 }
 
-.aside-nav {
-  align-self: flex-start;
-  position: sticky;
-  padding: 12px;
-  gap: 12px;
-  background-color: var(--aside-nav-color);
-  width: 301px;
-  height: 100vh;
 
-  li {
-    text-align: center;
-    /* padding: 16px 100px; */
 
-    transition: 0.3s;
-    color: var(--nav-text-white);
-    display: flex;
-    width: 100%;
-    align-items: center;
-    gap: 30px;
-    padding: 20px;
-    
-    
 
-    
 
-    &:hover {
-      color: var(--action-primary);
-    }
-  }
 
-  
-}
 
-/* API-sida */
-.api-container {
-  display: flex;
-  flex-direction: column;
-  height: fit-content;
-  align-items: center;
-  padding: 10px;
-  width: 100%;
-}
 
-.content {
-  width: 70%;
-}
-
-.convert-container {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.keyListItem {
-  height: 50px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  font-size: 15px;
-}
-
-.keyListItem > p {
-  width: 50px;
-}
-
-.api-page-input {
-  width: 70%;
-  padding: 10px;
-  margin-top: 10px;
-  margin-bottom: 10px;
-  border: 2px solid #ddd;
-  border-radius: 4px;
-  font-size: 1rem;
-  outline: none;
-  transition: border-color 0.3s;
-}
-
-.api-buttons {
-  display: flex;
-  gap: 20px;
-}
-
-option {
-  color: var(--off-black);
-}
-
-.jsonview-container {
-  margin-top: 20px;
-  border: 2px solid #ddd;
-  padding: 10px;
-  overflow: scroll;
-}
-
-.json {
-  height: 70vh;
-}
-
-.dashboard-container {
-  display: flex;
-}
-
-.dashboard-container-right {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.dashboard-container-right > header {
-  padding: 0px 10px;
-}
-
-.aside-nav p{
-font-size: 20px;
-font-family: "Manrope";
-
-}
-
-.NextLogo{
-margin-bottom: 100px;
-}

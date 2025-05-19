@@ -81,14 +81,14 @@ export default function Dashboard() {
       <h3>Manage your APIs, products and website content easily.</h3>
       <div className={styles.grid}>
         <div className={styles.dash + " " + styles.status}>
-          <h3>API Status</h3>
+          <h4>API Status</h4>
         </div>
         <div className={styles.dash + " " + styles.products}>
-          <h3>Number of Products</h3>
-          <h4>{productCount}</h4>
+          <h4>Number of Products</h4>
+          <p>{productCount}</p>
         </div>
         <div className={styles.dash + " " + styles.recent}>
-          <h3>Recent Activity</h3>
+          <h4>Recent Activity</h4>
           <ul>
             {Array.isArray(apiList) &&
               apiList.map((item, index) => {
@@ -108,7 +108,7 @@ export default function Dashboard() {
           </ul>
         </div>
         <div className={styles.dash + " " + styles.support}>
-          <h3>Support Replies</h3>
+          <h4>Support Replies</h4>
         </div>
       </div>
       <button className={styles.button}>Go to your API settings</button>

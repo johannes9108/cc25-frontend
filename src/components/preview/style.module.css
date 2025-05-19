@@ -6,7 +6,7 @@
   background-color: #fff;
   border: 1px solid #ddd;
   color: black;
-  border-radius: 12px;
+  border-radius: var(--container-border-radius);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
   overflow: auto;
@@ -25,7 +25,7 @@
   li {
     background: #fff;
     border: 1px solid #ddd;
-    border-radius: 8px;
+    border-radius: var(--input-border-radius);
     padding: 1rem;
     text-align: center;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
@@ -42,7 +42,7 @@
     img {
       max-width: 100px;
       height: 100px;
-      border-radius: 6px;
+      border-radius: var(--container-border-radius);
       margin-bottom: 0.75rem;
     }
   }
