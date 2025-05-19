@@ -70,8 +70,8 @@ export const PreviewContainer = forwardRef<HandleSubmit, { API: string }>(
       <div className={styles.previewcontainer}>
         <ul className={styles.productlist}>
           {selectedProducts &&
-            selectedProducts.map((item: any) => (
-              <li key={item.id}>
+            selectedProducts.map((item: any, index: number) => (
+              <li key={index}>
                 {item.image ? (
                   <img src={item.image} alt={item.title} />
                 ) : (
@@ -80,8 +80,14 @@ export const PreviewContainer = forwardRef<HandleSubmit, { API: string }>(
                     <img src={item.images[0]} alt={item.title} />
                   )
                 )}
-                <h2>{item.title}</h2>
-                <h3>{item.price}</h3>
+                {Object.entries(item)
+                  .filter(([key]) => key !== "image" && key !== "images")
+                  .map(([key, value]) => (
+                    <p key={key}>
+                      <span className="font-bold">{key}:</span>{" "}
+                      {value as string}
+                    </p>
+                  ))}
               </li>
             ))}
         </ul>

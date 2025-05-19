@@ -1,6 +1,10 @@
 "use client";
+
 import React, { useRef, useState } from "react";
-import { PreviewContainer, HandleSubmit } from "@/components/preview/PreviewContainer";
+import {
+  PreviewContainer,
+  HandleSubmit,
+} from "@/components/preview/PreviewContainer";
 
 export default function FinishedAPIpreviewContainer() {
   const [apiString, setApiString] = useState("");

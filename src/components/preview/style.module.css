@@ -1,7 +1,6 @@
 /* CONTAINER */
 .previewcontainer {
-  height: auto;
-  max-height: 700px;
+  max-height: 550px;
   width: 70vw;
   background-color: #fff;
   border: 1px solid #ddd;
@@ -22,6 +21,8 @@
   margin: 0;
 
   li {
+    max-height: 250px;
+    overflow: scroll;
     background: #fff;
     border: 1px solid #ddd;
     border-radius: 8px;

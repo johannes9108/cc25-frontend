@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import ProductImageModal from "./ProductImageModal";
 import styles from "./styles.module.css";
 import { useSelectedProductsStore } from "@/lib/store";
+import Link from "next/link";
 
 export interface Product {
   [key: string]: string | string[] | any;
@@ -125,12 +126,9 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
           </ul>
         </div>
       </main>
-      <button
-        className={styles.previewbutton}
-        onClick={() => alert(JSON.stringify(selectedProducts))}
-      >
-        Preview
-      </button>
+      <Link href="/dashboard/preview">
+        <button className={styles.previewbutton}>Preview</button>
+      </Link>
     </>
   );
 };
