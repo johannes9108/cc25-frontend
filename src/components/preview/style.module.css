@@ -1,6 +1,7 @@
 /* CONTAINER */
 .previewcontainer {
-  max-height: 550px;
+  min-height: 80%;
+  max-height: 80%;
   width: 70vw;
   background-color: #fff;
   border: 1px solid #ddd;

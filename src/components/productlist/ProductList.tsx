@@ -1,9 +1,11 @@
 "use client";
+
 import React, { useState } from "react";
-import ProductImageModal from "./ProductImageModal";
-import styles from "./styles.module.css";
-import { useSelectedProductsStore } from "@/lib/store";
 import Link from "next/link";
+
+import ProductImageModal from "./ProductImageModal";
+import { useSelectedProductsStore } from "@/lib/store";
+import styles from "./styles.module.css";
 
 export interface Product {
   [key: string]: string | string[] | any;
