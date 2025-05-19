@@ -12,7 +12,7 @@ interface LogInFormInput {
   password: string;
 }
 
-export default function LoginForm({clicked}: any) {
+export default function LoginForm({ clicked }: any) {
   /* TODO: ta in auth context */
   const router = useRouter();
   const authContext = useAuth();
@@ -26,13 +26,16 @@ export default function LoginForm({clicked}: any) {
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch("http://localhost:3000/dashboard/users/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await fetch(
+        "http://localhost:3000/dashboard/users/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
 
       if (!response.ok) {
         alert("Wrong user or password");
@@ -51,9 +54,17 @@ export default function LoginForm({clicked}: any) {
   };
 
   return (
-    <div className={clicked ? `${styles.loginContainer} ${styles.register}`: `${styles.loginContainer}`}>
+    <div
+      className={
+        clicked
+          ? `${styles.loginContainer} ${styles.register}`
+          : `${styles.loginContainer}`
+      }
+    >
       <h2 className={styles.header}>Welcome back!</h2>
-      <p className={styles.loginMsg}>Access your dashboard to stay connected and in control.</p>
+      <p className={styles.loginMsg}>
+        Access your dashboard to stay connected and in control.
+      </p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
           <p className={styles.inputLabel}>E-mail</p>
@@ -86,7 +97,7 @@ export default function LoginForm({clicked}: any) {
         </fieldset>
 
         <fieldset>
-        <p className={styles.inputLabel}>Password</p>
+          <p className={styles.inputLabel}>Password</p>
           <label className="input validator">
             <svg
               className="h-[1em] opacity-50"
@@ -124,7 +135,9 @@ export default function LoginForm({clicked}: any) {
           </p>
         </fieldset>
 
-        <button type="submit" disabled={clicked ? true : false}>Sign In</button>
+        <button type="submit" disabled={clicked ? true : false}>
+          Sign In
+        </button>
       </form>
     </div>
   );
