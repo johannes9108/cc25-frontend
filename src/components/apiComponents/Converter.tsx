@@ -6,7 +6,7 @@ import { useChosenKeysStore, useShowPreviewStore } from "@/lib/store";
 import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
 import styles from "@/app/dashboard/api/api.module.css";
-import ApiPreviewModal from "../apiPreviewModal/ApiPreviewModal";
+import ApiPreviewModal from "../ApiPreviewModal/ApiPreviewModal";
 
 interface ConverterProps {
   data: object[];

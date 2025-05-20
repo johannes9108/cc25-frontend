@@ -1,4 +1,5 @@
 import styles from "./styles.module.css";
+import Image from "next/image";
 
 const ProductImageModal = ({
   productImage,
@@ -12,7 +13,7 @@ const ProductImageModal = ({
   return (
     <div className={styles.modaloverlay} onClick={onClose}>
       <div className={`${styles.modalcontent}`} onClick={(e) => e.stopPropagation()}>
-        <img src={productImage} alt="Product" />
+        <Image src={productImage} alt="Product" />
         <button className={styles.closebutton} onClick={onClose}>
           Close
         </button>

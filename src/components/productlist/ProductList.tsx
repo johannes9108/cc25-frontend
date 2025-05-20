@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import ProductImageModal from "./ProductImageModal";
 import { useSelectedProductsStore } from "@/lib/store";
@@ -64,7 +65,7 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
 
     if (isImageUrl(product[key])) {
       return (
-        <img
+        <Image
           src={value}
           alt="Product Image"
           className={styles.image}
