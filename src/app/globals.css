@@ -3,6 +3,10 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+html {
+  font-size: 15px;
+}
+
 :root {
   --primary-gray: #f6f6f6;
   --secondary-gray: #d9d9d9;

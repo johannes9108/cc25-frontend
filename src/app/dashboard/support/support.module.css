@@ -1,12 +1,12 @@
 .container {
   margin-top: var(--container-marginTop);
+  width: 100%;
 }
 
 .supportContainer {
   width: 100%;
   border-radius: var(--container-border-radius);
 }
-
 
 .faqContainer {
   width: 80%;
@@ -66,7 +66,7 @@
 }
 
 .linkButton {
-  color: #2563EB;
+  color: #2563eb;
   background: none;
   border: none;
   text-decoration: none;
@@ -87,7 +87,7 @@
   flex-direction: column;
   gap: 0.5rem;
   border-radius: var(--container-border-radius);
-  
+
   max-width: 80%;
   margin: 2rem auto;
 }

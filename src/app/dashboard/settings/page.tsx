@@ -6,7 +6,7 @@ export default function Settings() {
   const [name, setName] = useState("Allan Croftmans");
 
   return (
-    <div className={styles.container}>
+    <>
       <div className={styles.settings}>
         <div className={styles.div}>
           <h2 className={styles.h2}>Language</h2>
@@ -38,6 +38,6 @@ export default function Settings() {
         </div>
       </div>
       <button className={styles.button}>Save settings</button>
-    </div>
+    </>
   );
 }
