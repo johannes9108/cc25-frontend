@@ -267,7 +267,7 @@ export default function Dashboard() {
           )}
         </div>
         <div className={styles.dash + " " + styles.support}>
-          <h3>Support Replies</h3>
+          <h4>Support Replies</h4>
         </div>
       </div>
       <button className={styles.button}>Go to your API settings</button>

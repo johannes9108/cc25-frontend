@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const fetchData = async (api: string, endpoint = "", setState: any) => {
   try {
     const response = await fetch(api + endpoint, {

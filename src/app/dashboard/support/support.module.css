@@ -1,16 +1,22 @@
+.container {
+  margin-top: var(--container-marginTop);
+}
+
 .supportContainer {
   width: 100%;
+  border-radius: var(--container-border-radius);
 }
-/* FAQ */
+
 
 .faqContainer {
   width: 80%;
   margin: 0 auto;
   padding: 2rem;
+  border-radius: var(--container-border-radius);
 }
 
 .faqTitle {
-  font-size: 2rem;
+  font-size: var(--h1-font-size);
   font-weight: 500;
   margin-bottom: 1.5rem;
 }
@@ -19,14 +25,14 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  border-radius: 15px;
+  border-radius: var(--container-border-radius);
 }
 
 .faqItem {
   background-color: #fff;
-  border: 1px solid #ddd;
+  border: var(--border-thickness) solid var(--border-color);
   padding: 1rem 1.25rem;
-  border-radius: 8px;
+  border-radius: var(--input-border-radius);
   cursor: pointer;
   transition: background 0.2s ease;
 }
@@ -44,19 +50,19 @@
 
 .faqAnswer {
   margin-top: 0.75rem;
-  font-size: 0.95rem;
+  font-size: var(--regular-font-size);
   color: #444;
 }
 
 .arrow {
-  font-size: 1.25rem;
+  font-size: var(--regular-font-size);
   transition: transform 0.2s;
 }
 
 .faqFooter {
   margin-top: 2rem;
   text-align: center;
-  font-size: 1.5rem;
+  font-size: var(--regular-font-size);
 }
 
 .linkButton {
@@ -65,6 +71,7 @@
   border: none;
   text-decoration: none;
   cursor: pointer;
+  font-size: var(--regular-font-size);
   font-weight: 500;
   padding: 0;
 }
@@ -79,7 +86,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  border-radius: 15px;
+  border-radius: var(--container-border-radius);
   
   max-width: 80%;
   margin: 2rem auto;
@@ -87,8 +94,8 @@
 
 .contactCard {
   background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: var(--border-thickness) solid var(--border-color);
+  border-radius: var(--input-border-radius);
   padding: 1.5rem 1.75rem;
 }
 
@@ -105,8 +112,8 @@
   width: 100%;
   color: #444;
   padding: 0.75rem 1rem;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  border: var(--border-thickness) solid var(--border-color);
+  border-radius: var(--input-border-radius);
   font-size: 1rem;
   background-color: #fff;
   box-shadow: none;
@@ -121,7 +128,7 @@
   color: white;
   padding: 0.75rem 1.25rem;
   text-align: center;
-  border-radius: 8px;
+  border-radius: var(--button-border-radius);
   font-weight: 500;
   cursor: pointer;
   transition: 0.2s;
@@ -132,5 +139,5 @@
 .buttonPrimary:hover {
   background-color: rgba(37, 99, 235, 0.1);
   color: var(--blue-primary);
-  border: 1px solid var(--blue-primary);
+  border: var(--border-thickness) solid var(--border-color);
 }
