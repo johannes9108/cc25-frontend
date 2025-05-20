@@ -11,6 +11,7 @@ import Cookies from "js-cookie";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
 import Image from "next/image";
 import tickCircle from "@/public/tick-circle.svg";
+import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
 
 interface Api {
@@ -29,6 +30,7 @@ export default function Dashboard() {
   const [productCount, setProductCount] = useState<number>(0);
   const [showModal, setShowModal] = useState(false);
   const [activeAPI, setActiveAPI] = useState<Api | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const userId = Cookies.get("userData");
   let APIKey = useAPIKeyStore((state) => state.key);
@@ -48,6 +50,7 @@ export default function Dashboard() {
       console.error("User cookie not found");
       return;
     }
+
     fetch("http://localhost:3000/dashboard/users/finishedapis", {
       method: "POST",
       headers: {
@@ -72,6 +75,7 @@ export default function Dashboard() {
           return acc + (Array.isArray(item.items) ? item.items.length : 0);
         }, 0);
         setProductCount(count);
+        setIsLoading(false);
 
         setName(
           JSON.parse(rawCookie).company
@@ -83,12 +87,14 @@ export default function Dashboard() {
       .catch((error) => {
         console.error("Error:", error);
         setApiList([]);
+        setIsLoading(false);
       });
   };
 
   useEffect(() => {
     setAPIkey("");
     setApi("");
+    setIsLoading(true);
     fetchApis();
   }, []);
 
@@ -142,9 +148,13 @@ export default function Dashboard() {
         </div>
         <div className={styles.dash + " " + styles.products}>
           <h3>Number of Products</h3>
-          <h4>
-            <motion.pre>{rounded}</motion.pre>
-          </h4>
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <h4>
+              <motion.pre>{rounded}</motion.pre>
+            </h4>
+          )}
         </div>
         <div className={styles.dash + " " + styles.recent}>
           <h3>Your API's</h3>
@@ -181,28 +191,44 @@ export default function Dashboard() {
               </div>
             </div>
           ) : null}
-
-          <ul>
-            {Array.isArray(apiList) &&
-              apiList.map((item, index) => {
-                return (
-                  <li className={styles.listItem} key={item.id}>
-                    <button
-                      onClick={() => {
-                        handleClick(item);
-                        setShowModal(true);
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <ul>
+              {Array.isArray(apiList) &&
+                apiList.map((item, index) => {
+                  return (
+                    <motion.li
+                      className={styles.listItem}
+                      key={item.id}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        duration: 0.4,
+                        scale: {
+                          type: "spring",
+                          visualDuration: 0.4,
+                          bounce: 0.5,
+                        },
                       }}
-                      className={styles.listBtn}
                     >
-                      {item.APIname ? item.APIname : "Unnamed API: " + index}
-                    </button>
-                    <span className={styles.active}>
-                      <Image height={20} src={tickCircle} alt="tickcircle" />
-                    </span>
-                  </li>
-                );
-              })}
-          </ul>
+                      <button
+                        onClick={() => {
+                          handleClick(item);
+                          setShowModal(true);
+                        }}
+                        className={styles.listBtn}
+                      >
+                        {item.APIname ? item.APIname : "Unnamed API: " + index}
+                      </button>
+                      <span className={styles.active}>
+                        <Image height={20} src={tickCircle} alt="tickcircle" />
+                      </span>
+                    </motion.li>
+                  );
+                })}
+            </ul>
+          )}
         </div>
         <div className={styles.dash + " " + styles.support}>
           <h3>Support Replies</h3>
