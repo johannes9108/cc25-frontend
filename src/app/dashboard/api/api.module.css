@@ -155,7 +155,7 @@
 /* Key selection */
 .keyContainer {
   width: var(--container-width);
-  height: var(--container-height);
+  height: 350px;
   margin-top: 24px;
   padding: 10px 30px;
   border: var(--border-thickness) solid #c4c4c4;

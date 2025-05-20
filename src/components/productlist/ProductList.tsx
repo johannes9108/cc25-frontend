@@ -32,7 +32,12 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
 
   const handleImageClick = (product: Product) => {
     setShowModal(true);
-    setProductImage(product.image);
+    if (product.images && product.images.length > 0) {
+      setProductImage(product.images[0]);
+    }else{
+      setProductImage(product.image)
+    }
+
   };
 
   const handleCloseModal = () => {
@@ -63,15 +68,16 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
 
   const renderCell = (product: Product, key: string) => {
     const value = getProductValue(product, key);
-
     if (isImageUrl(product[key])) {
       return (
         <Image
-          src={value}
-          alt="Product Image"
-          className={styles.image}
-          onClick={() => handleImageClick(product)}
-        />
+        src={value}
+        alt="Product Image"
+        className={styles.image}
+        width={50}
+        height={50}
+        onClick={() => handleImageClick(product)}
+      />
       );
     }
 

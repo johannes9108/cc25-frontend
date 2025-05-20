@@ -217,6 +217,18 @@ export default function Api() {
       ) : (
         ""
       )}
+       {confirmationMessage && (
+          <ConfirmationModal
+            isOpen={true}
+            message={confirmationMessage}
+            onConfirm={() => {
+              setConfirmationMessage(null);
+            }}
+            onClose={() => {
+              setConfirmationMessage(null);
+            }}
+          />
+        )}
       <div className={styles.container}>
         <div className={styles.buttoncontainer}>
           <button
@@ -336,15 +348,6 @@ export default function Api() {
             </>
           )}
         </div>
-        {confirmationMessage && (
-          <ConfirmationModal
-            isOpen={true}
-            message={confirmationMessage}
-            onConfirm={() => {
-              setConfirmationMessage(null);
-            }}
-          />
-        )}
       </div>
     </>
   );

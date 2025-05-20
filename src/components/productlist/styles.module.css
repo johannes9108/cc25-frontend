@@ -118,11 +118,13 @@
   width: 100%;
   max-width: 400px;
 
-  img {
+ 
+}
+
+.modalcontent img {
     border-radius: 8px;
     min-width: 100%;
     min-height: 100%;
-  }
 }
 
 .closebutton {
