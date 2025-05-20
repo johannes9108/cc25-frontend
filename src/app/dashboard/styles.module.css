@@ -94,6 +94,7 @@
 .recent {
   grid-area: RA;
   width: 150%;
+  overflow: scroll;
 }
 
 .activityItem {
