@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
 import { useRef, useState } from "react";
 import { useDataStore, useAllDataStore } from "@/lib/store";
-import styles from "@/app/dashboard/api/api.module.css"
+import styles from "@/app/dashboard/api/api.module.css";
 
 export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -28,14 +29,12 @@ export default function FileUpload() {
 
       const data = await res.json();
 
-      
       let normalized = Array.isArray(data)
-          ? data
-          : data.catalog?.product ||
-            data.catalog ||
-            data.products?.product ||
-            data.items ||
-            [data];
+        ? data
+        : data.catalog?.product ||
+          data.catalog ||
+          data.products?.product ||
+          data.items || [data];
 
       if (
         Array.isArray(normalized) &&

@@ -1,6 +1,6 @@
 "use client";
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
 import {
@@ -8,23 +8,21 @@ import {
   useAPIKeyStore,
   useApiIdStore,
 } from "@/lib/store";
-import { set } from "react-hook-form";
 import Cookies from "js-cookie";
 
 interface Api {
   id: string;
-  items: {}[];
+  items: object[];
   APIname: string;
+  originalApi: { apiUrl: string };
 }
 
 export default function Dashboard() {
-  const [name, setName] = useState<string>("Nextract");
+  const [name] = useState<string>("Nextract");
   const [apiList, setApiList] = useState<Api[]>([]);
   const [productCount, setProductCount] = useState<number>(0);
 
   const userId = Cookies.get("userData");
-
-  let APIKey = useAPIKeyStore((state) => state.key);
 
   const setApiId = useApiIdStore((state) => state.setId);
   const setApi = useOriginalAPIStore((state) => state.setApi);
@@ -55,7 +53,7 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
-        data.forEach((item: any) => {
+        data.forEach((item: Api) => {
           if (item.items) {
             setProductCount((prevCount) => prevCount + item.items.length);
           }
@@ -65,9 +63,12 @@ export default function Dashboard() {
         console.error("Error:", error);
         setApiList([]);
       });
-  }, []);
+  });
 
-  const handleClick = (apiUrl: any) => {
+  const handleClick = (apiUrl: {
+    id: string;
+    originalApi: { apiUrl: string };
+  }) => {
     setApi(apiUrl.originalApi.apiUrl);
     //Utrymme för apiKey
     setAPIkey("Test");
