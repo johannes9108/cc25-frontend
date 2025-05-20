@@ -3,7 +3,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-
+import Image from "next/image";
 import ProductImageModal from "./ProductImageModal";
 import { useSelectedProductsStore } from "@/lib/store";
 import styles from "./styles.module.css";
@@ -82,12 +82,14 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
 
     if (isImageUrl(product[key])) {
       return (
-        <img
-          src={value}
-          alt="Product Image"
-          className={styles.image}
-          onClick={() => handleImageClick(product)}
-        />
+        <Image
+        src={value}
+        alt="Product Image"
+        className={styles.image}
+        width={50}
+        height={50}
+        onClick={() => handleImageClick(product)}
+      />
       );
     }
 
