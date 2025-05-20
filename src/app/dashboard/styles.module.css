@@ -32,6 +32,7 @@
     "SR SR RA";
   height: 365px;
   gap: 10px;
+  grid-template-columns: 2fr 1fr 2fr;
 }
 
 .dash {
@@ -56,6 +57,7 @@
 
 .status {
   grid-area: S;
+  overflow-y: scroll;
 }
 
 .products {
@@ -63,13 +65,22 @@
 }
 .products > h4 {
   font-weight: 600;
-  font-size: 4rem;
+  font-size: 3rem;
   color: #1f1f1f;
 }
 
 .recent {
   grid-area: RA;
   width: 150%;
+}
+
+.activityItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  width: 200px;
 }
 
 .support {

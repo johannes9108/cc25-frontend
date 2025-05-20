@@ -13,6 +13,7 @@ import Image from "next/image";
 import tickCircle from "@/public/tick-circle.svg";
 import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { ul } from "motion/react-client";
 
 interface Api {
   id: string;
@@ -22,6 +23,8 @@ interface Api {
   originalApi: {
     apiUrl: string;
   };
+  type: "created" | "updated";
+  date: string;
 }
 
 export default function Dashboard() {
@@ -31,6 +34,7 @@ export default function Dashboard() {
   const [showModal, setShowModal] = useState(false);
   const [activeAPI, setActiveAPI] = useState<Api | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [recentActivities, setRecentActivities] = useState<Api[]>([]);
 
   const userId = Cookies.get("userData");
   let APIKey = useAPIKeyStore((state) => state.key);
@@ -50,6 +54,19 @@ export default function Dashboard() {
       console.error("User cookie not found");
       return;
     }
+
+    fetch("http://localhost:3000/dashboard/users/recent-activitiy", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: JSON.parse(userId!).id,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => setRecentActivities(data))
+      .catch((err) => console.error(err));
 
     fetch("http://localhost:3000/dashboard/users/finishedapis", {
       method: "POST",
@@ -143,11 +160,30 @@ export default function Dashboard() {
       <h3>Manage your APIs, products and website content easily.</h3>
       <div className={styles.grid}>
         <div className={styles.dash + " " + styles.status}>
-          <h3>Number of Products</h3>
-          <h4>{productCount}</h4>
+          <h3>Activity</h3>
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <ul>
+              {recentActivities.map((item, index) => {
+                return (
+                  <li key={item.id + index} className={styles.activityItem}>
+                    {item.APIname}{" "}
+                    <span
+                      style={{
+                        color: item.type === "created" ? "green" : "orange",
+                      }}
+                    >
+                      {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </div>
         <div className={styles.dash + " " + styles.products}>
-          <h3>Number of Products</h3>
+          <h3>Total Products</h3>
           {isLoading ? (
             <LoadingCircleSpinner />
           ) : (
