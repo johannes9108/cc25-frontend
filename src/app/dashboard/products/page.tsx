@@ -47,9 +47,9 @@ export default function Products() {
         className="w-1/2 bg-slate-200 p-2 m-auto"
         onChange={(e) => setSelectedApi(+(e.target as HTMLSelectElement).value)}
       >
-        {data.map((item, index) => (
+        {data.map((item: { APIname: string }, index) => (
           <option key={index} value={index}>
-            {index}
+            {item.APIname}
           </option>
         ))}
       </select>

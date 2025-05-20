@@ -1,0 +1,11 @@
+.linkButton {
+  color: #2563eb;
+  background: none;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: var(--regular-font-size);
+  font-weight: 500;
+  padding: 0;
+  margin: auto;
+}

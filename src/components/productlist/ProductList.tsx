@@ -17,31 +17,25 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
   const [productImage, setProductImage] = useState<string | null>(null);
 
   const isProductSelected = (product: Product): boolean => {
-    return selectedProducts.some((p) => p === product);
+    return selectedProducts.some((p) => {
+      if (product.id && p.id) {
+        return product.id === p.id;
+      }
+      return JSON.stringify(p) === JSON.stringify(product);
+    });
   };
 
   const toggleProductSelection = (product: Product) => {
     setSelectedProducts((prev: Product[]) =>
       isProductSelected(product)
-        ? prev.filter((p) => p !== product)
+        ? prev.filter((p) => {
+            if (product.id && p.id) {
+              return p.id !== product.id;
+            }
+            return JSON.stringify(p) !== JSON.stringify(product);
+          })
         : [...prev, product]
     );
-  };
-
-  const handleImageClick = (product: Product) => {
-    setShowModal(true);
-    setProductImage(product.image);
-  };
-
-  const handleCloseModal = () => {
-    setShowModal(false);
-    setProductImage(null);
-  };
-
-  const getProductValue = (product: Product, key: string): string | any => {
-    const value = product[key];
-    if (Array.isArray(value)) return value[0];
-    return value;
   };
 
   const isImageUrl = (value: any): boolean => {
@@ -59,6 +53,29 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
     return false;
   };
 
+  const handleImageClick = (product: Product) => {
+    const imageField = Object.keys(product).find((key) =>
+      isImageUrl(product[key])
+    );
+
+    if (imageField) {
+      const imageValue = getProductValue(product, imageField);
+      setShowModal(true);
+      setProductImage(imageValue);
+    }
+  };
+
+  const handleCloseImageModal = () => {
+    setShowModal(false);
+    setProductImage(null);
+  };
+
+  const getProductValue = (product: Product, key: string): string | any => {
+    const value = product[key];
+    if (Array.isArray(value)) return value[0];
+    return value;
+  };
+
   const renderCell = (product: Product, key: string) => {
     const value = getProductValue(product, key);
 
@@ -71,6 +88,19 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
           onClick={() => handleImageClick(product)}
         />
       );
+    }
+
+    if (typeof value === "object" && value !== null) {
+      try {
+        return Object.entries(value)
+          .map(
+            ([key, value]) =>
+              `${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`
+          )
+          .join(", ");
+      } catch (error) {
+        return String(value);
+      }
     }
 
     return value;
@@ -89,7 +119,7 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
       {showModal && (
         <ProductImageModal
           productImage={productImage}
-          onClose={handleCloseModal}
+          onClose={handleCloseImageModal}
         />
       )}
       <main className={styles.main}>
@@ -105,15 +135,11 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
               <span className={styles.cell}>Add to preview</span>
             </li>
 
-            {allProducts.map((product: any, index: any) => (
+            {allProducts.map((product: Product, index: number) => (
               <li key={index} className={styles.row}>
-                {uniqueKeys.map((key, index) => (
-                  <span key={index + 1000} className={styles.cell}>
-                    {isImageUrl(product[key])
-                      ? renderCell(product, key)
-                      : typeof product[key] === "object"
-                      ? JSON.stringify(product[key])
-                      : renderCell(product, key)}
+                {uniqueKeys.map((value: string, index: number) => (
+                  <span key={index} className={styles.cell}>
+                    {renderCell(product, value)}
                   </span>
                 ))}
                 <span className={styles.cell}>
