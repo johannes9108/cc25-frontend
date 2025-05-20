@@ -1,3 +1,19 @@
 .helpIcon {
   width: 10px;
 }
+
+.productsContainer{
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: var(--container-marginTop);
+  width: 100%;
+}
+
+.select {
+  width: 900px;
+  border: var(--border-thickness) solid var(--border-color);
+  border-radius: 8px;       
+  padding: 8px;  
+  align-self: center;    
+}

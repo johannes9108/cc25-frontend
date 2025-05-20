@@ -19,11 +19,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  justify-content: center;
   align-items: center;
   background-color: #fcfcfd;
   height: 100%;
   border-radius: var(--container-border-radius);
+  margin-top: var(--container-marginTop);
 }
 
 .container h1{
@@ -57,7 +57,7 @@
   padding: 16px 26px;
   gap: 20px;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--container-border-radius);
 }
 

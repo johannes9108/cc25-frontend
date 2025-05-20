@@ -3,13 +3,13 @@
   margin: 10px auto;
   padding: 10px 0;
   background-color: #fff;
-  border: 1px solid #ddd;
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: 8px;
   max-width: 90%;
 }
 
 .container {
-  height: 75vh;
+  height: var(--container-height);
   overflow-y: scroll;
   overflow-x: scroll;
   margin: 0 auto;
@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #ddd;
+  border-bottom: var(--border-thickness) solid var(--border-color);
   padding: 8px 0;
   min-width: 60vw;
   gap: 20px;

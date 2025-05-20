@@ -2,9 +2,9 @@
 .previewcontainer {
   min-height: 80%;
   max-height: 80%;
-  width: 70vw;
+  width: var(--container-width);
   background-color: #fff;
-  border: 1px solid #ddd;
+  border: var(--border-thickness) solid var(--border-color);
   color: black;
   border-radius: var(--container-border-radius);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
@@ -27,7 +27,7 @@
   max-height: 250px;
   overflow: scroll;
   background: #fff;
-  border: 1px solid #ddd;
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--input-border-radius);
   padding: 1rem;
   text-align: center;
