@@ -7,7 +7,7 @@ import Image from "next/image";
 
 export const PreviewContainer = () => {
   const { selectedProducts } = useSelectedProductsStore();
-
+  console.log(selectedProducts);
   return (
     <div className={styles.previewcontainer}>
       <ul className={styles.productlist}>
@@ -15,11 +15,11 @@ export const PreviewContainer = () => {
           selectedProducts.map((item: any, index: number) => (
             <li key={index + 1000}>
               {item.image ? (
-                <Image src={item.image} alt={item.title} />
+                <Image src={item.image} alt="PreviewImage" width={50} height={50}/>
               ) : (
                 item.images &&
                 item.images.length > 0 && (
-                  <Image src={item.images[0]} alt={item.title} />
+                  <Image src={item.images[0]} alt="PreviewImage" width={50} height={50}/>
                 )
               )}
               {Object.entries(item)
