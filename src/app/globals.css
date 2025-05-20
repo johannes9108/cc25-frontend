@@ -25,6 +25,8 @@
   --font-familiy-manrope: "Manrope", Arial, Helvetica, sans-serif;
   --button-width: 200px;
   --button-height: 50px;
+  --container-margin-top: 10%;
+  --container-minWidth: 60%
 }
 
 body {
