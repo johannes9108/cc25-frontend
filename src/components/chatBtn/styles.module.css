@@ -3,7 +3,7 @@
   right: 10;
   background-color: #00dcb7;
   color: #091e43;
-  border: 1px solid #ffff;
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--circle-border-radius);
   width: 55px;
   height: 55px;

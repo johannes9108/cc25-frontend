@@ -19,11 +19,11 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  justify-content: center;
   align-items: center;
   background-color: #fcfcfd;
   height: 100%;
   border-radius: var(--container-border-radius);
+  margin-top: var(--container-marginTop);
 }
 
 .container h1{
@@ -41,7 +41,7 @@
 }
 
 .grid {
-  width: 950px;
+  width: 60%;
   margin: 0 auto;
   display: grid;
   grid-template-areas:
@@ -49,6 +49,7 @@
     "SR SR RA";
   height: 365px;
   gap: 10px;
+  grid-template-columns: 2fr 1fr 2fr;
 }
 
 .dash {
@@ -57,7 +58,7 @@
   padding: 16px 26px;
   gap: 20px;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--container-border-radius);
 }
 
@@ -70,6 +71,7 @@
 
 .status {
   grid-area: S;
+  overflow-y: scroll;
 }
 
 .status h4 {
@@ -79,6 +81,11 @@
 .products {
   grid-area: P;
 }
+.products > h4 {
+  font-weight: 600;
+  font-size: 3rem;
+  color: #1f1f1f;
+}
 
 .products h4 {
   font-size: var(--h4-font-size);
@@ -86,22 +93,32 @@
 
 .recent {
   grid-area: RA;
-  max-height: 365px;
-  overflow: scroll;
+  width: 150%;
 }
 
-.recent h4 {
-  font-size: var(--h4-font-size);
+.activityItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  width: 200px;
 }
 
 .support {
   grid-area: SR;
 }
-
-.support h4 {
-  font-size: var(--h4-font-size);
+.listItem {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
 }
-
+.active {
+  color: rgb(103, 202, 103);
+  font-style: italic;
+}
 .button {
   display: flex;
   flex-direction: row;
@@ -128,12 +145,88 @@
   cursor: pointer;
   transition: 0.2s background-color;
 }
+.listBtn {
+  width: 80%;
+  cursor: pointer;
+  background: #19219a;
+  border-radius: 17.9946px;
+  font-family: "Manrope";
+  font-weight: 500;
+  font-size: 22px;
 
-.button:hover {
+  color: #ffffff;
+  transition: 0.2s background-color;
+}
+
+.button:hover,
+.listBtn:hover {
   background-color: var(--action-primary);
   color: var(--blue-primary);
 }
 
 .button:active {
+  scale: 0.95;
+}
+
+.modalContainer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+.apiModal {
+  background: white;
+  border-radius: 8px;
+  text-align: center;
+  position: relative;
+  height: 80%;
+  width: 80%;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 1001;
+  align-items: center;
+}
+.jsonView {
+  height: 80%;
+  width: 100%;
+  overflow-y: auto;
+}
+.updateBtn,
+.deleteBtn {
+  background-color: var(--blue-primary);
+  border-radius: 17.9946px;
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 31px;
+  color: #ffffff;
+  color: color(display-p3 1 1 1);
+  cursor: pointer;
+  transition: 0.2s background-color;
+  width: 303px;
+  height: 66px;
+}
+.deleteBtn {
+  background-color: var(--delete-button-red);
+}
+.deleteBtn:hover {
+  background-color: var(--delete-button-red-hover);
+}
+.updateBtn:hover {
+  background-color: var(--action-primary);
+  color: var(--blue-primary);
+}
+.updateBtn:active,
+.deleteBtn:active {
   scale: 0.95;
 }

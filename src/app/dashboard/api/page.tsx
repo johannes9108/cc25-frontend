@@ -1,5 +1,5 @@
 "use client";
-import { useState, useMemo, useEffect, use } from "react";
+import { useState, useMemo, useEffect } from "react";
 import {
   useAPIStore,
   useDataStore,
@@ -24,9 +24,11 @@ import ConfirmationModal from "@/components/apiComponents/confirmationModal";
 
 type FilteredData = {
   key: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value: any;
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ParsedObject = Record<string, any>;
 
 export default function Api() {
@@ -45,14 +47,13 @@ export default function Api() {
   const router = useRouter();
 
   //#region states
-  let api = useAPIStore((state) => state.api);
-  let originalApiKey = useAPIKeyStore((state) => state.key);
-  let data = useDataStore((state) => state.data);
-  let allData = useAllDataStore((state) => state.allData);
-  let chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
-  let showPreview = useShowPreviewStore((state) => state.showPreview);
-  let originalApi = useOriginalAPIStore((state) => state.originalAPI);
-  let APIId = useApiIdStore((state) => state.id);
+  const api = useAPIStore((state) => state.api);
+  const originalApiKey = useAPIKeyStore((state) => state.key);
+  const data = useDataStore((state) => state.data);
+  const allData = useAllDataStore((state) => state.allData);
+  const chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
+  const originalApi = useOriginalAPIStore((state) => state.originalAPI);
+  const APIId = useApiIdStore((state) => state.id);
 
   //#endregion
   //#region setStates
@@ -60,13 +61,13 @@ export default function Api() {
   const setData = useDataStore((state) => state.setData);
   const setAllData = useAllDataStore((state) => state.setAllData);
   const setShowPreview = useShowPreviewStore((state) => state.setShowPreview);
-  const setAPIkey = useAPIKeyStore((state) => state.setKey);
-  const setOriginalApi = useOriginalAPIStore((state) => state.setApi);
-  const setAPIId = useApiIdStore((state) => state.setId);
+  /* const setAPIkey = useAPIKeyStore((state) => state.setKey); */
+  /* const setOriginalApi = useOriginalAPIStore((state) => state.setApi); */
+  /* const setAPIId = useApiIdStore((state) => state.setId); */
 
   //#endregion
   //#region clearStates
-  const clearApi = useAPIStore((state) => state.clearApi);
+  /* const clearApi = useAPIStore((state) => state.clearApi); */
   const clearKey = useAPIKeyStore((state) => state.clearKey);
   const clearOriginalApi = useOriginalAPIStore((state) => state.clearApi);
   const clearAPIId = useApiIdStore((state) => state.clearId);
@@ -168,7 +169,6 @@ export default function Api() {
       fetchData(originalApi, "/1", setData);
       fetchData(originalApi, "", setAllData);
       setIsUpdateMode(true);
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     } else {
       clearOriginalApi();
       clearKey();
@@ -176,10 +176,11 @@ export default function Api() {
       data.length = 0;
       setIsUpdateMode(false);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api]);
   useEffect(() => {
     if (isUpdateMode) {
-      resetChosenKeys(); // Reset chosen keys when in update mode
+      resetChosenKeys();
     }
   }, [isUpdateMode, resetChosenKeys]);
 

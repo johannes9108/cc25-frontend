@@ -1,6 +1,5 @@
 "use client";
-
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
 import {
@@ -8,40 +7,73 @@ import {
   useAPIKeyStore,
   useApiIdStore,
 } from "@/lib/store";
-import { set } from "react-hook-form";
 import Cookies from "js-cookie";
+import { JsonViewer } from "@/components/apiComponents/JsonView";
+import Image from "next/image";
+import tickCircle from "@/public/tick-circle.svg";
+import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { ul } from "motion/react-client";
 
 interface Api {
   id: string;
-  items: {}[];
+  items: [];
   APIname: string;
+  name: string;
+  originalApi: {
+    apiUrl: string;
+  };
+  type: "created" | "updated";
+  date: string;
 }
 
 export default function Dashboard() {
-  const [name, setName] = useState<string>("Nextract");
+  const [name, setName] = useState<string>("you whitout a name");
   const [apiList, setApiList] = useState<Api[]>([]);
   const [productCount, setProductCount] = useState<number>(0);
+  const [showModal, setShowModal] = useState(false);
+  const [activeAPI, setActiveAPI] = useState<Api | null>(null);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [recentActivities, setRecentActivities] = useState<Api[]>([]);
 
   const userId = Cookies.get("userData");
-
   let APIKey = useAPIKeyStore((state) => state.key);
 
   const setApiId = useApiIdStore((state) => state.setId);
   const setApi = useOriginalAPIStore((state) => state.setApi);
   const setAPIkey = useAPIKeyStore((state) => state.setKey);
 
+  const count = useMotionValue(0);
+  const rounded = useTransform(() => Math.round(count.get()));
+
   const router = useRouter();
 
-  useEffect(() => {
-    setAPIkey("");
-    setApi("");
+  const fetchApis = () => {
+    const rawCookie = Cookies.get("userData");
+    if (!rawCookie) {
+      console.error("User cookie not found");
+      return;
+    }
+
+    fetch("http://localhost:3000/dashboard/users/recent-activitiy", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        userId: JSON.parse(userId!).id,
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => setRecentActivities(data))
+      .catch((err) => console.error(err));
+
     fetch("http://localhost:3000/dashboard/users/finishedapis", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        //Ta bord denna och lägg till dynamiskt
         userId: JSON.parse(userId!).id,
       }),
     })
@@ -55,24 +87,71 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
-        data.forEach((item: any) => {
-          if (item.items) {
-            setProductCount((prevCount) => prevCount + item.items.length);
-          }
-        });
+
+        const count = data.reduce((acc: number, item: any) => {
+          return acc + (Array.isArray(item.items) ? item.items.length : 0);
+        }, 0);
+        setProductCount(count);
+        setIsLoading(false);
+
+        setName(
+          JSON.parse(rawCookie).company
+            ? JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
+                JSON.parse(rawCookie).company.slice(1)
+            : "you whitout a name"
+        );
       })
       .catch((error) => {
         console.error("Error:", error);
         setApiList([]);
+        setIsLoading(false);
       });
+  };
+
+  useEffect(() => {
+    setAPIkey("");
+    setApi("");
+    setIsLoading(true);
+    fetchApis();
   }, []);
 
+  useEffect(() => {
+    const controls = animate(count, productCount, { duration: 2 });
+    return () => controls.stop();
+  }, [productCount]);
   const handleClick = (apiUrl: any) => {
-    setApi(apiUrl.originalApi.apiUrl);
-    //Utrymme för apiKey
+    setActiveAPI(apiUrl);
+  };
+
+  const updateApi = (activeAPI: any) => {
+    setApi(activeAPI.originalApi.apiUrl);
     setAPIkey("Test");
-    setApiId(apiUrl.id);
+    setApiId(activeAPI.id);
     router.push("/dashboard/api?preset=true");
+  };
+
+  const deleteApi = async (id: string) => {
+    try {
+      const res = await fetch(
+        "http://localhost:3000/dashboard/users/delete-api",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ APIId: id }),
+        }
+      );
+
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
+      }
+
+      const data = await res.json();
+      console.log("API deleted:", data);
+      fetchApis();
+      setShowModal(false);
+    } catch (err) {
+      console.error("Delete failed:", err);
+    }
   };
 
   return (
@@ -81,31 +160,111 @@ export default function Dashboard() {
       <h3>Manage your APIs, products and website content easily.</h3>
       <div className={styles.grid}>
         <div className={styles.dash + " " + styles.status}>
-          <h4>API Status</h4>
-        </div>
-        <div className={styles.dash + " " + styles.products}>
-          <h4>Number of Products</h4>
-          <p>{productCount}</p>
-        </div>
-        <div className={styles.dash + " " + styles.recent}>
-          <h4>Recent Activity</h4>
-          <ul>
-            {Array.isArray(apiList) &&
-              apiList.map((item, index) => {
+          <h3>Activity</h3>
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <ul>
+              {recentActivities.map((item, index) => {
                 return (
-                  <li key={item.id}>
-                    <button
-                      onClick={() => {
-                        handleClick(item);
+                  <li key={item.id + index} className={styles.activityItem}>
+                    {item.APIname}{" "}
+                    <span
+                      style={{
+                        color: item.type === "created" ? "green" : "orange",
                       }}
-                      className={styles.button}
                     >
-                      {item.APIname ? item.APIname : "Unnamed API: " + index}
-                    </button>
+                      {item.type.charAt(0).toUpperCase() + item.type.slice(1)}
+                    </span>
                   </li>
                 );
               })}
-          </ul>
+            </ul>
+          )}
+        </div>
+        <div className={styles.dash + " " + styles.products}>
+          <h3>Total Products</h3>
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <h4>
+              <motion.pre>{rounded}</motion.pre>
+            </h4>
+          )}
+        </div>
+        <div className={styles.dash + " " + styles.recent}>
+          <h3>Your API's</h3>
+          {showModal ? (
+            <div
+              onClick={(e) => {
+                if (e.target === e.currentTarget) {
+                  setShowModal(false);
+                }
+              }}
+              className={styles.modalContainer}
+            >
+              <div className={styles.apiModal}>
+                <h1>{activeAPI?.APIname}</h1>
+                <div className={styles.jsonView}>
+                  <JsonViewer json={activeAPI?.items || []} />
+                </div>
+                <button
+                  onClick={() => {
+                    updateApi(activeAPI);
+                  }}
+                  className={styles.updateBtn}
+                >
+                  Update this API
+                </button>
+                <button
+                  onClick={() => {
+                    deleteApi(activeAPI ? activeAPI.id : "");
+                  }}
+                  className={styles.deleteBtn}
+                >
+                  Delete this API
+                </button>
+              </div>
+            </div>
+          ) : null}
+          {isLoading ? (
+            <LoadingCircleSpinner />
+          ) : (
+            <ul>
+              {Array.isArray(apiList) &&
+                apiList.map((item, index) => {
+                  return (
+                    <motion.li
+                      className={styles.listItem}
+                      key={item.id}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{
+                        duration: 0.4,
+                        scale: {
+                          type: "spring",
+                          visualDuration: 0.4,
+                          bounce: 0.5,
+                        },
+                      }}
+                    >
+                      <button
+                        onClick={() => {
+                          handleClick(item);
+                          setShowModal(true);
+                        }}
+                        className={styles.listBtn}
+                      >
+                        {item.APIname ? item.APIname : "Unnamed API: " + index}
+                      </button>
+                      <span className={styles.active}>
+                        <Image height={20} src={tickCircle} alt="tickcircle" />
+                      </span>
+                    </motion.li>
+                  );
+                })}
+            </ul>
+          )}
         </div>
         <div className={styles.dash + " " + styles.support}>
           <h4>Support Replies</h4>

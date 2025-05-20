@@ -154,11 +154,11 @@
 
 /* Key selection */
 .keyContainer {
-  width: 1000px;
-  height: 400px;
+  width: var(--container-width);
+  height: var(--container-height);
   margin-top: 24px;
   padding: 10px 30px;
-  border: 0.5px solid #c4c4c4;
+  border: var(--border-thickness) solid #c4c4c4;
   border-radius: var(--container-border-radius);
   overflow-y: auto;
   display: flex;
@@ -190,7 +190,7 @@
 
 .keyListItem > select {
   background-color: white;
-  border: solid 0.5px #c4c4c4;
+  border: solid var(--border-thickness) #c4c4c4;
   color: #1b2194;
 }
 
@@ -204,7 +204,7 @@
   width: 16px;
   height: 16px;
   appearance: none;
-  border: 1px solid #ccc;
+  border: var(--border-thickness) solid #ccc;
   border-radius: var(--circle-border-radius);
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -223,7 +223,7 @@
 /* JSON Viewer */
 .jsonViewerContainer {
   padding: 1rem;
-  border: 1px solid #ddd;
+  border: var(--border-thickness) solid #ddd;
   background-color: #f9f9f9;
   border-radius: var(--container-border-radius);
   margin-top: 1rem;
@@ -326,7 +326,7 @@
 }
 .modalContent > input {
   padding: 10px;
-  border: 1px solid #ccc;
+  border: var(--border-thickness) solid #ccc;
   border-radius: var(--input-border-radius);
 }
 .modalContent > button {
