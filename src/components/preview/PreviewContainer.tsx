@@ -2,6 +2,7 @@
 
 import styles from "./style.module.css";
 import { useSelectedProductsStore } from "@/lib/store";
+import Image from "next/image";
 
 export const PreviewContainer = () => {
   const { selectedProducts } = useSelectedProductsStore();
@@ -13,11 +14,11 @@ export const PreviewContainer = () => {
           selectedProducts.map((item: any, index: number) => (
             <li key={index}>
               {item.image ? (
-                <img src={item.image} alt={item.title} />
+                <Image src={item.image} alt={item.title} />
               ) : (
                 item.images &&
                 item.images.length > 0 && (
-                  <img src={item.images[0]} alt={item.title} />
+                  <Image src={item.images[0]} alt={item.title} />
                 )
               )}
               {Object.entries(item)
