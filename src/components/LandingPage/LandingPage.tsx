@@ -46,8 +46,8 @@ export default function LandingPage() {
             Preview Your Products. Publish with Ease.</h1>
             <p>Streamline your product management and API integrations with ease.</p>
             <div className={styles.buttons}>
-              <button className={styles.signupBtn} onClick={handleClick}>Sign Up</button>
-              <button className={styles.signinBtn} onClick={handleClick}>Sign In</button>
+              <button className={styles.signupBtn} onClick={handleClick}>Get started</button>
+              {/* <button className={styles.signinBtn} onClick={handleClick}>Sign In</button> */}
             </div>
           </section>
           <Image src={hero} alt="hero" className={styles.hero}/>
