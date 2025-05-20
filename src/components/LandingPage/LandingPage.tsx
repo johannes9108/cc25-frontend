@@ -35,7 +35,6 @@ export default function LandingPage() {
             <li><a href="#mission">Our mission</a></li>
             <li><a href="#services">Services</a></li>
             <li><a href="#whyus">Why us</a></li>
-            {/* <li>Reviews</li> */}
             <li><a href="#contacts">Contacts</a></li>
           </ul>
         </header>
@@ -46,8 +45,7 @@ export default function LandingPage() {
             Preview Your Products. Publish with Ease.</h1>
             <p>Streamline your product management and API integrations with ease.</p>
             <div className={styles.buttons}>
-              <button className={styles.signupBtn} onClick={handleClick}>Sign Up</button>
-              <button className={styles.signinBtn} onClick={handleClick}>Sign In</button>
+              <button className={styles.signupBtn} onClick={handleClick}>Get started</button>
             </div>
           </section>
           <Image src={hero} alt="hero" className={styles.hero}/>
@@ -109,7 +107,7 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <Image src={dataimg} alt="img" className={styles.dataimg}/>
+        {/* <Image src={dataimg} alt="img" className={styles.dataimg}/> */}
 
         <footer className={styles.footer}>
           <Image src={logo} alt="logo"/>
