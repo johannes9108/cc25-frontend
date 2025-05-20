@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import ProductList from "@/components/productlist/ProductList";
 import { helpButton as HelpButton } from "@/components/HelpButton/helpBtn";
 import Cookies from "js-cookie";
+import styles from './styles.module.css'
 
 export default function Products() {
   const [finishedApis, setFinishedApis] = useState([]);
@@ -40,11 +41,13 @@ export default function Products() {
   // TODO: GÖR SÅ ATT VI INTE FETCHAR VARJE GÅNG
   return (
     <>
-      <HelpButton title={"hello"} />
+     <HelpButton title={"hello"} />
+  <div className={styles.productsContainer}>
+     
       <select
         name="select"
         id="select"
-        className="w-1/2 bg-slate-200 p-2 m-auto"
+        className={styles.select}
         onChange={(e) => setSelectedApi(+(e.target as HTMLSelectElement).value)}
       >
         {data.map((item, index) => (
@@ -54,6 +57,7 @@ export default function Products() {
         ))}
       </select>
       <ProductList allProducts={finishedApis} />
+      </div>
     </>
   );
 }

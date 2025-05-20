@@ -8,20 +8,19 @@
   justify-content: center;
   align-items: center;
   background-color: #fcfcfd;
-  height: 100%;
+  margin-top: var(--container-marginTop);
 }
 
 .settings {
-  width: 914px;
+  height: var(--container-height);
+  width: var(--container-width);
   height: fit-content;
   display: flex;
   flex-direction: column;
   padding: 32px;
   gap: 28px;
-  background: #ffffff;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid #c4c4c4;
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: 10px;
 }
 
@@ -47,7 +46,7 @@
   left: 753px;
   top: 828px;
   background: color(display-p3 0.106 0.129 0.58);
-  border-radius: 17.9946px;
+  border-radius: var(--button-border-radius);
   font-family: var(--font-family-manrope);
   font-weight: 500;
   font-size: var(--regular-font-size);
@@ -71,7 +70,7 @@
 .select,
 .change {
   background: color(display-p3 1 1 1);
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--input-border-radius);
   padding: 5px;
   width: 100%;
@@ -79,7 +78,7 @@
 
 .input {
   background: color(display-p3 1 1 1);
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--input-border-radius);
   padding: 5px;
 }
@@ -88,7 +87,7 @@
   display: flex;
   justify-content: space-between;
   background: color(display-p3 1 1 1);
-  border: 0.5px solid color(display-p3 0.769 0.769 0.769);
+  border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--input-border-radius);
   padding: 5px;
 }
