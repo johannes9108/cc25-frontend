@@ -86,18 +86,15 @@ html {
     transition: 0.2s;
 }
 
-.content button:hover {
-    transform: scale(1.03);
-}
-
 .signupBtn, .contacts button {
     background-color: #00DCB7;
     color: #091E43;
     margin-right: 32px;
 }
 
-.signinBtn {
+.signupBtn:hover {
     background-color: #091E43;
+    color: white;
     border: 2px solid white;
 }
 
@@ -266,6 +263,7 @@ html {
     justify-content: center;
     gap: 40px;
     padding: 40px 230px;
+    background-color: #001136;
 }
 
 .footer .info {

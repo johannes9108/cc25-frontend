@@ -13,7 +13,7 @@ export const PreviewContainer = () => {
       <ul className={styles.productlist}>
         {selectedProducts &&
           selectedProducts.map((item: any, index: number) => (
-            <li key={index}>
+            <li key={index + 1000}>
               {item.image ? (
                 <Image src={item.image} alt="PreviewImage" width={50} height={50}/>
               ) : (

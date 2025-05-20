@@ -292,7 +292,7 @@ export default function Api() {
 
         <div className={styles.keyContainer}>
           {data.length === 0 ? (
-            <p> Api key list </p>
+            <p> </p>
           ) : toggleJson ? (
             <>
               <h2 className={styles.sectionTitle}>
