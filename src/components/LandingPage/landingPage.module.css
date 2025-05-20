@@ -86,9 +86,9 @@ html {
     transition: 0.2s;
 }
 
-.content button:hover {
+/* .content button:hover {
     transform: scale(1.03);
-}
+} */
 
 .signupBtn, .contacts button {
     background-color: #00DCB7;
@@ -96,8 +96,9 @@ html {
     margin-right: 32px;
 }
 
-.signinBtn {
+.signupBtn:hover {
     background-color: #091E43;
+    color: white;
     border: 2px solid white;
 }
 
