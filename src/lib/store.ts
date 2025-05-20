@@ -56,23 +56,57 @@ export interface SelectedProductsState {
   setSelectedProducts: (
     newSelectedProducts: Product[] | ((prev: Product[]) => Product[])
   ) => void;
+  clearSelectedProducts: () => void;
 }
 
 export const useSelectedProductsStore = create<SelectedProductsState>()(
-  (set) => ({
-    selectedProducts: [],
-    setSelectedProducts: (
-      newSelectedProducts: Product[] | ((prev: Product[]) => Product[])
-    ) =>
-      set(() => ({
-        selectedProducts:
-          typeof newSelectedProducts === "function"
-            ? newSelectedProducts(
-                useSelectedProductsStore.getState().selectedProducts
-              )
-            : newSelectedProducts,
-      })),
-  })
+  (set) => {
+    const loadFromStorage = () => {
+      if (typeof window !== "undefined") {
+        try {
+          const stored = localStorage.getItem("selectedProducts");
+          return stored ? JSON.parse(stored) : [];
+        } catch (error) {
+          console.error("Error loading from localStorage:", error);
+          return [];
+        }
+      }
+      return [];
+    };
+
+    return {
+      selectedProducts: loadFromStorage(),
+      setSelectedProducts: (
+        newSelectedProducts: Product[] | ((prev: Product[]) => Product[])
+      ) => {
+        set((state) => {
+          const updatedProducts =
+            typeof newSelectedProducts === "function"
+              ? newSelectedProducts(state.selectedProducts)
+              : newSelectedProducts;
+
+          if (typeof window !== "undefined") {
+            try {
+              localStorage.setItem(
+                "selectedProducts",
+                JSON.stringify(updatedProducts)
+              );
+            } catch (error) {
+              console.error("Error saving to localStorage:", error);
+            }
+          }
+
+          return { selectedProducts: updatedProducts };
+        });
+      },
+      clearSelectedProducts: () => {
+        if (typeof window !== "undefined") {
+          localStorage.removeItem("selectedProducts");
+        }
+        set({ selectedProducts: [] });
+      },
+    };
+  }
 );
 
 export const useAPIStore = create<APIState>()((set) => ({
