@@ -6,7 +6,6 @@ import cardimg1 from "../../public/apipreview.png"
 import cardimg2 from "../../public/datapreview.png"
 import cardimg3 from "../../public/publishpreview.png"
 import illustration from "../../public/Illustration_User.svg"
-import dataimg from "../../public/dataimg.jpg";
 import squiggle from "../../public/Vector286.svg"
 import facebook from "../../public/Facebook.png"
 import linkedin from "../../public/Linkedin.png"

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
 import {
@@ -26,6 +26,18 @@ interface Api {
   date: string;
 }
 
+interface DataItem {
+  items?: object[];
+}
+
+interface DataObject {
+  id: string;
+  item?: object;
+  originalApi: {
+    apiUrl: string;
+  };
+}
+
 export default function Dashboard() {
   const [name, setName] = useState<string>("you whitout a name");
   const [apiList, setApiList] = useState<Api[]>([]);
@@ -36,7 +48,7 @@ export default function Dashboard() {
   const [recentActivities, setRecentActivities] = useState<Api[]>([]);
 
   const userId = Cookies.get("userData");
-  let APIKey = useAPIKeyStore((state) => state.key);
+  //let APIKey = useAPIKeyStore((state) => state.key);
 
   const setApiId = useApiIdStore((state) => state.setId);
   const setApi = useOriginalAPIStore((state) => state.setApi);
@@ -47,7 +59,7 @@ export default function Dashboard() {
 
   const router = useRouter();
 
-  const fetchApis = () => {
+  const fetchApis = useCallback(() => {
     const rawCookie = Cookies.get("userData");
     if (!rawCookie) {
       console.error("User cookie not found");
@@ -86,8 +98,8 @@ export default function Dashboard() {
       })
       .then((data) => {
         setApiList(data);
-
-        const count = data.reduce((acc: number, item: any) => {
+        const count = data.reduce((acc: number, item: DataItem) => {
+          console.log("the type of item is " + typeof item);
           return acc + (Array.isArray(item.items) ? item.items.length : 0);
         }, 0);
         setProductCount(count);
@@ -105,24 +117,25 @@ export default function Dashboard() {
         setApiList([]);
         setIsLoading(false);
       });
-  };
+  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName]);
 
   useEffect(() => {
     setAPIkey("");
     setApi("");
     setIsLoading(true);
     fetchApis();
-  }, []);
+  }, [fetchApis, setAPIkey, setApi]);
 
   useEffect(() => {
     const controls = animate(count, productCount, { duration: 2 });
     return () => controls.stop();
-  }, [productCount]);
-  const handleClick = (apiUrl: any) => {
+  }, [count,productCount]);
+  const handleClick = (apiUrl: Api) => {
     setActiveAPI(apiUrl);
   };
 
-  const updateApi = (activeAPI: any) => {
+  const updateApi = (activeAPI: DataObject) => {
+    console.log("activeapi typeof " + typeof activeAPI);
     setApi(activeAPI.originalApi.apiUrl);
     setAPIkey("Test");
     setApiId(activeAPI.id);
@@ -192,7 +205,7 @@ export default function Dashboard() {
           )}
         </div>
         <div className={styles.dash + " " + styles.recent}>
-          <h3>Your API's</h3>
+          <h3>Your API&apos;s</h3>
           {showModal ? (
             <div
               onClick={(e) => {
@@ -209,7 +222,9 @@ export default function Dashboard() {
                 </div>
                 <button
                   onClick={() => {
-                    updateApi(activeAPI);
+                    if (activeAPI) {
+                      updateApi(activeAPI);
+                    }
                   }}
                   className={styles.updateBtn}
                 >

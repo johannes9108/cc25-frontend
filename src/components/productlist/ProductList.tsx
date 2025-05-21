@@ -102,6 +102,7 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
           )
           .join(", ");
       } catch (error) {
+        console.log(error);
         return String(value);
       }
     }
