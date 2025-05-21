@@ -1,19 +1,22 @@
 .header {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: var(--border-thickness) solid var(--border-color);
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: var(--border-thickness) solid var(--border-color);
+  padding: 8px 22px 8px 50px;
+  margin-bottom: 1rem;
+  color: #4b4b4b;
 }
 
 .header h3 {
-    font-size: var(--h3-font-size);
+  font-size: 1.4rem;
 }
 
 .header svg {
-    height: 56px;
-    border: var(--border-thickness) solid var(--border-color);
-    border-radius: var(--circle-border-radius);
+  height: 56px;
+  border: var(--border-thickness) solid var(--border-color);
+  border-radius: var(--circle-border-radius);
 }
 
 
@@ -50,4 +53,5 @@
   
     .NextLogo{
       margin-bottom: 100px;
-      }
+      padding: 8px 12px 0px 12px;
+    }
