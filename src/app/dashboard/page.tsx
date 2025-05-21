@@ -13,7 +13,6 @@ import Image from "next/image";
 import tickCircle from "@/public/tick-circle.svg";
 import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import { ul } from "motion/react-client";
 
 interface Api {
   id: string;
