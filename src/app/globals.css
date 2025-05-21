@@ -1,17 +1,14 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
 
 @import "tailwindcss";
 @plugin "daisyui";
-
-html {
-  font-size: 15px;
-}
 
 :root {
   --primary-gray: #f6f6f6;
   --secondary-gray: #d9d9d9;
   --off-black: #1a1c28;
-  --blue-primary: #1b2194;
+  --blue-primary: #091e43;
   --blue-secondary: #0279d4;
   --action-primary: #00dcb7;
   --light-blue: #d6e4fa;
@@ -27,6 +24,7 @@ html {
   --regular-font-size: 1rem;
   --circle-border-radius: 50%;
   --font-familiy-manrope: "Manrope", Arial, Helvetica, sans-serif;
+  --font-familiy-space-mono: "Space Mono", Arial, Helvetica, sans-serif;
   --button-width: 200px;
   --button-height: 50px;
   --container-margin-top: 10%;
