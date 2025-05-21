@@ -13,11 +13,6 @@
   overflow: scroll;
 }
 
-.dashboardContainerRight > header {
-  padding: 0px 10px;
-  margin-bottom: 1rem;
-}
-
 .container {
   font-family: var(--font-family-manrope);
   display: flex;

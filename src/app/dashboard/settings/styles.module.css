@@ -30,19 +30,14 @@
 .button {
   width: var(--button-width);
   height: var(--button-height);
-  left: 753px;
-  top: 828px;
   background: color(display-p3 0.106 0.129 0.58);
   border-radius: var(--button-border-radius);
   font-family: var(--font-family-manrope);
   font-weight: 500;
   font-size: var(--regular-font-size);
   color: color(display-p3 1 1 1);
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-  cursor: pointer;
   transition: 0.2s background-color;
+  margin-top: 18px;
 }
 
 .button:hover {
