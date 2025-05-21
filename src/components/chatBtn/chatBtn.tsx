@@ -1,28 +1,21 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-"use client";
+'use client';
 
 import { useState } from "react";
 import styles from "./styles.module.css";
-import ContactForm from "../contactModal/ContactForm"; // se till att sökvägen stämmer
 import { MdOutlineSupportAgent } from "react-icons/md";
-import Link from "next/link";
+import ChatWindow from "./chatWindow";
 
 export default function ChatBtn() {
   const [clicked, setClicked] = useState(false);
 
-  const handleClick = () => {
-    setClicked(true);
-  };
-
   return (
     <>
-      <Link href="/dashboard/contact">
-        <button className={styles.chatBtn}>
-          <MdOutlineSupportAgent className="w-100 h-10" />
-        </button>
-      </Link>
+      <button className={styles.chatBtn} onClick={() => setClicked(true)}>
+        <MdOutlineSupportAgent className="w-100 h-10" />
+      </button>
 
-      {/* {clicked ? <ContactForm isOpen={clicked} onClose={handleClick} /> : null} */}
+      {clicked && <ChatWindow onClose={() => setClicked(false)}
+        sessionId={null} />}
     </>
   );
 }
