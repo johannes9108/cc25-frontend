@@ -1,4 +1,5 @@
 "use client";
+//#region Imports
 import { useState, useMemo, useEffect } from "react";
 import {
   useAPIStore,
@@ -21,6 +22,8 @@ import styles from "./api.module.css";
 import { useSearchParams } from "next/navigation";
 import { useRouter } from "next/navigation";
 import ConfirmationModal from "@/components/apiComponents/confirmationModal";
+//#endregion
+
 
 type FilteredData = {
   key: string;
@@ -106,6 +109,7 @@ export default function Api() {
     return result;
   }
 
+  //#region SaveData, Flytta denna?
   async function saveData() {
     const savedData = parseFlatArray(filteredData);
 
@@ -139,6 +143,9 @@ export default function Api() {
     }
   }
 
+  //#endregion
+
+  //#region UpdateApi, Flytta denna?
   async function updateApi() {
     const updatedData = parseFlatArray(filteredData);
 
@@ -164,6 +171,8 @@ export default function Api() {
     router.push("/dashboard");
   }
 
+  //#endregion
+
   useEffect(() => {
     if (preset === "true" && originalApi) {
       fetchData(originalApi, "/1", setData);
@@ -187,6 +196,8 @@ export default function Api() {
   return (
     <>
       {showModal ? (
+        <>
+        {/* Göra modal till komponent */}
         <div className={styles.modalContainer}>
           <div className={styles.modalContent}>
             <label>Please name your API</label>
@@ -196,6 +207,7 @@ export default function Api() {
                 setApiName(e.target.value);
               }}
             />
+            {/*Göra knappar till komponenter med props?*/}
             <button
               className={styles.buttonSave}
               onClick={() => {
@@ -214,6 +226,7 @@ export default function Api() {
             </button>
           </div>
         </div>
+        </>
       ) : (
         ""
       )}
