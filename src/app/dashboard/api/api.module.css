@@ -157,7 +157,6 @@
   width: var(--container-width);
   height: 350px;
   margin-top: 24px;
-  padding: 10px 30px;
   border: var(--border-thickness) solid #c4c4c4;
   border-radius: var(--container-border-radius);
   overflow-y: auto;
@@ -181,7 +180,7 @@
 }
 
 .keyListItem {
-  padding: 5px;
+  padding: 8px;
   display: grid;
   grid-template-columns: 70px 100px 130px 40px;
   align-items: center;
@@ -195,7 +194,7 @@
 }
 
 .keyListItem p {
-  margin: 0;
+  margin: 0 8px;
   font-weight: 500;
   font-size: var(--regular-font-size);
 }
@@ -269,14 +268,14 @@
   font-family: var(--font-family-manrope);
   font-size: var(--h2-font-size);
   font-weight: 600;
-  margin-bottom: 0.5rem;
+  margin: 0.5rem 1rem;
 }
 
 .subText {
   font-family: var(--font-family-manrope);
   font-size: var(--regular-font-size);
   color: #555;
-  margin-bottom: 1rem;
+  margin: 1rem;
 }
 
 .jsonView {

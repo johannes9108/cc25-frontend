@@ -26,7 +26,6 @@ export default function Settings() {
             />
             <button>Change</button>
           </div>
-          <input className={styles.input} type="text" placeholder="" />
         </div>
 
         <div className={styles.div}>
