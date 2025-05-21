@@ -30,24 +30,18 @@
 .button {
   width: var(--button-width);
   height: var(--button-height);
-  left: 753px;
-  top: 828px;
-  background: color(display-p3 0.106 0.129 0.58);
+  background: var(--blue-primary);
   border-radius: var(--button-border-radius);
   font-family: var(--font-family-manrope);
   font-weight: 500;
   font-size: var(--regular-font-size);
   color: color(display-p3 1 1 1);
-  flex: none;
-  order: 0;
-  flex-grow: 0;
-  cursor: pointer;
   transition: 0.2s background-color;
+  margin-top: 18px;
 }
 
 .button:hover {
   background-color: var(--action-primary);
-  color: var(--blue-primary);
 }
 
 .button:active {
@@ -61,13 +55,6 @@
   border-radius: var(--input-border-radius);
   padding: 5px;
   width: 100%;
-}
-
-.input {
-  background: color(display-p3 1 1 1);
-  border: var(--border-thickness) solid var(--border-color);
-  border-radius: var(--input-border-radius);
-  padding: 5px;
 }
 
 .preferences {
@@ -88,7 +75,7 @@
   font-family: var(--font-family-manrope);
   font-style: normal;
   font-weight: 600;
-  font-size: var(--h2-font-size);
+  font-size: 1.4rem;
   line-height: 36px;
   display: flex;
   align-items: center;

@@ -4,13 +4,17 @@
 @import "tailwindcss";
 @plugin "daisyui";
 
+html {
+  font-size: 16px;
+}
+
 :root {
   --primary-gray: #f6f6f6;
   --secondary-gray: #d9d9d9;
   --off-black: #1a1c28;
-  --blue-primary: #091e43;
+  --blue-primary: #091E43;
   --blue-secondary: #0279d4;
-  --action-primary: #00dcb7;
+  --action-primary: #00DCB7;
   --light-blue: #d6e4fa;
   --aside-nav-color: #091e43;
   --nav-text-white: #fcfcfd;
@@ -45,4 +49,8 @@ body {
   color: var(--off-black);
   font-family: var(--font-familiy-manrope);
   font-style: "Manrope";
+}
+
+input:focus {
+  border: 2px solid var(--blue-secondary);
 }

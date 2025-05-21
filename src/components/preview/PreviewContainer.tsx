@@ -4,7 +4,7 @@
 import styles from "./style.module.css";
 import { useSelectedProductsStore } from "@/lib/store";
 import Image from "next/image";
-import placeholder from "../../public/hero-landing-page.png";
+import placeholder from "@/public/hero-landing-page.png";
 
 export const PreviewContainer = () => {
   const { selectedProducts } = useSelectedProductsStore();

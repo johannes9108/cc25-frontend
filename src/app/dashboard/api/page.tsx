@@ -1,5 +1,21 @@
 "use client";
+//#region Imports
 import { useState, useMemo, useEffect } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import Cookies from "js-cookie";
+import styles from "./api.module.css";
+//#endregion
+//#region imports for components
+import ConfirmationModal from "@/components/apiComponents/confirmationModal";
+import SaveApiModal from "@/components/apiComponents/SaveApiModal";
+import ViewToggle from "@/components/apiComponents/ViewToggle";
+import ApiInputSection from "@/components/apiComponents/ApiInputSection";
+import SaveConnectButtons from "@/components/apiComponents/SaveConnectButtons";
+import { Converter } from "@/components/apiComponents/Converter";
+import { JsonViewer } from "@/components/apiComponents/JsonView";
+//#endregion
+
+//#region imports for zustand stores
 import {
   useAPIStore,
   useDataStore,
@@ -10,18 +26,9 @@ import {
   useOriginalAPIStore,
   useApiIdStore,
 } from "@/lib/store";
-import { Converter } from "@/components/apiComponents/Converter";
-import { JsonViewer } from "@/components/apiComponents/JsonView";
-import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
-import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
-import { fetchData } from "@/utils/fetchData";
-import Cookies from "js-cookie";
-import FileUpload from "@/components/apiComponents/FileUpload";
-import styles from "./api.module.css";
-import { useSearchParams } from "next/navigation";
-import { useRouter } from "next/navigation";
-import ConfirmationModal from "@/components/apiComponents/confirmationModal";
+//#endregion
 
+//#region types
 type FilteredData = {
   key: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -30,9 +37,15 @@ type FilteredData = {
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type ParsedObject = Record<string, any>;
+//#endregion
+//#region imports for global functions
+import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
+import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
+import { fetchData } from "@/utils/fetchData";
+//#endregion
 
 export default function Api() {
-  const [toggleJson, setToggleJson] = useState(false);
+  const [toggleJson, setToggleJson] = useState<boolean>(false);
   const [apiKey, setApiKey] = useState<string>("");
   const [isUpdateMode, setIsUpdateMode] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
@@ -43,7 +56,6 @@ export default function Api() {
 
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
-
   const router = useRouter();
 
   //#region states
@@ -54,8 +66,8 @@ export default function Api() {
   const chosenKeys = useChosenKeysStore((state) => state.chosenKeys);
   const originalApi = useOriginalAPIStore((state) => state.originalAPI);
   const APIId = useApiIdStore((state) => state.id);
-
   //#endregion
+  
   //#region setStates
   const setApi = useAPIStore((state) => state.setApi);
   const setData = useDataStore((state) => state.setData);
@@ -74,15 +86,18 @@ export default function Api() {
   const resetChosenKeys = useChosenKeysStore((state) => state.resetChosenKeys);
   //#endregion
 
+  //Function to extract key-value pairs from the data
   const keyValuePairs = useMemo<KeyValuePair[]>(
     () => extractKeyValuePairs(allData),
     [allData]
   );
 
+  //Function to filter the key-value pairs based on the chosen keys
   const filteredData = useMemo(() => {
     return keyValuePairs.filter(({ key }) => chosenKeys.includes(key));
   }, [keyValuePairs, chosenKeys]);
 
+  //Function to parse the flat array of filtered data into an array of objects
   function parseFlatArray(filteredData: FilteredData[]): ParsedObject[] {
     const seen = new Set();
     for (const entry of filteredData) {
@@ -106,6 +121,7 @@ export default function Api() {
     return result;
   }
 
+  //Function to save the finished customized API to database
   async function saveData() {
     const savedData = parseFlatArray(filteredData);
 
@@ -138,7 +154,7 @@ export default function Api() {
       console.error("Error:", error);
     }
   }
-
+  //Function to save the finished updated API to database
   async function updateApi() {
     const updatedData = parseFlatArray(filteredData);
 
@@ -161,9 +177,14 @@ export default function Api() {
     } catch (error) {
       console.error("Error updating API:", error);
     }
-    router.push("/dashboard");
+    setTimeout(() => {
+      router.push("/dashboard");
+    }, 2000);
   }
 
+  //#region UseEffects
+
+  //Theese useEffects are used to fetch the data from the API and set the data in the state
   useEffect(() => {
     if (preset === "true" && originalApi) {
       fetchData(originalApi, "/1", setData);
@@ -178,118 +199,60 @@ export default function Api() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [api]);
+
+  //This useEffect is to see if api is in updated mode
   useEffect(() => {
     if (isUpdateMode) {
       resetChosenKeys();
     }
   }, [isUpdateMode, resetChosenKeys]);
+  //#endregion
 
   return (
     <>
       {showModal ? (
-        <div className={styles.modalContainer}>
-          <div className={styles.modalContent}>
-            <label>Please name your API</label>
-            <input
-              type="text"
-              onChange={(e) => {
-                setApiName(e.target.value);
-              }}
-            />
-            <button
-              className={styles.buttonSave}
-              onClick={() => {
-                saveData();
-                setConfirmationMessage("API saved successfully!");
-                setShowModal(!showModal);
-              }}
-            >
-              Save
-            </button>
-            <button
-              className={styles.closebutton}
-              onClick={() => setShowModal(!showModal)}
-            >
-              Close
-            </button>
-          </div>
-        </div>
+        <SaveApiModal
+          apiName={apiName}
+          setApiName={setApiName}
+          onSave={() => {
+            saveData();
+            setConfirmationMessage("API saved successfully!");
+            setShowModal(false);
+            setTimeout(() => {
+              router.push("/dashboard");
+            }, 2000);
+          }}
+          onClose={() => setShowModal(false)}
+        />
       ) : (
         ""
       )}
-       {confirmationMessage && (
-          <ConfirmationModal
-            isOpen={true}
-            message={confirmationMessage}
-            onConfirm={() => {
-              setConfirmationMessage(null);
-            }}
-            onClose={() => {
-              setConfirmationMessage(null);
-            }}
-          />
-        )}
+      {confirmationMessage && (
+        <ConfirmationModal
+          isOpen={true}
+          message={confirmationMessage}
+          onConfirm={() => {
+            setConfirmationMessage(null);
+          }}
+          onClose={() => {
+            setConfirmationMessage(null);
+          }}
+        />
+      )}
       <div className={styles.container}>
-        <div className={styles.buttoncontainer}>
-          <button
-            className={!toggleJson ? styles.activeLeft : styles.inactive}
-            onClick={() => {
-              setToggleJson(false);
-            }}
-          >
-            Simple view
-          </button>
-          <button
-            className={toggleJson ? styles.activeRight : styles.inactive}
-            onClick={() => {
-              setToggleJson(true);
-            }}
-          >
-            Advanced view
-          </button>
-        </div>
-
-        <div className={styles.inputContanier}>
-          <label>URL</label>
-
-          <div className={styles.urlInput}>
-            <input
-              disabled={originalApi ? true : false}
-              type="text"
-              name="api"
-              id="api"
-              placeholder="API URL"
-              className={styles.apiInput}
-              value={originalApi ? originalApi : api}
-              onChange={(event) => setApi(event.target.value)}
-            />
-
-            <button
-              className={styles.submitButton}
-              onClick={() => {
-                fetchData(api, "/1", setData);
-                fetchData(api, "", setAllData);
-              }}
-            >
-              Submit
-            </button>
-            <div className={styles.file}>
-              <FileUpload />
-            </div>
-          </div>
-
-          <label>API Key</label>
-          <input
-            disabled={originalApiKey ? true : false}
-            type="text"
-            name="api-key"
-            placeholder={originalApiKey ? "**********" : "API Key"}
-            id="api-key"
-            className={styles.apiInput}
-            onChange={(event) => setApiKey(event.target.value)}
-          />
-        </div>
-
+        <ViewToggle toggleJson={toggleJson} setToggleJson={setToggleJson} />
+        <ApiInputSection
+          api={api}
+          apiKey={apiKey}
+          originalApi={originalApi}
+          originalApiKey={originalApiKey}
+          setApi={setApi}
+          setApiKey={setApiKey}
+          onSubmit={() => {
+            fetchData(api, "/1", setData);
+            fetchData(api, "", setAllData);
+          }}
+        />
         <div className={styles.keyContainer}>
           {data.length === 0 ? (
             <p> </p>
@@ -310,44 +273,31 @@ export default function Api() {
           )}
         </div>
 
-        <div className={styles.saveConnectButtonContainer}>
-          {originalApi ? (
-            <>
-              <button onClick={updateApi} className={styles.buttonConnect}>
-                Update
-              </button>{" "}
-              <button className={styles.buttonSave}>Cancel</button>
-            </>
-          ) : (
-            <>
-              <button
-                className={styles.buttonConnect}
-                onClick={() => {
-                  if (chosenKeys && chosenKeys.length > 0) {
-                    setShowPreview();
-                  }
-                }}
-              >
-                Preview
-              </button>
-              <button
-                className={styles.buttonSave}
-                onClick={() => {
-                  if (
-                    api &&
-                    api.trim().length > 0 &&
-                    chosenKeys &&
-                    chosenKeys.length > 0
-                  ) {
-                    setShowModal(!showModal);
-                  }
-                }}
-              >
-                Save
-              </button>
-            </>
-          )}
-        </div>
+        <SaveConnectButtons
+          isUpdateMode={!!originalApi}
+          onUpdate={() => {
+            updateApi();
+            setConfirmationMessage("API updated successfully!");
+          }}
+          onCancel={() => router.push("/dashboard")}
+          onPreview={() => {
+            if (chosenKeys && chosenKeys.length > 0) {
+              setShowPreview();
+            }
+          }}
+          onSave={() => {
+            if (
+              api &&
+              api.trim().length > 0 &&
+              chosenKeys &&
+              chosenKeys.length > 0
+            ) {
+              setShowModal(true);
+            }
+          }}
+          chosenKeysLength={chosenKeys.length}
+          apiUrl={api}
+        />
       </div>
     </>
   );
