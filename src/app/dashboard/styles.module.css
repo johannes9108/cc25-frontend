@@ -226,3 +226,23 @@
   font-family: var(--font-familiy-space-mono);
   margin-top: 15px;
 }
+/* Chat history */
+
+.chatHistory {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chatPreview {
+  background: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.chatPreview:hover {
+  background: #e8e8e8;
+}
