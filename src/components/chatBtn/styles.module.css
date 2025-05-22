@@ -44,16 +44,24 @@
 }
 
 .header {
-  background: #1e293b;
-  color: white;
+  background: #ffffff;
+  color: #1a1a1a;
   padding: 10px;
   display: flex;
   justify-content: flex-start;
   column-gap: 5px;
   align-items: center;
+  border-bottom: #e5e7eb solid 1px;
+
 
   button{
     margin-left: auto;
+  }
+
+  button:hover{
+    cursor: pointer;
+    scale: 1.20;
+    transition: 0.5s;
   }
 }
 
@@ -72,7 +80,7 @@
 }
 
 .userMsg {
-  background: #e5e7eb;
+  background: #00DCB7;
   padding: 8px 12px;
   border-radius: 12px;
   max-width: 85%;
@@ -81,6 +89,38 @@
   font-size: 14px;
   color: #1a1a1a;
   text-align: left;
+}
+
+.botMsg {
+  background: #E6E8EC;
+  padding: 8px 12px;
+  border-radius: 12px;
+  max-width: 85%;
+  align-self: flex-start;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: #1a1a1a;
+  text-align: left;
+}
+
+.sendButton {
+  background: var(--blue-primary);
+  border-radius: var(--button-border-radius);
+  font-family: var(--font-family-manrope);
+  font-weight: 500;
+  font-size: var(--regular-font-size);
+  color: color(display-p3 1 1 1);
+  transition: 0.2s background-color;
+  padding: 8px 12px;
+
+}
+
+.sendButton:hover {
+  background-color: var(--action-primary);
+}
+
+.sendButton:active {
+  scale: 0.95;
 }
 
 .chatHistory {
@@ -104,11 +144,20 @@
   background: #e5e7eb;
 }
 
+.inputArea {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 12px;
+  border-top: #e5e7eb solid 1px;
+  padding: 10px 14px 10px 14px;
+}
+
 .inputArea input {
   flex: 1;
   padding: 8px;
   background: white;
   color: black;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 12px;
 }

@@ -15,6 +15,12 @@ import {
 
 import tickCircle from "@/public/tick-circle.svg";
 import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import dynamic from "next/dynamic";
+
+
+
+const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), { ssr: false });
 
 interface Api {
   id: string;
@@ -40,6 +46,12 @@ interface DataObject {
   };
 }
 
+interface ChatSession {
+  id: string;
+  preview: string;
+}
+
+
 export default function Dashboard() {
   const [name, setName] = useState<string>("you whitout a name");
   const [apiList, setApiList] = useState<Api[]>([]);
@@ -48,6 +60,12 @@ export default function Dashboard() {
   const [activeAPI, setActiveAPI] = useState<Api | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [recentActivities, setRecentActivities] = useState<Api[]>([]);
+
+  // Chat
+  const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
+  const [chatOpen, setChatOpen] = useState(false);
+  const [activeChatId, setActiveChatId] = useState<string | null>(null);
+
 
   const userId = Cookies.get("userData");
   //let APIKey = useAPIKeyStore((state) => state.key);
@@ -175,6 +193,19 @@ export default function Dashboard() {
     }
   };
 
+  useEffect(()=> {
+    // Load chat sessions
+    fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
+      .then((res) => res.json())
+      .then(setChatSessions);
+  },[]);
+  
+  const openChat = (sessionId: string | null) => {
+    setActiveChatId(sessionId);
+    setChatOpen(true);
+  };
+
+
   return (
     <div className={styles.container}>
       <h1>Welcome {name} to your Dashboard</h1>
@@ -291,9 +322,27 @@ export default function Dashboard() {
         </div>
         <div className={styles.dash + " " + styles.support}>
           <h4>Support Replies</h4>
-        </div>
+          <div className={styles.chatHistory}>
+            {chatSessions.map((session) => (
+              <div
+                key={session.id}
+                className={styles.chatPreview}
+                onClick={() => openChat(session.id)}
+              >
+                {session.preview}
+              </div>
+            ))}
+          </div>
+          </div>
       </div>
       <button className={styles.button}>Go to your API settings</button>
+
+      {chatOpen && (
+        <ChatWindow
+          onClose={() => setChatOpen(false)}
+          sessionId={activeChatId}
+        />
+      )}
     </div>
   );
 }
