@@ -126,7 +126,7 @@ export default function ChatWindow({
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           placeholder="Ask something..."
         />
-        <button onClick={sendMessage}>Send</button>
+        <button className={styles.sendButton} onClick={sendMessage}>Send</button>
       </div>
     </div>
   );
