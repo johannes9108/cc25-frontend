@@ -1,15 +1,18 @@
 "use client";
 import { useEffect, useState, useCallback } from "react";
-import styles from "./styles.module.css";
 import { useRouter } from "next/navigation";
+import { JsonViewer } from "@/components/apiComponents/JsonView";
+import Cookies from "js-cookie";
+import Image from "next/image";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
+
+import styles from "./styles.module.css";
 import {
   useOriginalAPIStore,
   useAPIKeyStore,
   useApiIdStore,
 } from "@/lib/store";
-import Cookies from "js-cookie";
-import { JsonViewer } from "@/components/apiComponents/JsonView";
-import Image from "next/image";
+
 import tickCircle from "@/public/tick-circle.svg";
 import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
@@ -134,7 +137,14 @@ export default function Dashboard() {
         setApiList([]);
         setIsLoading(false);
       });
-  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName]);
+  }, [
+    userId,
+    setApiList,
+    setRecentActivities,
+    setProductCount,
+    setIsLoading,
+    setName,
+  ]);
 
   useEffect(() => {
     setAPIkey("");
@@ -146,7 +156,7 @@ export default function Dashboard() {
   useEffect(() => {
     const controls = animate(count, productCount, { duration: 2 });
     return () => controls.stop();
-  }, [count,productCount]);
+  }, [count, productCount]);
   const handleClick = (apiUrl: Api) => {
     setActiveAPI(apiUrl);
   };
@@ -230,7 +240,7 @@ export default function Dashboard() {
             <LoadingCircleSpinner />
           ) : (
             <h4>
-              <motion.pre>{rounded}</motion.pre>
+              <motion.pre className={styles.pre}>{rounded}</motion.pre>
             </h4>
           )}
         </div>

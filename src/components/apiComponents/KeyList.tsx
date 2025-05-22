@@ -13,13 +13,7 @@ export const KeyList = ({ keyName, index, onToggle }: KeyListProps) => {
     <div className={styles.keyListItem} key={index}>
       <p>{keyName}</p>
 
-      <select name="Select">
-        <option value="Select">Select</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-      </select>
-      <input type="text" placeholder="Own key name" />
+      {/* <input type="text" placeholder="Own key name" /> */}
       <div>
         <input
           className={styles.checkbox}

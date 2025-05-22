@@ -35,7 +35,7 @@ const SaveConnectButtons: React.FC<SaveConnectButtonsProps> = ({
   }
 
   return (
-    <div className={styles.buttonContainer}>
+    <div className={styles.saveConnectButtonContainer}>
       <button
         className={styles.buttonConnect}
         onClick={onPreview}
