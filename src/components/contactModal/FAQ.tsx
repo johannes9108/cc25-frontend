@@ -1,5 +1,8 @@
 'use client';
 
+import * as motion from "motion/react-client"
+
+
 import { useState } from 'react';
 import ContactForm from './ContactForm';
 import styles from "@/app/dashboard/support/support.module.css"
@@ -68,7 +71,14 @@ export default function Faq() {
               <span className={styles.arrow}>→</span>
             </div>
             {expandedId === id && (
-              <div className={styles.faqAnswer}>{answer}</div>
+              <motion.div className={styles.faqAnswer}
+              initial={{ opacity: 0, scale: 0 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{
+                  duration: 0.2,
+                  scale: { type: "spring", visualDuration: 0.2, bounce: 0.2 },
+              }}
+              >{answer}</motion.div>
             )}
           </div>
         ))}

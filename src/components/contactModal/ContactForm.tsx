@@ -65,12 +65,13 @@ export default function ContactForm() {
   return (
     <section className={styles.faqContainer}>
       <div className={styles.contactContainer}>
+      <h1>Contact Us</h1>
         <div className={styles.contactCard}>
           <form onSubmit={handleSubmit} className={styles.formControl}>
             <input
               name="name"
               type="text"
-              placeholder="Namn"
+              placeholder="Name"
               value={formData.name}
               onChange={handleChange}
               required
@@ -79,7 +80,7 @@ export default function ContactForm() {
             <input
               name="orgNumber"
               type="text"
-              placeholder="Organisationsnummer"
+              placeholder="Organisation number"
               value={formData.orgNumber}
               onChange={handleChange}
               className={styles.input}
@@ -91,15 +92,15 @@ export default function ContactForm() {
               required
               className={styles.select}
             >
-              <option value="">Välj ämne</option>
+              <option value="">What do you need help with?</option>
               <option value="offert">API</option>
               <option value="support">Products</option>
-              <option value="fakturafråga">Fakturafråga</option>
-              <option value="annat">Annat</option>
+              <option value="fakturafråga">Invoice</option>
+              <option value="annat">Other</option>
             </select>
             <textarea
               name="message"
-              placeholder="Meddelande"
+              placeholder="Describe your issue..."
               value={formData.message}
               onChange={handleChange}
               required
@@ -112,17 +113,11 @@ export default function ContactForm() {
               className={styles.fileInput}
             />
             <button type="submit" className={styles.buttonPrimary}>
-              Skicka
+              Submit
             </button>
           </form>
         </div>
       </div>
-      {/* <p className={styles.mt4}>
-        ←{' '}
-        <button className={styles.linkButton} onClick={() => setMode('faq')}>
-          Back to FAQ
-        </button>
-      </p> */}
     </section>
   );
 }
