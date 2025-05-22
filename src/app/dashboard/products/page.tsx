@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import ProductList from "@/components/productlist/ProductList";
 import { helpButton as HelpButton } from "@/components/HelpButton/helpBtn";
 import Cookies from "js-cookie";
-import styles from './styles.module.css'
+import styles from "./styles.module.css";
 
 export default function Products() {
   const [finishedApis, setFinishedApis] = useState([]);
@@ -38,26 +38,26 @@ export default function Products() {
       });
   }, [selectedApi]);
 
-  // TODO: GÖR SÅ ATT VI INTE FETCHAR VARJE GÅNG
   return (
     <>
-     <HelpButton title={"hello"} />
-  <div className={styles.productsContainer}>
-     
-      <select
-        name="select"
-        id="select"
-        className={styles.select}
-        onChange={(e) => setSelectedApi(+(e.target as HTMLSelectElement).value)}
-      >
-        {data.map((item: { APIname: string }, index) => (
-          <option key={index} value={index}>
-            {item.APIname}
-          </option>
-        ))}
-      </select>
-      <ProductList allProducts={finishedApis} />
+      <div className={styles.productsContainer}>
+        <select
+          name="select"
+          id="select"
+          className={styles.select}
+          onChange={(e) =>
+            setSelectedApi(+(e.target as HTMLSelectElement).value)
+          }
+        >
+          {data.map((item: { APIname: string }, index) => (
+            <option key={index} value={index}>
+              {item.APIname}
+            </option>
+          ))}
+        </select>
+        <ProductList allProducts={finishedApis} />
       </div>
+      <HelpButton title={"hello"} />
     </>
   );
 }

@@ -39,6 +39,10 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
     );
   };
 
+  const handleClearSelection = () => {
+    setSelectedProducts([]);
+  };
+
   const isImageUrl = (value: any): boolean => {
     if (typeof value === "string")
       return (
@@ -83,13 +87,13 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
     if (isImageUrl(product[key])) {
       return (
         <Image
-        src={value}
-        alt="Product Image"
-        className={styles.image}
-        width={50}
-        height={50}
-        onClick={() => handleImageClick(product)}
-      />
+          src={value}
+          alt="Product Image"
+          className={styles.image}
+          width={50}
+          height={50}
+          onClick={() => handleImageClick(product)}
+        />
       );
     }
 
@@ -130,37 +134,43 @@ const ProductList = ({ allProducts }: { allProducts: Product[] }) => {
         <div className={styles.container}>
           <ul className={styles.productlist}>
             <li className={`${styles.header} ${styles.row}`}>
+              <span className={styles.cell}>Add to preview</span>
               {uniqueKeys.map((item, index) => (
                 <span key={index} className={styles.cell}>
                   {(item as string).charAt(0).toUpperCase() +
                     (item as string).slice(1)}
                 </span>
               ))}
-              <span className={styles.cell}>Add to preview</span>
             </li>
 
             {allProducts.map((product: Product, index: number) => (
               <li key={index} className={styles.row}>
+                <span className={styles.cell}>
+                  <input
+                    type="checkbox"
+                    className={styles.checkbox}
+                    checked={isProductSelected(product)}
+                    onChange={() => toggleProductSelection(product)}
+                  />
+                </span>
                 {uniqueKeys.map((value: string, index: number) => (
                   <span key={index} className={styles.cell}>
                     {renderCell(product, value)}
                   </span>
                 ))}
-                <span className={styles.cell}>
-                  <input
-                    type="checkbox"
-                    checked={isProductSelected(product)}
-                    onChange={() => toggleProductSelection(product)}
-                  />
-                </span>
               </li>
             ))}
           </ul>
         </div>
       </main>
-      <Link href="/dashboard/preview">
-        <button className={styles.previewbutton}>Preview</button>
-      </Link>
+      <div className={styles.buttoncontainer}>
+        <button className={styles.previewbutton} onClick={handleClearSelection}>
+          Clear Selection
+        </button>
+        <Link href="/dashboard/preview">
+          <button className={styles.previewbutton}>Preview</button>
+        </Link>
+      </div>
     </>
   );
 };
