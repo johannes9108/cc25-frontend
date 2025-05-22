@@ -66,13 +66,13 @@
 }
 
 .linkButton {
-  color: #2563eb;
+  color: var(--blue-primary);
   background: none;
   border: none;
   text-decoration: none;
   cursor: pointer;
   font-size: var(--regular-font-size);
-  font-weight: 500;
+  font-weight: 600;
   padding: 0;
 }
 
@@ -87,8 +87,7 @@
   flex-direction: column;
   gap: 0.5rem;
   border-radius: var(--container-border-radius);
-
-  max-width: 80%;
+  width: 100%;
   margin: 2rem auto;
 }
 
@@ -97,6 +96,7 @@
   border: var(--border-thickness) solid var(--border-color);
   border-radius: var(--input-border-radius);
   padding: 1.5rem 1.75rem;
+  width: 100%;
 }
 
 .formControl {
@@ -125,19 +125,17 @@
 .buttonPrimary {
   all: unset;
   background-color: var(--blue-primary);
-  color: white;
-  padding: 0.75rem 1.25rem;
+  color: var(--nav-text-white);
   text-align: center;
   border-radius: var(--button-border-radius);
   font-weight: 500;
   cursor: pointer;
   transition: 0.2s;
-  width: 50%;
-  margin: auto;
+  width: var(--button-width);
+  height: var(--button-height);
+  margin: 0 auto;
 }
 
 .buttonPrimary:hover {
-  background-color: rgba(37, 99, 235, 0.1);
-  color: var(--blue-primary);
-  border: var(--border-thickness) solid var(--border-color);
+  background-color: var(--blue-primary-hover);
 }

@@ -1,20 +1,5 @@
-"use client"
-import logo from "../../public/Nextract-logo.svg"
-import hero from "../../public/hero-landing-page.png"
-import mission from "../../public/ourMission.svg"
-import cardimg1 from "../../public/apipreview.png"
-import cardimg2 from "../../public/datapreview.png"
-import cardimg3 from "../../public/publishpreview.png"
-import illustration from "../../public/Illustration_User.svg"
-import squiggle from "../../public/Vector286.svg"
-import facebook from "../../public/Facebook.png"
-import linkedin from "../../public/Linkedin.png"
-import instagram from "../../public/Instagram.png"
-import symbol from "../../public/Symbol.svg"
-import globe from "../../public/globe.png"
-import down from "../../public/Down.png"
-import Image from "next/image";
-import styles from "./landingPage.module.css"
+"use client";
+
 import { useRouter } from "next/navigation";
 
 import Card from "../Card/Card";

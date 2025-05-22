@@ -2,7 +2,7 @@
   width: 10px;
 }
 
-.productsContainer{
+.productsContainer {
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -11,9 +11,9 @@
 }
 
 .select {
-  width: 900px;
+  width: 90%;
   border: var(--border-thickness) solid var(--border-color);
-  border-radius: 8px;       
-  padding: 8px;  
+  border-radius: 8px;
+  padding: 8px;
   align-self: center;
 }

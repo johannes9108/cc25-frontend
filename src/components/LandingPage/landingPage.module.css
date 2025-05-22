@@ -88,17 +88,14 @@ html {
   transition: 0.2s;
 }
 
-.signupBtn,
-.contacts button {
-  background-color: #00dcb7;
-  color: #091e43;
+.signupBtn {
+  background-color: var(--action-primary);
+  color: var(--blue-primary);
   margin-right: 32px;
 }
 
 .signupBtn:hover {
-  background-color: #091e43;
-  color: white;
-  border: 2px solid white;
+  background-color: var(--action-primary-hover);
 }
 
 .mission {
@@ -296,5 +293,5 @@ html {
   color: var(--blue-primary);
   border-radius: var(--input-border-radius);
   padding: 6px 14px;
-  margin-top: 6px;
+  margin-top: 10px;
 }

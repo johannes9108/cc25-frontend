@@ -7,14 +7,13 @@
 .dashboardContainerRight {
   display: flex;
   flex-direction: column;
-  align-items: center;
   max-height: 100vh;
+  max-width: 100vw;
   width: 100%;
   overflow: scroll;
 }
 
 .container {
-  font-family: var(--font-family-manrope);
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -28,19 +27,17 @@
 .container h1 {
   font-size: var(--h1-font-size);
   font-weight: 800;
-  line-height: 58px;
-  color: #1f1f1f;
+  color: var(--off-black);
 }
 
 .container h3 {
   font-weight: 600;
   font-size: var(--h3-font-size);
-  line-height: 36px;
   color: #4b4b4b;
 }
 
 .grid {
-  width: 60%;
+  width: 90%;
   margin: 0 auto;
   display: grid;
   grid-template-areas:
@@ -80,10 +77,11 @@
 .products {
   grid-area: P;
 }
+
 .products > h4 {
   font-weight: 600;
-  font-size: 3rem;
-  color: #1f1f1f;
+  font-size: var(--h4-font-size);
+  color: var(--off-black);
 }
 
 .products h4 {
@@ -92,7 +90,7 @@
 
 .recent {
   grid-area: RA;
-  width: 150%;
+  width: 100%;
   overflow: scroll;
 }
 
@@ -102,12 +100,16 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 20px;
-  width: 200px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-familiy-space-mono);
 }
 
 .support {
   grid-area: SR;
+  font-weight: 600;
 }
+
 .listItem {
   display: flex;
   flex-direction: row;
@@ -115,57 +117,45 @@
   align-items: center;
   margin-top: 20px;
 }
+
 .active {
   color: rgb(103, 202, 103);
   font-style: italic;
 }
+
 .button {
-  display: flex;
-  flex-direction: row;
-  justify-content: center;
-  align-items: center;
   padding: 7.2px;
   gap: 7.2px;
-
   width: var(--button-width);
   height: var(--button-height);
-  left: 753px;
-  top: 828px;
-  background: color(display-p3 0.106 0.129 0.58);
+  background: var(--blue-primary);
   border-radius: var(--button-border-radius);
-  font-family: var(--font-family-manrope);
-  font-style: normal;
-  font-weight: 500;
   font-size: var(--regular-font-size);
-  line-height: 31px;
-  color: color(display-p3 1 1 1);
-  flex: none;
-  order: 0;
-  flex-grow: 0;
+  color: var(--nav-text-white);
   cursor: pointer;
   transition: 0.2s background-color;
 }
+
+.button:hover {
+  background-color: var(--blue-primary-hover);
+  opacity: 0.9;
+  transition: all 0.2s ease-in-out;
+}
+
 .listBtn {
-  width: 80%;
   cursor: pointer;
-  background: #19219a;
-  border-radius: 17.9946px;
-  font-family: "Manrope";
-  font-weight: 500;
-  font-size: 22px;
-
-  color: #ffffff;
-  transition: 0.2s background-color;
+  color: var(--off-black);
+  font-family: var(--font-familiy-space-mono);
+  font-size: 14px;
+  font-weight: 600;
 }
 
-.button:hover,
 .listBtn:hover {
-  background-color: var(--action-primary);
-  color: var(--blue-primary);
-}
-
-.button:active {
-  scale: 0.95;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 1px;
+  opacity: 0.9;
+  transition: all 0.2s ease-in-out;
 }
 
 .modalContainer {
@@ -180,8 +170,9 @@
   align-items: center;
   z-index: 1000;
 }
+
 .apiModal {
-  background: white;
+  background: var(--nav-text-white);
   border-radius: 8px;
   text-align: center;
   position: relative;
@@ -195,42 +186,46 @@
   z-index: 1001;
   align-items: center;
 }
+
 .jsonView {
   height: 80%;
   width: 100%;
   overflow-y: auto;
 }
+
 .updateBtn,
 .deleteBtn {
   background-color: var(--blue-primary);
-  border-radius: 17.9946px;
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 500;
-  font-size: 22px;
-  line-height: 31px;
-  color: #ffffff;
-  color: color(display-p3 1 1 1);
+  border-radius: var(--button-border-radius);
+  font-size: var(--regular-font-size);
+  color: var(--nav-text-white);
   cursor: pointer;
   transition: 0.2s background-color;
-  width: 303px;
-  height: 66px;
+  width: var(--button-width);
+  height: var(--button-height);
 }
+
 .deleteBtn {
   background-color: var(--delete-button-red);
 }
 .deleteBtn:hover {
   background-color: var(--delete-button-red-hover);
 }
+
 .updateBtn:hover {
-  background-color: var(--action-primary);
-  color: var(--blue-primary);
+  background-color: var(--blue-primary-hover);
+  color: var(--nav-text-white);
 }
+
 .updateBtn:active,
 .deleteBtn:active {
   scale: 0.95;
 }
 
+.pre {
+  font-family: var(--font-familiy-space-mono);
+  margin-top: 15px;
+}
 /* Chat history */
 
 .chatHistory {
@@ -239,29 +234,6 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-}
-
-.modalOverlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100vw;
-  background: rgba(0, 0, 0, 0.4);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 1000;
-}
-
-.modalContent {
-  background: white;
-  border-radius: 12px;
-  max-width: 600px;
-  width: 100%;
-  max-height: 90vh;
-  overflow: hidden;
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
 }
 
 .chatPreview {

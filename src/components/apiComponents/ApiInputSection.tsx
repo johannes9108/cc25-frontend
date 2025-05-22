@@ -23,7 +23,7 @@ const ApiInputSection: React.FC<ApiInputSelectionProps> = ({
 }) => {
   return (
     <div className={styles.inputContainer}>
-      <label>URL</label>
+      <label className={styles.label}>URL</label>
       <div className={styles.urlInput}>
         <input
           type="text"
@@ -43,7 +43,7 @@ const ApiInputSection: React.FC<ApiInputSelectionProps> = ({
         </div>
       </div>
 
-      <label>API Key</label>
+      <label className={styles.label}>API Key</label>
       <input
         type="text"
         name="api-key"

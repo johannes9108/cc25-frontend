@@ -10,33 +10,35 @@ html {
 
 :root {
   --primary-gray: #f6f6f6;
-  --secondary-gray: #d9d9d9;
+  --secondary-gray: #e8e7e7;
   --off-black: #1a1c28;
-  --blue-primary: #091E43;
+  --blue-primary: #091e43;
+  --blue-primary-hover: #061632;
   --blue-secondary: #0279d4;
-  --action-primary: #00DCB7;
+  --action-primary: #00dcb7;
+  --action-primary-hover: #00c4a3;
   --light-blue: #d6e4fa;
   --aside-nav-color: #091e43;
   --nav-text-white: #fcfcfd;
   --button-border-radius: 10px;
   --input-border-radius: 5px;
   --container-border-radius: 10px;
-  --h1-font-size: 2.1rem;
-  --h2-font-size: 2.1rem;
-  --h3-font-size: 2.1rem;
-  --h4-font-size: 1.4rem;
+  --h1-font-size: 1.5rem;
+  --h2-font-size: 1.3rem;
+  --h3-font-size: 1.1rem;
+  --h4-font-size: 1rem;
   --regular-font-size: 1rem;
   --circle-border-radius: 50%;
   --font-familiy-manrope: "Manrope", Arial, Helvetica, sans-serif;
   --font-familiy-space-mono: "Space Mono", Arial, Helvetica, sans-serif;
   --button-width: 200px;
   --button-height: 50px;
-  --container-margin-top: 10%;
+  --container-margin-top: 20px;
   --container-width: 1000px;
   --container-height: 450px;
   --border-thickness: 0.5px;
   --border-color: #c4c4c4;
-  --container-marginTop: 5%;
+  --container-marginTop: 20px;
   --delete-button-red: #ff4d4f;
   --delete-button-red-hover: #ff7875;
 }
@@ -49,8 +51,4 @@ body {
   color: var(--off-black);
   font-family: var(--font-familiy-manrope);
   font-style: "Manrope";
-}
-
-input:focus {
-  border: 2px solid var(--blue-secondary);
 }
