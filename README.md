@@ -52,7 +52,7 @@ Welcome to your dashboard! Here you are met by an easy-to-read grid layout conta
 
 After permitting the data file our algorithm will then read through the key names that occur in the file structure and compile them in a simplified list, where you, the user, can pick which information is relevant to keep. You can then preview the new file structure and then save and name your new compiled API. 
 
-We also allow our users to view their submitted files in an **advanced view**, which displays the data in it's raw form. 
+We also allow our users to view their submitted files in an **advanced view**, which displays the data in its raw form. 
 #
 ### Products
 From the drop down selection, choose which of your saved APIs you would like to open. Here you will have displayed a list of all the products, now only containing the relevant data you chose in the last step. In this section you can now select from the products in the data file.
