@@ -250,8 +250,8 @@
 .buttonConnect {
   background-color: var(--blue-primary);
   color: var(--nav-text-white);
-  width: 200px;
-  height: 40px;
+  width: var(--button-width);
+  height: var(--button-height);
   border-radius: var(--button-border-radius);
   font-size: var(--regular-font-size);
   cursor: pointer;

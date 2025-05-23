@@ -10,10 +10,12 @@ export default function FinishedAPIpreviewContainer() {
   return (
     <div className="flex flex-col items-center justify-center">
       <PreviewContainer />
-      <span className={styles.linkButton}>
-        <Link href="/dashboard/products">Back to products</Link>
-      </span>
-      <DownloadPreview />
+      <div className="flex flex-row gap-4">
+        <button className={styles.linkButton}>
+          <Link href="/dashboard/products">Back to products</Link>
+        </button>
+        <DownloadPreview />
+      </div>
     </div>
   );
 }

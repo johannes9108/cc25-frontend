@@ -17,7 +17,10 @@ export const extractKeyValuePairs = (arr: object[]): KeyValuePair[] => {
       return;
     }
 
-    if (typeof obj !== "object" || obj === null) return;
+    if (typeof obj !== "object" || obj === null) {
+      console.log("ISSUE HERE");
+      return;
+    }
 
     for (const [key, value] of Object.entries(obj)) {
       if (Array.isArray(value)) {

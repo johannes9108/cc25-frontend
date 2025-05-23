@@ -8,12 +8,26 @@ export const fetchData = async (api: string, endpoint = "", setState: any) => {
       },
     });
 
-    const result = await response.json();
+    // Check if response is empty
+    const text = await response.text();
+    if (!text) {
+      console.error("Error: Empty response from server");
+      return;
+    }
 
-    if (response.ok) {
-      setState(Array.isArray(result) ? result : [result]);
+    try {
+      const result = JSON.parse(text);
+      if (response.ok) {
+        setState(Array.isArray(result) ? result : [result]);
+      }
+    } catch (parseError) {
+      console.error("Error: Invalid JSON response", {
+        status: response.status,
+        statusText: response.statusText,
+        responseText: text,
+      });
     }
   } catch (error) {
-    console.error("Error:", error);
+    console.error("Error: Failed to fetch data", error);
   }
 };

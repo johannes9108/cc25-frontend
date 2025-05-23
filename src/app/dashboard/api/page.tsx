@@ -67,7 +67,7 @@ export default function Api() {
   const originalApi = useOriginalAPIStore((state) => state.originalAPI);
   const APIId = useApiIdStore((state) => state.id);
   //#endregion
-  
+
   //#region setStates
   const setApi = useAPIStore((state) => state.setApi);
   const setData = useDataStore((state) => state.setData);

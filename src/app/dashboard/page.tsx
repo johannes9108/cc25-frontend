@@ -5,6 +5,9 @@ import { JsonViewer } from "@/components/apiComponents/JsonView";
 import Cookies from "js-cookie";
 import Image from "next/image";
 import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import tickCircle from "@/public/tick-circle.svg";
+import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
+import dynamic from "next/dynamic";
 
 import styles from "./styles.module.css";
 import {
@@ -13,14 +16,9 @@ import {
   useApiIdStore,
 } from "@/lib/store";
 
-import tickCircle from "@/public/tick-circle.svg";
-import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import dynamic from "next/dynamic";
-
-
-
-const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), { ssr: false });
+const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), {
+  ssr: false,
+});
 
 interface Api {
   id: string;
@@ -51,7 +49,6 @@ interface ChatSession {
   preview: string;
 }
 
-
 export default function Dashboard() {
   const [name, setName] = useState<string>("you whitout a name");
   const [apiList, setApiList] = useState<Api[]>([]);
@@ -65,7 +62,6 @@ export default function Dashboard() {
   const [chatSessions, setChatSessions] = useState<ChatSession[]>([]);
   const [chatOpen, setChatOpen] = useState(false);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
-
 
   const userId = Cookies.get("userData");
   //let APIKey = useAPIKeyStore((state) => state.key);
@@ -193,18 +189,21 @@ export default function Dashboard() {
     }
   };
 
-  useEffect(()=> {
+  useEffect(() => {
     // Load chat sessions
-    fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
+    fetch(
+      `http://localhost:3000/dashboard/chat/sessions?userId=${
+        JSON.parse(userId!).id
+      }`
+    )
       .then((res) => res.json())
       .then(setChatSessions);
-  },[]);
-  
+  }, []);
+
   const openChat = (sessionId: string | null) => {
     setActiveChatId(sessionId);
     setChatOpen(true);
   };
-
 
   return (
     <div className={styles.container}>
@@ -333,7 +332,7 @@ export default function Dashboard() {
               </div>
             ))}
           </div>
-          </div>
+        </div>
       </div>
       <button className={styles.button}>Go to your API settings</button>
 

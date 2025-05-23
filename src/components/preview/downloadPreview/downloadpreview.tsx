@@ -1,5 +1,6 @@
 import { useSelectedProductsStore } from "@/lib/store";
 import { useRef } from "react";
+import styles from "@/app/dashboard/preview/styles.module.css";
 
 export default function DownloadPreview() {
   const { selectedProducts } = useSelectedProductsStore();
@@ -40,7 +41,9 @@ export default function DownloadPreview() {
         style={{ display: "none" }}
         download="selected_products.html"
       />
-      <button onClick={handleDownload}>Download</button>
+      <button className={styles.linkButton} onClick={handleDownload}>
+        Download
+      </button>
     </div>
   );
 }
