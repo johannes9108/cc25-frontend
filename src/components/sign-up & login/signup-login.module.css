@@ -56,7 +56,7 @@
 
 .signupContainer .header,
 .loginContainer .header {
-  margin-top: 150px;
+  margin-top: 250px;
   font-size: 37px;
   color: var(--off-black);
 }

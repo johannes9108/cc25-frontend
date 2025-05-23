@@ -45,7 +45,7 @@ const ApiInputSection: React.FC<ApiInputSelectionProps> = ({
 
       <label className={styles.label}>API Key</label>
       <input
-        type="text"
+        type="password"
         name="api-key"
         placeholder={originalApiKey ? "**********" : "API Key"}
         id="api-key"

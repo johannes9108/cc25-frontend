@@ -88,6 +88,7 @@ export default function LoginForm({ clicked }: any) {
             <input
               type="email"
               placeholder="Type your e-mail"
+              autoComplete="off"
               required
               {...register("email", { required: true })}
               disabled={clicked ? true : false}

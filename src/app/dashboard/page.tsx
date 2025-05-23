@@ -247,7 +247,7 @@ export default function Dashboard() {
               {recentActivities.map((item, index) => {
                 return (
                   <li key={item.id + index} className={styles.activityItem}>
-                    {item.APIname}{" "}
+                    <p className={styles.APIname}>{item.APIname}</p>
                     <p className={styles.timeText}>
                       {timeAgoOrDate(item.date)}
                     </p>

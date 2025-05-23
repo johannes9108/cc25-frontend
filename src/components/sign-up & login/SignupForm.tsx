@@ -36,7 +36,7 @@ export default function SignupForm({ clicked }: any) {
         console.log(responseData);
         setShowSuccessModal(true);
         setTimeout(() => {
-          router.push("/dashboard");
+          window.location.reload();
         }, 2000);
       } else {
         throw new Error("Could not fetch from server");
@@ -92,6 +92,7 @@ export default function SignupForm({ clicked }: any) {
               <input
                 type="text"
                 placeholder="Type your business name"
+                autoComplete="off"
                 required
                 {...register("company", { required: true })}
                 disabled={clicked ? false : true}
@@ -124,6 +125,7 @@ export default function SignupForm({ clicked }: any) {
               <input
                 type="email"
                 placeholder="Type your e-mail"
+                autoComplete="off"
                 required
                 {...register("email", { required: true })}
                 disabled={clicked ? false : true}
@@ -159,6 +161,7 @@ export default function SignupForm({ clicked }: any) {
               <input
                 disabled={clicked ? false : true}
                 type="password"
+                autoComplete="off"
                 required
                 placeholder="Password"
                 {...register("password", { required: true })}
