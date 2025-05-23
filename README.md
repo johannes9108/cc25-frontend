@@ -27,7 +27,7 @@ Nextract is designed and built by a group of students at Chas Academy located in
 ## What can you do with Nextract?
 
 ### Landing page
-A sleek and modern informational webpage containing our concept and what we can offer. Here you can read all about what our goal as a service is and why you should choose Nextract.
+A sleek and modern informational webpage containing our concept and what we offer. Here you can read all about what our goal as a service is and why you should choose Nextract.
 #
 ### Login / Sign Up
 Forms for login and sign up were decided to be on the same webpage, separated by a sliding element. To become a Nextract user all you need to do is fill out your company name, company email and a unique password.
