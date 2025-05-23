@@ -55,9 +55,9 @@ export default function Products() {
             </option>
           ))}
         </select>
+        {/* <HelpButton title={"hello"} /> */}
         <ProductList allProducts={finishedApis} />
       </div>
-      <HelpButton title={"hello"} />
     </>
   );
 }

@@ -45,9 +45,6 @@ export default function LandingPage() {
           <li>
             <a href="#whyus">Why us</a>
           </li>
-          {/* <li>
-            <a href="#contacts">Contact</a>
-          </li> */}
         </ul>
       </header>
 
@@ -70,6 +67,16 @@ export default function LandingPage() {
         <Image src={mission} alt="info" />
         <section>
           <h1>Our mission</h1>
+          <p>
+            Nextract simplifies data retrieval for startups and small
+            businesses. We eliminate technical barriers so you can easily
+            connect with suppliers and product vendors, manage your data, and
+            focus on growing your business — all without extensive coding
+            knowledge or expensive development teams.
+          </p>
+        </section>
+        <section>
+          <h1>FAQs</h1>
           <p>
             Nextract simplifies data retrieval for startups and small
             businesses. We eliminate technical barriers so you can easily
@@ -143,24 +150,7 @@ export default function LandingPage() {
         </div>
       </div>
 
-      {/* <Image src={squiggle} alt="squiggle" className={styles.squiggle} /> */}
-
-      {/* <section className={styles.contacts} id="contacts">
-        <h2>Join Our Newsletter</h2>
-        <p>
-          Join our newsletter and make product data easy. Get tips, updates, and
-          time-saving tricks
-        </p>
-        <div className={styles.input}>
-          <input type="email" placeholder="Your email" />
-          <button>Subscribe</button>
-        </div>
-      </section> */}
-
-      {/* <Image src={dataimg} alt="img" className={styles.dataimg}/> */}
-
       <footer className={styles.footer}>
-        {/* <Image src={logo} alt="logo" /> */}
         <div className={styles.info}>
           <article>
             <Image src={symbol} alt="symbol" />

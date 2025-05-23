@@ -15,6 +15,7 @@ import {
   useAPIKeyStore,
   useApiIdStore,
 } from "@/lib/store";
+import Link from "next/link";
 
 const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), {
   ssr: false,
@@ -189,6 +190,33 @@ export default function Dashboard() {
     }
   };
 
+  function timeAgoOrDate(isoString: string): string {
+    const now: Date = new Date();
+    const then: Date = new Date(isoString);
+
+    const diffMs = now.getTime() - then.getTime();
+    const diffSec = Math.floor(diffMs / 1000);
+    const diffMin = Math.floor(diffSec / 60);
+    const diffHr = Math.floor(diffMin / 60);
+    const diffDay = Math.floor(diffHr / 24);
+
+    if (diffSec < 60) {
+      return `${diffSec} second${diffSec !== 1 ? "s" : ""} ago`;
+    } else if (diffMin < 60) {
+      return `${diffMin} minute${diffMin !== 1 ? "s" : ""} ago`;
+    } else if (diffHr < 24) {
+      return `${diffHr} hour${diffHr !== 1 ? "s" : ""} ago`;
+    } else if (diffDay < 7) {
+      return `${diffDay} day${diffDay !== 1 ? "s" : ""} ago`;
+    } else {
+      return then.toLocaleDateString("sv-SE", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      });
+    }
+  }
+
   useEffect(() => {
     // Load chat sessions
     fetch(
@@ -220,6 +248,9 @@ export default function Dashboard() {
                 return (
                   <li key={item.id + index} className={styles.activityItem}>
                     {item.APIname}{" "}
+                    <p className={styles.timeText}>
+                      {timeAgoOrDate(item.date)}
+                    </p>
                     <span
                       style={{
                         color: item.type === "created" ? "green" : "orange",
@@ -334,7 +365,9 @@ export default function Dashboard() {
           </div>
         </div>
       </div>
-      <button className={styles.button}>Go to your API settings</button>
+      <Link href="/dashboard/api">
+        <button className={styles.button}>Add new API</button>
+      </Link>
 
       {chatOpen && (
         <ChatWindow

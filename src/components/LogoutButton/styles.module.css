@@ -1,21 +1,12 @@
 .logoutButton {
-    background-color: #e63946;
-    color: white;
-    padding: 10px 20px;
-    font-weight: 600;
-    font-size: var(--regular-font-size);
-    border: var(--border-thickness) solid var(--border-color);
-    border-radius: var(--button-border-radius);
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-    transition: background-color 0.3s ease, transform 0.2s ease;
-  }
-  
-  .logoutButton:hover {
-    background-color: #d62828;
-    transform: scale(1.03);
-  }
-  
-  .logoutButton:active {
-    transform: scale(0.98);
-  }
+  color: var(--nav-text-white);
+  font-size: var(--regular-font-size);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.logoutButton:hover {
+  color: var(--action-primary);
+}

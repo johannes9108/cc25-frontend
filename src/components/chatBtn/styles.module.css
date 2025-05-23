@@ -1,12 +1,6 @@
 .chatBtn {
   bottom: 15;
   right: 10;
-  background-color: #00dcb7;
-  color: #091e43;
-  border: 1px solid #ffff;
-  border-radius: 50px;
-  width: 55px;
-  height: 55px;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -16,22 +10,24 @@
   padding: 10px;
   transition: ease-in-out 0.3s;
   &:hover {
-    transition: ease-in-out 0.3s;
-    background-color: #00dcb7;
     color: #ffff;
-    border: 1px solid #00dcb7;
-    width: 60px;
-    height: 60px;
+    scale: 1.1;
   }
 }
 
+.DataKnut {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
 /* Chatbot window */
 .chatWindow {
   position: fixed;
   bottom: 80px;
   right: 20px;
-  width: 300px;
+  width: 350px;
   height: 400px;
   background: white;
   border: 1px solid #ccc;
@@ -53,22 +49,15 @@
   align-items: center;
   border-bottom: #e5e7eb solid 1px;
 
-
-  button{
+  button {
     margin-left: auto;
   }
 
-  button:hover{
+  button:hover {
     cursor: pointer;
-    scale: 1.20;
+    scale: 1.2;
     transition: 0.5s;
   }
-}
-
-.DataKnut{
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
 }
 
 .chatArea {
@@ -80,7 +69,7 @@
 }
 
 .userMsg {
-  background: #00DCB7;
+  background: #00dcb7;
   padding: 8px 12px;
   border-radius: 12px;
   max-width: 85%;
@@ -92,7 +81,7 @@
 }
 
 .botMsg {
-  background: #E6E8EC;
+  background: #e6e8ec;
   padding: 8px 12px;
   border-radius: 12px;
   max-width: 85%;
@@ -106,17 +95,18 @@
 .sendButton {
   background: var(--blue-primary);
   border-radius: var(--button-border-radius);
-  font-family: var(--font-family-manrope);
   font-weight: 500;
   font-size: var(--regular-font-size);
   color: color(display-p3 1 1 1);
   transition: 0.2s background-color;
-  padding: 8px 12px;
-
+  padding: 6px 18px;
+  cursor: pointer;
 }
 
 .sendButton:hover {
-  background-color: var(--action-primary);
+  background-color: var(--blue-primary-hover);
+  opacity: 0.9;
+  transition: all 0.2s ease-in-out;
 }
 
 .sendButton:active {
@@ -150,7 +140,7 @@
   justify-content: center;
   gap: 12px;
   border-top: #e5e7eb solid 1px;
-  padding: 10px 14px 10px 14px;
+  padding: 10px;
 }
 
 .inputArea input {

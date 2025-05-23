@@ -1,10 +1,12 @@
-'use client';
+"use client";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Cookies from "js-cookie";
 import styles from "./styles.module.css";
+import Image from "next/image";
+import knut from "@/public/knaut.svg";
 
-type ChatRole = 'user' | 'assistant';
+type ChatRole = "user" | "assistant";
 
 interface ChatMessage {
   role: ChatRole;
@@ -26,7 +28,7 @@ export default function ChatWindow({
   const userId = JSON.parse(Cookies.get("userData") || "{}")?.id;
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessions, setSessions] = useState<ChatSession[]>([]);
 
@@ -36,14 +38,16 @@ export default function ChatWindow({
       fetch(`http://localhost:3000/dashboard/chat/session/${sessionId}`)
         .then((res) => res.json())
         .then((data) => {
-          const safeMessages: ChatMessage[] = (data.messages || []).map((m: any) => ({
-            role: m.role as ChatRole,
-            content: m.content,
-          }));
+          const safeMessages: ChatMessage[] = (data.messages || []).map(
+            (m: any) => ({
+              role: m.role as ChatRole,
+              content: m.content,
+            })
+          );
           setMessages(safeMessages);
         });
     } else {
-      setMessages([{ role: 'assistant', content: 'Hi, how can I help you?' }]);
+      setMessages([{ role: "assistant", content: "Hi, how can I help you?" }]);
     }
   }, [sessionId]);
 
@@ -57,8 +61,8 @@ export default function ChatWindow({
   const sendMessage = async () => {
     if (!input.trim()) return;
 
-    const userMsg: ChatMessage = { role: 'user', content: input };
-    setInput('');
+    const userMsg: ChatMessage = { role: "user", content: input };
+    setInput("");
     setLoading(true);
 
     try {
@@ -69,7 +73,7 @@ export default function ChatWindow({
       });
 
       const assistantMsg: ChatMessage = {
-        role: 'assistant',
+        role: "assistant",
         content: res.data.reply,
       };
 
@@ -78,14 +82,16 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${userId}`)
+          fetch(
+            `http://localhost:3000/dashboard/chat/sessions?userId=${userId}`
+          )
             .then((res) => res.json())
             .then(setSessions);
         }, 500);
       }
     } catch (error) {
       const errorMsg: ChatMessage = {
-        role: 'assistant',
+        role: "assistant",
         content: "⚠️ Failed to respond.",
       };
       setMessages((prev) => [...prev, userMsg, errorMsg]);
@@ -97,11 +103,7 @@ export default function ChatWindow({
   return (
     <div className={styles.chatWindow}>
       <div className={styles.header}>
-        <img
-          className={styles.DataKnut}
-          src="https://img.freepik.com/premium-vector/human-chat-icon_996135-40047.jpg"
-          alt="DataKnut"
-        />
+        <Image className={styles.DataKnut} src={knut} alt="DataKnut" />
         <strong>DataKnut</strong>
         <button onClick={onClose}>✖</button>
       </div>
@@ -111,7 +113,7 @@ export default function ChatWindow({
         {messages.map((msg, i) => (
           <div
             key={i}
-            className={msg.role === 'user' ? styles.userMsg : styles.botMsg}
+            className={msg.role === "user" ? styles.userMsg : styles.botMsg}
           >
             {msg.content}
           </div>
@@ -126,7 +128,9 @@ export default function ChatWindow({
           onKeyDown={(e) => e.key === "Enter" && sendMessage()}
           placeholder="Ask something..."
         />
-        <button className={styles.sendButton} onClick={sendMessage}>Send</button>
+        <button className={styles.sendButton} onClick={sendMessage}>
+          Send
+        </button>
       </div>
     </div>
   );

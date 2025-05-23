@@ -1,7 +1,7 @@
 /* CONTAINER */
 .previewcontainer {
-  height: var(--container-height);
-  width: var(--container-width);
+  height: 70vh;
+  width: 70vw;
   background-color: #fff;
   border: var(--border-thickness) solid var(--border-color);
   color: var(--off-black);

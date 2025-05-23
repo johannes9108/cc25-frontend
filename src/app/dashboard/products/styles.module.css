@@ -6,8 +6,9 @@
   display: flex;
   align-items: center;
   flex-direction: column;
-  margin-top: var(--container-marginTop);
+  justify-content: center;
   width: 100%;
+  height: 100%;
 }
 
 .select {

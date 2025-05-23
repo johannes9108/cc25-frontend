@@ -1,9 +1,10 @@
 "use client";
 import "../../app/globals.css";
-import styles from './styles.module.css'
+import styles from "./styles.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import logo from "../../public/Nextract-logo.svg";
+import { LogoutBtn } from "../LogoutButton/logoutBtn";
 
 import {
   MdOutlineSpaceDashboard,
@@ -48,6 +49,9 @@ export default function AsideNav() {
             <p>Support</p>
           </li>
         </Link>
+        <li>
+          <LogoutBtn />
+        </li>
       </ul>
     </>
   );
