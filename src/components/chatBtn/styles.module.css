@@ -48,16 +48,16 @@
   column-gap: 5px;
   align-items: center;
   border-bottom: #e5e7eb solid 1px;
+}
 
-  button {
-    margin-left: auto;
-  }
+.closebutton {
+  margin-left: auto;
+}
 
-  button:hover {
-    cursor: pointer;
-    scale: 1.2;
-    transition: 0.5s;
-  }
+.closebutton:hover {
+  cursor: pointer;
+  scale: 1.2;
+  transition: 0.5s;
 }
 
 .chatArea {

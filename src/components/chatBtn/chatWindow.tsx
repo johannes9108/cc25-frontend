@@ -38,12 +38,10 @@ export default function ChatWindow({
       fetch(`http://localhost:3000/dashboard/chat/session/${sessionId}`)
         .then((res) => res.json())
         .then((data) => {
-          const safeMessages: ChatMessage[] = (data.messages || []).map(
-            (m: any) => ({
-              role: m.role as ChatRole,
-              content: m.content,
-            })
-          );
+          const safeMessages: ChatMessage[] = (data.messages || []).map((m: ChatMessage) => ({
+            role: m.role as ChatRole,
+            content: m.content,
+          }));
           setMessages(safeMessages);
         });
     } else {
@@ -56,7 +54,7 @@ export default function ChatWindow({
     fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${userId}`)
       .then((res) => res.json())
       .then(setSessions);
-  }, []);
+  }, [userId]);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -82,9 +80,7 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(
-            `http://localhost:3000/dashboard/chat/sessions?userId=${userId}`
-          )
+          fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${userId}`)
             .then((res) => res.json())
             .then(setSessions);
         }, 500);
@@ -95,6 +91,7 @@ export default function ChatWindow({
         content: "⚠️ Failed to respond.",
       };
       setMessages((prev) => [...prev, userMsg, errorMsg]);
+      console.log(error);
     }
 
     setLoading(false);
@@ -105,16 +102,15 @@ export default function ChatWindow({
       <div className={styles.header}>
         <Image className={styles.DataKnut} src={knut} alt="DataKnut" />
         <strong>DataKnut</strong>
-        <button onClick={onClose}>✖</button>
+        <button className={styles.closebutton} onClick={onClose}>
+          ✖
+        </button>
       </div>
 
       <div className={styles.chatArea}>
         {/* Chat messages */}
         {messages.map((msg, i) => (
-          <div
-            key={i}
-            className={msg.role === "user" ? styles.userMsg : styles.botMsg}
-          >
+          <div key={i} className={msg.role === "user" ? styles.userMsg : styles.botMsg}>
             {msg.content}
           </div>
         ))}

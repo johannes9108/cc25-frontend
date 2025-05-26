@@ -2,7 +2,6 @@
 "use client";
 
 import { useForm, SubmitHandler } from "react-hook-form";
-import { useRouter } from "next/navigation";
 import styles from "./signup-login.module.css";
 import { useState } from "react";
 
@@ -13,23 +12,19 @@ interface SignupFormInput {
 }
 
 export default function SignupForm({ clicked }: any) {
-  const router = useRouter();
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const { register, handleSubmit } = useForm<SignupFormInput>();
   const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(
-        `http://localhost:3000/dashboard/users/register`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch(`http://localhost:3000/dashboard/users/register`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
       if (response.ok) {
         const responseData = await response.json();
@@ -58,14 +53,10 @@ export default function SignupForm({ clicked }: any) {
       )}
       <div
         className={
-          clicked
-            ? `${styles.signupContainer} ${styles.register}`
-            : `${styles.signupContainer}`
+          clicked ? `${styles.signupContainer} ${styles.register}` : `${styles.signupContainer}`
         }
       >
-        <h2 className={`${styles.header} ${styles.signup}`}>
-          Create your account
-        </h2>
+        <h2 className={`${styles.header} ${styles.signup}`}>Create your account</h2>
         <form onSubmit={handleSubmit(onSubmit)}>
           <fieldset>
             <p className={styles.inputLabel}>Business name</p>
@@ -98,9 +89,7 @@ export default function SignupForm({ clicked }: any) {
                 disabled={clicked ? false : true}
               />
             </label>
-            <p className="validator-hint hidden">
-              Must be more than 4 characters
-            </p>
+            <p className="validator-hint hidden">Must be more than 4 characters</p>
           </fieldset>
 
           <fieldset>
@@ -150,12 +139,7 @@ export default function SignupForm({ clicked }: any) {
                   stroke="currentColor"
                 >
                   <path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"></path>
-                  <circle
-                    cx="16.5"
-                    cy="7.5"
-                    r=".5"
-                    fill="currentColor"
-                  ></circle>
+                  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor"></circle>
                 </g>
               </svg>
               <input
@@ -170,9 +154,7 @@ export default function SignupForm({ clicked }: any) {
                 title="Must be more than 8 characters, including number, lowercase letter, uppercase letter"
               />
             </label>
-            <p className={`${styles.forgot} ${styles.signup}`}>
-              Must be 8 characters at least
-            </p>
+            <p className={`${styles.forgot} ${styles.signup}`}>Must be 8 characters at least</p>
             <p className="validator-hint hidden">
               Must also include:
               <br />
@@ -184,9 +166,8 @@ export default function SignupForm({ clicked }: any) {
             </p>
 
             <p className={`${styles.forgot} ${styles.terms}`}>
-              <input className={styles.checkbox} type="checkbox" /> By creating
-              an account means you agree to the Terms and Conditions, and our
-              Privacy Policy
+              <input className={styles.checkbox} type="checkbox" /> By creating an account means you
+              agree to the Terms and Conditions, and our Privacy Policy
             </p>
           </fieldset>
 

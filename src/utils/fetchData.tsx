@@ -20,11 +20,12 @@ export const fetchData = async (api: string, endpoint = "", setState: any) => {
       if (response.ok) {
         setState(Array.isArray(result) ? result : [result]);
       }
-    } catch (parseError) {
+    } catch (error) {
       console.error("Error: Invalid JSON response", {
         status: response.status,
         statusText: response.statusText,
         responseText: text,
+        error: error,
       });
     }
   } catch (error) {

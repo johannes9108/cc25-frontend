@@ -50,9 +50,7 @@ export default function Api() {
   const [isUpdateMode, setIsUpdateMode] = useState<boolean>(false);
   const [showModal, setShowModal] = useState<boolean>(false);
   const [apiName, setApiName] = useState<string>("");
-  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(
-    null
-  );
+  const [confirmationMessage, setConfirmationMessage] = useState<string | null>(null);
 
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
@@ -87,10 +85,7 @@ export default function Api() {
   //#endregion
 
   //Function to extract key-value pairs from the data
-  const keyValuePairs = useMemo<KeyValuePair[]>(
-    () => extractKeyValuePairs(allData),
-    [allData]
-  );
+  const keyValuePairs = useMemo<KeyValuePair[]>(() => extractKeyValuePairs(allData), [allData]);
 
   //Function to filter the key-value pairs based on the chosen keys
   const filteredData = useMemo(() => {
@@ -131,22 +126,19 @@ export default function Api() {
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id;
 
-        const createFinishedAPI = await fetch(
-          "http://localhost:3000/dashboard/users/save-api",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              items: savedData,
-              userId: userId,
-              apiUrl: api,
-              apiKey: apiKey,
-              APIname: apiName.charAt(0).toUpperCase() + apiName.slice(1),
-            }),
-          }
-        );
+        const createFinishedAPI = await fetch("http://localhost:3000/dashboard/users/save-api", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            items: savedData,
+            userId: userId,
+            apiUrl: api,
+            apiKey: apiKey,
+            APIname: apiName.charAt(0).toUpperCase() + apiName.slice(1),
+          }),
+        });
         const result = await createFinishedAPI.json();
         console.log("Saved result:", result);
       }
@@ -159,19 +151,16 @@ export default function Api() {
     const updatedData = parseFlatArray(filteredData);
 
     try {
-      const updatedAPI = await fetch(
-        "http://localhost:3000/dashboard/users/update-api",
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            items: updatedData,
-            APIId: APIId,
-          }),
-        }
-      );
+      const updatedAPI = await fetch("http://localhost:3000/dashboard/users/update-api", {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          items: updatedData,
+          APIId: APIId,
+        }),
+      });
       const result = await updatedAPI.json();
       console.log("Updated result:", result);
     } catch (error) {
@@ -258,13 +247,10 @@ export default function Api() {
             <p> </p>
           ) : toggleJson ? (
             <>
-              <h2 className={styles.sectionTitle}>
-                View: Your Data in JSON Format
-              </h2>
+              <h2 className={styles.sectionTitle}>View: Your Data in JSON Format</h2>
               <p className={styles.subText}>
-                This is the structured JSON representation of the file you
-                uploaded. You can use it for API integration, validation, or as
-                a reference for further processing.
+                This is the structured JSON representation of the file you uploaded. You can use it
+                for API integration, validation, or as a reference for further processing.
               </p>
               <JsonViewer json={allData} />
             </>
@@ -286,12 +272,7 @@ export default function Api() {
             }
           }}
           onSave={() => {
-            if (
-              api &&
-              api.trim().length > 0 &&
-              chosenKeys &&
-              chosenKeys.length > 0
-            ) {
+            if (api && api.trim().length > 0 && chosenKeys && chosenKeys.length > 0) {
               setShowModal(true);
             }
           }}

@@ -66,11 +66,11 @@
   cursor: pointer;
   transform: scale(1.2);
   transition: transform 0.3s ease;
+}
 
-  img {
-    border: 1px gray solid;
-    border-radius: 3px;
-  }
+.imagecontainer:hover img {
+  border: 1px gray solid;
+  border-radius: 3px;
 }
 
 .previewbutton {

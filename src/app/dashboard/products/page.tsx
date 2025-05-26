@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import ProductList from "@/components/productlist/ProductList";
-import { helpButton as HelpButton } from "@/components/HelpButton/helpBtn";
 import Cookies from "js-cookie";
 import styles from "./styles.module.css";
 
@@ -45,9 +44,7 @@ export default function Products() {
           name="select"
           id="select"
           className={styles.select}
-          onChange={(e) =>
-            setSelectedApi(+(e.target as HTMLSelectElement).value)
-          }
+          onChange={(e) => setSelectedApi(+(e.target as HTMLSelectElement).value)}
         >
           {data.map((item: { APIname: string }, index) => (
             <option key={index} value={index}>

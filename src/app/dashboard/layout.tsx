@@ -1,10 +1,12 @@
 "use client";
 export const dynamic = "force-dynamic";
 
-import styles from './styles.module.css'
+import styles from "./styles.module.css";
 import AsideNav from "@/components/layout/AsideNav";
 import Header from "@/components/layout/Header";
 import ChatBtn from "@/components/chatBtn/chatBtn";
+
+import { Suspense } from "react";
 
 export default function dashboardLayout({
   children,
@@ -12,13 +14,15 @@ export default function dashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className={styles.dashboardContainer}>
-      <AsideNav />
-      <div className={styles.dashboardContainerRight}>
-        <Header />
-        {children}
+    <Suspense>
+      <div className={styles.dashboardContainer}>
+        <AsideNav />
+        <div className={styles.dashboardContainerRight}>
+          <Header />
+          {children}
+        </div>
+        <ChatBtn />
       </div>
-      <ChatBtn />
-    </div>
+    </Suspense>
   );
 }

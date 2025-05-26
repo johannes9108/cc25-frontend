@@ -1,7 +1,6 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import DropDownMenu from "../DropDownMenu/DropDownMenu";
 import { LogoutBtn } from "../LogoutButton/logoutBtn";
 import styles from "./styles.module.css";
 

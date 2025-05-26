@@ -10,11 +10,7 @@ import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
 import dynamic from "next/dynamic";
 
 import styles from "./styles.module.css";
-import {
-  useOriginalAPIStore,
-  useAPIKeyStore,
-  useApiIdStore,
-} from "@/lib/store";
+import { useOriginalAPIStore, useAPIKeyStore, useApiIdStore } from "@/lib/store";
 import Link from "next/link";
 
 const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), {
@@ -107,9 +103,7 @@ export default function Dashboard() {
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error(
-            `Server responded with error: ${response.status} ${response.statusText}`
-          );
+          throw new Error(`Server responded with error: ${response.status} ${response.statusText}`);
         }
         return response.json();
       })
@@ -134,14 +128,7 @@ export default function Dashboard() {
         setApiList([]);
         setIsLoading(false);
       });
-  }, [
-    userId,
-    setApiList,
-    setRecentActivities,
-    setProductCount,
-    setIsLoading,
-    setName,
-  ]);
+  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName]);
 
   useEffect(() => {
     setAPIkey("");
@@ -168,14 +155,11 @@ export default function Dashboard() {
 
   const deleteApi = async (id: string) => {
     try {
-      const res = await fetch(
-        "http://localhost:3000/dashboard/users/delete-api",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ APIId: id }),
-        }
-      );
+      const res = await fetch("http://localhost:3000/dashboard/users/delete-api", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ APIId: id }),
+      });
 
       if (!res.ok) {
         throw new Error(`Server error: ${res.status}`);
@@ -219,14 +203,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     // Load chat sessions
-    fetch(
-      `http://localhost:3000/dashboard/chat/sessions?userId=${
-        JSON.parse(userId!).id
-      }`
-    )
+    fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
       .then((res) => res.json())
       .then(setChatSessions);
-  }, []);
+  }, [userId]);
 
   const openChat = (sessionId: string | null) => {
     setActiveChatId(sessionId);
@@ -248,9 +228,7 @@ export default function Dashboard() {
                 return (
                   <li key={item.id + index} className={styles.activityItem}>
                     <p className={styles.APIname}>{item.APIname}</p>
-                    <p className={styles.timeText}>
-                      {timeAgoOrDate(item.date)}
-                    </p>
+                    <p className={styles.timeText}>{timeAgoOrDate(item.date)}</p>
                     <span
                       style={{
                         color: item.type === "created" ? "green" : "orange",
@@ -369,12 +347,7 @@ export default function Dashboard() {
         <button className={styles.button}>Add new API</button>
       </Link>
 
-      {chatOpen && (
-        <ChatWindow
-          onClose={() => setChatOpen(false)}
-          sessionId={activeChatId}
-        />
-      )}
+      {chatOpen && <ChatWindow onClose={() => setChatOpen(false)} sessionId={activeChatId} />}
     </div>
   );
 }

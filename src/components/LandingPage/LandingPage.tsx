@@ -84,10 +84,10 @@ export default function LandingPage() {
           />
           <Card
             imgurl={cardimg2}
-            title="Dynamic Data Preview"
+            title="Dynamic Data Overview"
             text="See your data in real-time before publishing."
           />
-          <Card imgurl={cardimg3} title="One-click Publishing" text="Deploy with confidence." />
+          <Card imgurl={cardimg3} title="Preview your products" text="Deploy with confidence." />
         </div>
       </section>
 
