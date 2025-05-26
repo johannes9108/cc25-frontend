@@ -1,0 +1,23 @@
+build-job:
+  image: node:18-alpine3.20
+  stage: build
+  rules:
+      - if: $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME =~ /^feature\/.*/i
+        changes:
+          - "src/**/*"
+          - "*.js"
+          - "*.ts"
+          - "*.mjs"
+          - "package*.json"
+  script:
+    - echo "Installing Node dependencies"
+    - npm install
+    - npm run build -- --no-lint
+    # - echo "Running linter"
+    # - npx eslint .
+    - echo "Building the NEXT application"
+    - echo "Generated build files in the dist directory"
+    - echo CI_MERGE_REQUEST_SOURCE_BRANCH_NAME':' $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+    - echo CI_MERGE_REQUEST_IID':' $CI_MERGE_REQUEST_IID
+    - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME':' $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+    - echo CI_MERGE_REQUEST_ID':' $CI_MERGE_REQUEST_ID
