@@ -3,6 +3,8 @@ import { useState } from "react";
 import styles from "@/app/dashboard/support/support.module.css";
 
 export default function ContactForm() {
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+
   const [formData, setFormData] = useState({
     name: "",
     orgNumber: "",
@@ -12,9 +14,7 @@ export default function ContactForm() {
   });
 
   const handleChange = (
-    e: React.ChangeEvent<
-      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
-    >
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -44,7 +44,7 @@ export default function ContactForm() {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/dashboard/support", {
+      const response = await fetch(`${serverURL}/dashboard/support`, {
         method: "POST",
         body: sendData,
       });
@@ -65,7 +65,7 @@ export default function ContactForm() {
   return (
     <section className={styles.faqContainer}>
       <div className={styles.contactContainer}>
-      <h1>Contact Us</h1>
+        <h1>Contact Us</h1>
         <div className={styles.contactCard}>
           <form onSubmit={handleSubmit} className={styles.formControl}>
             <input

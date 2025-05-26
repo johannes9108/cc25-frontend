@@ -13,9 +13,9 @@ interface LogInFormInput {
 }
 
 export default function LoginForm({ clicked }: any) {
-  /* TODO: ta in auth context */
   const router = useRouter();
   const authContext = useAuth();
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   if (!authContext) {
     throw new Error("AuthContext is missing");
@@ -26,16 +26,13 @@ export default function LoginForm({ clicked }: any) {
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(
-        "http://localhost:3000/dashboard/users/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch(`${serverURL}/dashboard/users/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
       if (!response.ok) {
         alert("Wrong user or password");
@@ -56,15 +53,11 @@ export default function LoginForm({ clicked }: any) {
   return (
     <div
       className={
-        clicked
-          ? `${styles.loginContainer} ${styles.register}`
-          : `${styles.loginContainer}`
+        clicked ? `${styles.loginContainer} ${styles.register}` : `${styles.loginContainer}`
       }
     >
       <h2 className={styles.header}>Welcome back!</h2>
-      <p className={styles.loginMsg}>
-        Access your dashboard to stay connected and in control.
-      </p>
+      <p className={styles.loginMsg}>Access your dashboard to stay connected and in control.</p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
           <p className={styles.inputLabel}>E-mail</p>

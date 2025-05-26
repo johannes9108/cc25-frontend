@@ -55,6 +55,7 @@ export default function Api() {
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
   const router = useRouter();
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   //#region states
   const api = useAPIStore((state) => state.api);
@@ -71,13 +72,10 @@ export default function Api() {
   const setData = useDataStore((state) => state.setData);
   const setAllData = useAllDataStore((state) => state.setAllData);
   const setShowPreview = useShowPreviewStore((state) => state.setShowPreview);
-  /* const setAPIkey = useAPIKeyStore((state) => state.setKey); */
-  /* const setOriginalApi = useOriginalAPIStore((state) => state.setApi); */
-  /* const setAPIId = useApiIdStore((state) => state.setId); */
 
   //#endregion
   //#region clearStates
-  /* const clearApi = useAPIStore((state) => state.clearApi); */
+
   const clearKey = useAPIKeyStore((state) => state.clearKey);
   const clearOriginalApi = useOriginalAPIStore((state) => state.clearApi);
   const clearAPIId = useApiIdStore((state) => state.clearId);
@@ -126,7 +124,7 @@ export default function Api() {
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id;
 
-        const createFinishedAPI = await fetch("http://localhost:3000/dashboard/users/save-api", {
+        const createFinishedAPI = await fetch(`${serverURL}/dashboard/users/save-api`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -151,7 +149,7 @@ export default function Api() {
     const updatedData = parseFlatArray(filteredData);
 
     try {
-      const updatedAPI = await fetch("http://localhost:3000/dashboard/users/update-api", {
+      const updatedAPI = await fetch(`${serverURL}/dashboard/users/update-api`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

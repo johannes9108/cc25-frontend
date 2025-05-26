@@ -12,13 +12,15 @@ interface SignupFormInput {
 }
 
 export default function SignupForm({ clicked }: any) {
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
   const { register, handleSubmit } = useForm<SignupFormInput>();
   const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`http://localhost:3000/dashboard/users/register`, {
+      const response = await fetch(`${serverURL}/dashboard/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

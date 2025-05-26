@@ -25,6 +25,8 @@ export default function ChatWindow({
   onClose: () => void;
   sessionId: string | null;
 }) {
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+
   const userId = JSON.parse(Cookies.get("userData") || "{}")?.id;
 
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -35,7 +37,7 @@ export default function ChatWindow({
   // Load chat messages depending on sessionId
   useEffect(() => {
     if (sessionId) {
-      fetch(`http://localhost:3000/dashboard/chat/session/${sessionId}`)
+      fetch(`${serverURL}/dashboard/chat/session/${sessionId}`)
         .then((res) => res.json())
         .then((data) => {
           const safeMessages: ChatMessage[] = (data.messages || []).map((m: ChatMessage) => ({
@@ -47,14 +49,14 @@ export default function ChatWindow({
     } else {
       setMessages([{ role: "assistant", content: "Hi, how can I help you?" }]);
     }
-  }, [sessionId]);
+  }, [sessionId, serverURL]);
 
   // Load list of sessions to update history (if needed)
   useEffect(() => {
-    fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${userId}`)
+    fetch(`${serverURL}/dashboard/chat/sessions?userId=${userId}`)
       .then((res) => res.json())
       .then(setSessions);
-  }, [userId]);
+  }, [userId, serverURL]);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -64,7 +66,7 @@ export default function ChatWindow({
     setLoading(true);
 
     try {
-      const res = await axios.post("http://localhost:3000/dashboard/chat", {
+      const res = await axios.post(`${serverURL}/dashboard/chat`, {
         message: input,
         userId,
         sessionId,
@@ -80,7 +82,7 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${userId}`)
+          fetch(`${serverURL}/dashboard/chat/sessions?userId=${userId}`)
             .then((res) => res.json())
             .then(setSessions);
         }, 500);

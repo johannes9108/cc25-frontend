@@ -10,11 +10,13 @@ export default function Products() {
   const [selectedApi, setSelectedApi] = useState(0);
   const [data, setData] = useState([]);
 
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+
   useEffect(() => {
     const userId = JSON.parse(Cookies.get("userData") || "{}").id;
     console.log(userId);
 
-    fetch("http://localhost:3000/dashboard/users/finishedapis", {
+    fetch(`${serverURL}/dashboard/users/finishedapis`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -35,7 +37,7 @@ export default function Products() {
       .catch((err) => {
         console.log(err);
       });
-  }, [selectedApi]);
+  }, [selectedApi, serverURL]);
 
   return (
     <>
@@ -52,7 +54,6 @@ export default function Products() {
             </option>
           ))}
         </select>
-        {/* <HelpButton title={"hello"} /> */}
         <ProductList allProducts={finishedApis} />
       </div>
     </>

@@ -9,6 +9,8 @@ export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+
   const uploadFile = async (file: File) => {
     const { setData } = useDataStore.getState();
     const { setAllData } = useAllDataStore.getState();
@@ -17,7 +19,7 @@ export default function FileUpload() {
     formData.append("file", file);
 
     try {
-      const res = await fetch("http://localhost:3000/dashboard/upload", {
+      const res = await fetch(`${serverURL}/dashboard/upload`, {
         method: "POST",
         body: formData,
       });
@@ -31,10 +33,7 @@ export default function FileUpload() {
 
       let normalized = Array.isArray(data)
         ? data
-        : data.catalog?.product ||
-          data.catalog ||
-          data.products?.product ||
-          data.items || [data];
+        : data.catalog?.product || data.catalog || data.products?.product || data.items || [data];
 
       if (
         Array.isArray(normalized) &&
@@ -87,11 +86,7 @@ export default function FileUpload() {
         className={styles.iconButton}
         onClick={() => fileInputRef.current?.click()}
       >
-        <svg
-          className={styles.icon}
-          viewBox="0 0 30 30"
-          xmlns="http://www.w3.org/2000/svg"
-        >
+        <svg className={styles.icon} viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg">
           <path
             d="M13.75 18.7326C13.75 19.423 14.3096 19.9826 15 19.9826C15.6904 19.9826 16.25 19.423 16.25 18.7326V9.78539L20.3034 13.8388L22.0712 12.0711L15.0001 5L7.92908 12.0711L9.69684 13.8388L13.75 9.78568V18.7326Z"
             fill="black"

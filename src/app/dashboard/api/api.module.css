@@ -281,25 +281,6 @@
   margin: 1rem;
 }
 
-.jsonView:global(.rjv-container),
-.jsonView:global(._2IvMF) {
-  background-color: #f4f4f4 !important;
-  font-size: var(--regular-font-size);
-  font-family: var(--font-familiy-space-mono);
-  line-height: 1.4;
-  color: #1a1c28;
-  padding: 1rem;
-  border-radius: 8px;
-}
-
-.jsonView:global(._vGjyY) {
-  color: #1e88e5;
-}
-
-.jsonView:global(._1bQdo) {
-  color: #43a047;
-}
-
 .modalContainer {
   position: fixed;
   top: 0;

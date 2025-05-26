@@ -71,6 +71,7 @@ export default function Dashboard() {
   const rounded = useTransform(() => Math.round(count.get()));
 
   const router = useRouter();
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const fetchApis = useCallback(() => {
     const rawCookie = Cookies.get("userData");
@@ -79,7 +80,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch("http://localhost:3000/dashboard/users/recent-activitiy", {
+    fetch(`${serverURL}/dashboard/users/recent-activitiy`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -92,7 +93,7 @@ export default function Dashboard() {
       .then((data) => setRecentActivities(data))
       .catch((err) => console.error(err));
 
-    fetch("http://localhost:3000/dashboard/users/finishedapis", {
+    fetch(`${serverURL}/dashboard/users/finishedapis`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -128,7 +129,7 @@ export default function Dashboard() {
         setApiList([]);
         setIsLoading(false);
       });
-  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName]);
+  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName, serverURL]);
 
   useEffect(() => {
     setAPIkey("");
@@ -155,7 +156,7 @@ export default function Dashboard() {
 
   const deleteApi = async (id: string) => {
     try {
-      const res = await fetch("http://localhost:3000/dashboard/users/delete-api", {
+      const res = await fetch(`${serverURL}/dashboard/users/delete-api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ APIId: id }),
@@ -203,10 +204,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     // Load chat sessions
-    fetch(`http://localhost:3000/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
+    fetch(`${serverURL}/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
       .then((res) => res.json())
       .then(setChatSessions);
-  }, [userId]);
+  }, [userId, serverURL]);
 
   const openChat = (sessionId: string | null) => {
     setActiveChatId(sessionId);
