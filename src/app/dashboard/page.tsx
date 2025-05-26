@@ -216,8 +216,10 @@ export default function Dashboard() {
 
   return (
     <div className={styles.container}>
-      <h1>Welcome {name} to your Dashboard</h1>
-      <h3>Manage your APIs, products and website content easily.</h3>
+      <div>
+        <h1>Welcome {name} to your Dashboard</h1>
+        <h3>Manage your APIs, products and website content easily.</h3>
+      </div>
       <div className={styles.grid}>
         <div className={styles.dash + " " + styles.status}>
           <h3>Activity</h3>
