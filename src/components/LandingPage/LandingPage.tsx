@@ -51,9 +51,7 @@ export default function LandingPage() {
       <div className={styles.content}>
         <section className={styles.text}>
           <h1>Connect Your APIs. Preview Your Products. Publish with Ease.</h1>
-          <p>
-            Streamline your product management and API integrations with ease.
-          </p>
+          <p>Streamline your product management and API integrations with ease.</p>
           <div className={styles.buttons}>
             <button className={styles.signupBtn} onClick={handleClick}>
               Get started
@@ -68,21 +66,10 @@ export default function LandingPage() {
         <section>
           <h1>Our mission</h1>
           <p>
-            Nextract simplifies data retrieval for startups and small
-            businesses. We eliminate technical barriers so you can easily
-            connect with suppliers and product vendors, manage your data, and
-            focus on growing your business — all without extensive coding
-            knowledge or expensive development teams.
-          </p>
-        </section>
-        <section>
-          <h1>FAQs</h1>
-          <p>
-            Nextract simplifies data retrieval for startups and small
-            businesses. We eliminate technical barriers so you can easily
-            connect with suppliers and product vendors, manage your data, and
-            focus on growing your business — all without extensive coding
-            knowledge or expensive development teams.
+            Nextract simplifies data retrieval for startups and small businesses. We eliminate
+            technical barriers so you can easily connect with suppliers and product vendors, manage
+            your data, and focus on growing your business — all without extensive coding knowledge
+            or expensive development teams.
           </p>
         </section>
       </div>
@@ -100,18 +87,14 @@ export default function LandingPage() {
             title="Dynamic Data Preview"
             text="See your data in real-time before publishing."
           />
-          <Card
-            imgurl={cardimg3}
-            title="One-click Publishing"
-            text="Deploy with confidence."
-          />
+          <Card imgurl={cardimg3} title="One-click Publishing" text="Deploy with confidence." />
         </div>
       </section>
 
       <div className={styles.whyus} id="whyus">
         <Image src={illustration} alt="illustration" />
         <div className={styles.container}>
-          <h3>Why choose us?</h3>
+          <h1>Why choose us?</h1>
           <div className={styles.bubble}>
             <article>
               <h1>
@@ -119,8 +102,8 @@ export default function LandingPage() {
                 Time
               </h1>
               <p>
-                Reduce integration time by up to 70%., which allows your team to
-                focus on core business features.
+                Reduce integration time by up to 70%., which allows your team to focus on core
+                business features.
               </p>
             </article>
 
@@ -130,8 +113,8 @@ export default function LandingPage() {
                 Interface
               </h1>
               <p>
-                Our platform makes complex data integration accessible to
-                everyone. No coding skills required!
+                Our platform makes complex data integration accessible to everyone. No coding skills
+                required!
               </p>
             </article>
 
@@ -141,9 +124,8 @@ export default function LandingPage() {
                 Pricing
               </h1>
               <p>
-                Our flexible plans provide enterprise-level capabilities at
-                startup-friendly prices, ensuring you only pay for what you
-                need.
+                Our flexible plans provide enterprise-level capabilities at startup-friendly prices,
+                ensuring you only pay for what you need.
               </p>
             </article>
           </div>
@@ -181,8 +163,8 @@ export default function LandingPage() {
           <article>
             <h3>Join Our Newsletter</h3>
             <p>
-              Join our newsletter and make product data easy. Get tips, updates,
-              and time-saving tricks
+              Join our newsletter and make product data easy. Get tips, updates, and time-saving
+              tricks
             </p>
             <div className={styles.input}>
               <input type="email" placeholder="Your email" />
