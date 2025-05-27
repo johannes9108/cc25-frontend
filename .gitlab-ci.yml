@@ -21,12 +21,10 @@ include:
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: dev
-      PORT: $DEV_PORT
     rules:
       - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'feature/testDev'
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: prod
-      PORT: $DEV_PORT
     rules:
       - if: $CI_COMMIT_BRANCH == 'main'
