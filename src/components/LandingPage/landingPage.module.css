@@ -1,9 +1,19 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
 
+html {
+    scroll-behavior: smooth;
+}
+
 .main {
   font-family: "Manrope", Arial, Helvetica, sans-serif;
   background-color: var(--blue-primary);
   color: var(--nav-text-white);
+  min-width: 1200px;
+}
+
+.main, .header *, .content *, .mission, .contacts {
+    flex-grow: 0;
+    flex-shrink: 0;
 }
 
 .header {
@@ -43,7 +53,6 @@
 .contacts {
   height: 100vh;
   display: flex;
-  padding-left: 122px;
   align-items: center;
   justify-content: center;
 }
@@ -51,6 +60,7 @@
 .content {
   gap: 100px;
   background-image: linear-gradient(#091e43 30%, #001136);
+  padding: 0 20%;
 }
 
 .content .text {

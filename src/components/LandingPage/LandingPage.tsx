@@ -134,9 +134,6 @@ export default function LandingPage() {
 
       <footer className={styles.footer}>
         <div className={styles.info}>
-          <article>
-            <Image src={symbol} alt="symbol" />
-          </article>
 
           <article>
             <h3>Contact us</h3>
@@ -158,6 +155,10 @@ export default function LandingPage() {
             <p>Connect APIs</p>
             <p>Manage data</p>
             <p>Preview Products</p>
+          </article>
+
+          <article>
+            <Image src={symbol} alt="symbol" />
           </article>
 
           <article>
