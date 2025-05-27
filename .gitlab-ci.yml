@@ -15,9 +15,6 @@ include:
   - local: deployment/generateArtifact.yml
     rules:
       - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'main' || $CI_COMMIT_BRANCH == 'feature/testDev'
-        changes:
-          - Dockerfile
-          - deployments/build.yml
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: dev

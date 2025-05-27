@@ -13,12 +13,6 @@ build-job:
   script:
     - echo "Installing Node dependencies"
     - npm install
-    - npm run build -- --no-lint
-    # - echo "Running linter"
-    # - npx eslint .
     - echo "Building the NEXT application"
+    - npm run build
     - echo "Generated build files in the dist directory"
-    - echo CI_MERGE_REQUEST_SOURCE_BRANCH_NAME':' $CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-    - echo CI_MERGE_REQUEST_IID':' $CI_MERGE_REQUEST_IID
-    - echo CI_MERGE_REQUEST_TARGET_BRANCH_NAME':' $CI_MERGE_REQUEST_TARGET_BRANCH_NAME
-    - echo CI_MERGE_REQUEST_ID':' $CI_MERGE_REQUEST_ID
