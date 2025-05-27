@@ -22,7 +22,7 @@ cache:
   paths:
     - node_modules/
 
-include:
+.include:
   - local: deployment/build.yml
   - local: deployment/generateArtifact.yml
     rules:
