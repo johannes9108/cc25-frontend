@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useForm, SubmitHandler } from "react-hook-form";
-import styles from "./signup-login.module.css";
 import { useState } from "react";
+import { SubmitHandler, useForm } from "react-hook-form";
+import styles from "./signup-login.module.css";
 
 interface SignupFormInput {
   email: string;
@@ -12,7 +12,7 @@ interface SignupFormInput {
 }
 
 export default function SignupForm({ clicked }: any) {
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 

@@ -1,30 +1,30 @@
 "use client";
 //#region Imports
-import { useState, useMemo, useEffect } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
 import Cookies from "js-cookie";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useMemo, useState } from "react";
 import styles from "./api.module.css";
 //#endregion
 //#region imports for components
-import ConfirmationModal from "@/components/apiComponents/confirmationModal";
-import SaveApiModal from "@/components/apiComponents/SaveApiModal";
-import ViewToggle from "@/components/apiComponents/ViewToggle";
 import ApiInputSection from "@/components/apiComponents/ApiInputSection";
-import SaveConnectButtons from "@/components/apiComponents/SaveConnectButtons";
+import ConfirmationModal from "@/components/apiComponents/confirmationModal";
 import { Converter } from "@/components/apiComponents/Converter";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
+import SaveApiModal from "@/components/apiComponents/SaveApiModal";
+import SaveConnectButtons from "@/components/apiComponents/SaveConnectButtons";
+import ViewToggle from "@/components/apiComponents/ViewToggle";
 //#endregion
 
 //#region imports for zustand stores
 import {
-  useAPIStore,
-  useDataStore,
   useAllDataStore,
-  useChosenKeysStore,
-  useShowPreviewStore,
-  useAPIKeyStore,
-  useOriginalAPIStore,
   useApiIdStore,
+  useAPIKeyStore,
+  useAPIStore,
+  useChosenKeysStore,
+  useDataStore,
+  useOriginalAPIStore,
+  useShowPreviewStore,
 } from "@/lib/store";
 //#endregion
 
@@ -39,8 +39,8 @@ type FilteredData = {
 type ParsedObject = Record<string, any>;
 //#endregion
 //#region imports for global functions
-import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import type { KeyValuePair } from "@/utils/extractKeyValuePairs";
+import { extractKeyValuePairs } from "@/utils/extractKeyValuePairs";
 import { fetchData } from "@/utils/fetchData";
 //#endregion
 
@@ -55,7 +55,7 @@ export default function Api() {
   const searchParams = useSearchParams();
   const preset = searchParams.get("preset");
   const router = useRouter();
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   //#region states
   const api = useAPIStore((state) => state.api);

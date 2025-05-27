@@ -1,17 +1,17 @@
 "use client";
-import { useEffect, useState, useCallback } from "react";
-import { useRouter } from "next/navigation";
 import { JsonViewer } from "@/components/apiComponents/JsonView";
-import Cookies from "js-cookie";
-import Image from "next/image";
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
-import tickCircle from "@/public/tick-circle.svg";
 import LoadingCircleSpinner from "@/components/loadingSpinner/LoadingSpinner";
+import tickCircle from "@/public/tick-circle.svg";
+import Cookies from "js-cookie";
+import { animate, motion, useMotionValue, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useState } from "react";
 
-import styles from "./styles.module.css";
-import { useOriginalAPIStore, useAPIKeyStore, useApiIdStore } from "@/lib/store";
+import { useAPIKeyStore, useApiIdStore, useOriginalAPIStore } from "@/lib/store";
 import Link from "next/link";
+import styles from "./styles.module.css";
 
 const ChatWindow = dynamic(() => import("@/components/chatBtn/chatWindow"), {
   ssr: false,
@@ -71,7 +71,7 @@ export default function Dashboard() {
   const rounded = useTransform(() => Math.round(count.get()));
 
   const router = useRouter();
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   const fetchApis = useCallback(() => {
     const rawCookie = Cookies.get("userData");
@@ -120,7 +120,7 @@ export default function Dashboard() {
         setName(
           JSON.parse(rawCookie).company
             ? JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
-                JSON.parse(rawCookie).company.slice(1)
+            JSON.parse(rawCookie).company.slice(1)
             : "you whitout a name"
         );
       })

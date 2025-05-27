@@ -1,10 +1,10 @@
 "use client";
-import { useEffect, useState } from "react";
+import knut from "@/public/knaut.svg";
 import axios from "axios";
 import Cookies from "js-cookie";
-import styles from "./styles.module.css";
 import Image from "next/image";
-import knut from "@/public/knaut.svg";
+import { useEffect, useState } from "react";
+import styles from "./styles.module.css";
 
 type ChatRole = "user" | "assistant";
 
@@ -25,7 +25,7 @@ export default function ChatWindow({
   onClose: () => void;
   sessionId: string | null;
 }) {
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   const userId = JSON.parse(Cookies.get("userData") || "{}")?.id;
 

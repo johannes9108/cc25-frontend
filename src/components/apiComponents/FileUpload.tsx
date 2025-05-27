@@ -1,15 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useRef, useState } from "react";
-import { useDataStore, useAllDataStore } from "@/lib/store";
 import styles from "@/app/dashboard/api/api.module.css";
+import { useAllDataStore, useDataStore } from "@/lib/store";
+import { useRef, useState } from "react";
 
 export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   const uploadFile = async (file: File) => {
     const { setData } = useDataStore.getState();

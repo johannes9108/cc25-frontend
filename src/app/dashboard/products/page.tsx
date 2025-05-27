@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import ProductList from "@/components/productlist/ProductList";
 import Cookies from "js-cookie";
+import { useEffect, useState } from "react";
 import styles from "./styles.module.css";
 
 export default function Products() {
@@ -10,7 +10,7 @@ export default function Products() {
   const [selectedApi, setSelectedApi] = useState(0);
   const [data, setData] = useState([]);
 
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   useEffect(() => {
     const userId = JSON.parse(Cookies.get("userData") || "{}").id;

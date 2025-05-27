@@ -1,10 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useForm, SubmitHandler } from "react-hook-form";
-import { useRouter } from "next/navigation";
-import { useAuth } from "../../context/AuthContext";
 import Cookies from "js-cookie";
+import { useRouter } from "next/navigation";
+import { SubmitHandler, useForm } from "react-hook-form";
+import { useAuth } from "../../context/AuthContext";
 import styles from "./signup-login.module.css";
 
 interface LogInFormInput {
@@ -15,7 +15,7 @@ interface LogInFormInput {
 export default function LoginForm({ clicked }: any) {
   const router = useRouter();
   const authContext = useAuth();
-  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
+  const serverURL = "backend-dashboard-g5:3000"
 
   if (!authContext) {
     throw new Error("AuthContext is missing");
