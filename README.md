@@ -96,8 +96,23 @@ Making lists of big goals according to user stories and breaking them down into 
     - Framer Motion
     - Axios
     - Zustand
+    - JS Cookie
+    - React Hook Form
+    - React JSON View lite
 
 - **Backend:**
-    - Node
+    - Node (TS)
     - Express
+    - Prisma
+    - Bcrypt
+    - Axios
+    - CORS
+    - CSV-parser
+    - Fast XML-parser
+    - dotenv
+    - Multer
+    - Re-send
+    - XLSX
+    - XML2JS
+
 #
