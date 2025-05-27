@@ -30,27 +30,27 @@ include:
         # changes:
         #   - Dockerfile
         #   - deployments/build.yml
-  # - local: deployment/deploy.yml
-  #   inputs:
-  #     TARGET_ENV: dev
-  #     PGADMIN_DEFAULT_EMAIL: $DEV_PGADMIN_DEFAULT_EMAIL
-  #     PGADMIN_DEFAULT_PASSWORD: $DEV_PGADMIN_DEFAULT_PASSWORD
-  #     POSTGRES_DB: $DEV_POSTGRES_DB
-  #     POSTGRES_PASSWORD: $DEV_POSTGRES_PASSWORD
-  #     POSTGRES_USER: $DEV_POSTGRES_USER
-  #     DB_URL: $DEV_DB_URL
-  #     PORT: $DEV_PORT
-  #   rules:
-  #     - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'feature/testDev'
-  # - local: deployment/deploy.yml
-  #   inputs:
-  #     TARGET_ENV: prod
-  #     PGADMIN_DEFAULT_EMAIL: $DEV_PGADMIN_DEFAULT_EMAIL
-  #     PGADMIN_DEFAULT_PASSWORD: $DEV_PGADMIN_DEFAULT_PASSWORD
-  #     POSTGRES_DB: $DEV_POSTGRES_DB
-  #     POSTGRES_PASSWORD: $DEV_POSTGRES_PASSWORD
-  #     POSTGRES_USER: $DEV_POSTGRES_USER
-  #     DB_URL: $DEV_DB_URL
-  #     PORT: $DEV_PORT
-  #   rules:
-  #     - if: $CI_COMMIT_BRANCH == 'main'
+  - local: deployment/deploy.yml
+    inputs:
+      TARGET_ENV: dev
+      PGADMIN_DEFAULT_EMAIL: $DEV_PGADMIN_DEFAULT_EMAIL
+      PGADMIN_DEFAULT_PASSWORD: $DEV_PGADMIN_DEFAULT_PASSWORD
+      POSTGRES_DB: $DEV_POSTGRES_DB
+      POSTGRES_PASSWORD: $DEV_POSTGRES_PASSWORD
+      POSTGRES_USER: $DEV_POSTGRES_USER
+      DB_URL: $DEV_DB_URL
+      PORT: $DEV_PORT
+    rules:
+      - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'feature/testDev'
+  - local: deployment/deploy.yml
+    inputs:
+      TARGET_ENV: prod
+      PGADMIN_DEFAULT_EMAIL: $DEV_PGADMIN_DEFAULT_EMAIL
+      PGADMIN_DEFAULT_PASSWORD: $DEV_PGADMIN_DEFAULT_PASSWORD
+      POSTGRES_DB: $DEV_POSTGRES_DB
+      POSTGRES_PASSWORD: $DEV_POSTGRES_PASSWORD
+      POSTGRES_USER: $DEV_POSTGRES_USER
+      DB_URL: $DEV_DB_URL
+      PORT: $DEV_PORT
+    rules:
+      - if: $CI_COMMIT_BRANCH == 'main'

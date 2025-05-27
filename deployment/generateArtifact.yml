@@ -5,5 +5,6 @@ buildImage-job:
     - docker login $CI_REGISTRY -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD
     - echo "NEXT_PUBLIC_SERVER_URL=backend-dashboard-g5:3000" >> .env.production
   script:
-    - echo "Building the image"
+    - echo "Building the image && printing the environment variables"
+    - cat .env.production
     - docker buildx build --build-arg NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL -t $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG --push .
