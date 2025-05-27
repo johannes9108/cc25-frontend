@@ -9,6 +9,7 @@ build-job:
           - "*.ts"
           - "*.mjs"
           - "package*.json"
+          - "tsconfig.json"
   script:
     - echo "Installing Node dependencies"
     - npm install

@@ -2,20 +2,6 @@ spec:
   inputs:
     TARGET_ENV:
       description: 'The environment to deploy to'
-    PGADMIN_DEFAULT_EMAIL:
-      description: 'The email address for pgAdmin'
-    PGADMIN_DEFAULT_PASSWORD:
-      description: 'The password for pgAdmin'
-    POSTGRES_DB:
-      description: 'The name of the PostgreSQL database'
-    POSTGRES_PASSWORD:
-      description: 'The password for the PostgreSQL user'
-    POSTGRES_USER:
-      description: 'The username for the PostgreSQL user'
-    DB_URL:
-      description: 'The URL for the database'
-    PORT:
-      description: 'The port for the web application' 
     PORTAINER_API_URL:
       default: "portainer.cc25.chasacademy.dev/api"
       description: 'The URL for the Portainer API'
@@ -24,17 +10,6 @@ spec:
       description: 'The host rule for Traefik'
     
 ---
-
-printing_inputs:
-  stage: deploy
-  script:
-    - |
-      set -e
-      echo PORTAINER_API_URL: $[[ inputs.PORTAINER_API_URL ]]
-      echo TARGET_ENV: $[[ inputs.TARGET_ENV ]]
-      export STACK_NAME=STACK_TEST
-      echo TRAEFIK_HOST_RULE_BASENAME: "$[[ inputs.TRAEFIK_HOST_RULE_BASENAME ]]"
-
 
 deploy:
   stage: deploy
