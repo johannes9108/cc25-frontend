@@ -25,7 +25,7 @@ export default function ChatWindow({
   onClose: () => void;
   sessionId: string | null;
 }) {
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const userId = JSON.parse(Cookies.get("userData") || "{}")?.id;
 
@@ -37,7 +37,7 @@ export default function ChatWindow({
   // Load chat messages depending on sessionId
   useEffect(() => {
     if (sessionId) {
-      fetch(`${serverURL}/dashboard/chat/session/${sessionId}`)
+      fetch(`http://${serverURL}/dashboard/chat/session/${sessionId}`)
         .then((res) => res.json())
         .then((data) => {
           const safeMessages: ChatMessage[] = (data.messages || []).map((m: ChatMessage) => ({
@@ -53,7 +53,7 @@ export default function ChatWindow({
 
   // Load list of sessions to update history (if needed)
   useEffect(() => {
-    fetch(`${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+    fetch(`http://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
       .then((res) => res.json())
       .then(setSessions);
   }, [userId, serverURL]);
@@ -82,7 +82,7 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(`${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+          fetch(`http://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
             .then((res) => res.json())
             .then(setSessions);
         }, 500);

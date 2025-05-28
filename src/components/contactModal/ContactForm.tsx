@@ -3,7 +3,7 @@ import styles from "@/app/dashboard/support/support.module.css";
 import { useState } from "react";
 
 export default function ContactForm() {
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const [formData, setFormData] = useState({
     name: "",
@@ -44,7 +44,7 @@ export default function ContactForm() {
     }
 
     try {
-      const response = await fetch(`${serverURL}/dashboard/support`, {
+      const response = await fetch(`http://${serverURL}/dashboard/support`, {
         method: "POST",
         body: sendData,
       });

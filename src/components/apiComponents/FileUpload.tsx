@@ -9,7 +9,7 @@ export default function FileUpload() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const uploadFile = async (file: File) => {
     const { setData } = useDataStore.getState();
@@ -19,7 +19,7 @@ export default function FileUpload() {
     formData.append("file", file);
 
     try {
-      const res = await fetch(`${serverURL}/dashboard/upload`, {
+      const res = await fetch(`http://${serverURL}/dashboard/upload`, {
         method: "POST",
         body: formData,
       });

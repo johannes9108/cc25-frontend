@@ -71,7 +71,7 @@ export default function Dashboard() {
   const rounded = useTransform(() => Math.round(count.get()));
 
   const router = useRouter();
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   const fetchApis = useCallback(() => {
     const rawCookie = Cookies.get("userData");
@@ -80,7 +80,7 @@ export default function Dashboard() {
       return;
     }
 
-    fetch(`${serverURL}/dashboard/users/recent-activitiy`, {
+    fetch(`http://${serverURL}/dashboard/users/recent-activitiy`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -93,7 +93,7 @@ export default function Dashboard() {
       .then((data) => setRecentActivities(data))
       .catch((err) => console.error(err));
 
-    fetch(`${serverURL}/dashboard/users/finishedapis`, {
+    fetch(`http://${serverURL}/dashboard/users/finishedapis`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -156,7 +156,7 @@ export default function Dashboard() {
 
   const deleteApi = async (id: string) => {
     try {
-      const res = await fetch(`${serverURL}/dashboard/users/delete-api`, {
+      const res = await fetch(`http://${serverURL}/dashboard/users/delete-api`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ APIId: id }),
@@ -204,7 +204,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     // Load chat sessions
-    fetch(`${serverURL}/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
+    fetch(`http://${serverURL}/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
       .then((res) => res.json())
       .then(setChatSessions);
   }, [userId, serverURL]);

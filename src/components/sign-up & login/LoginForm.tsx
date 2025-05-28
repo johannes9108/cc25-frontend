@@ -15,7 +15,7 @@ interface LogInFormInput {
 export default function LoginForm({ clicked }: any) {
   const router = useRouter();
   const authContext = useAuth();
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   if (!authContext) {
     throw new Error("AuthContext is missing");
@@ -26,10 +26,10 @@ export default function LoginForm({ clicked }: any) {
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`${serverURL}/dashboard/users/login`, {
+      const response = await fetch(`http://${serverURL}/dashboard/users/login`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
+          "Content-Type": "application/json"
         },
         body: JSON.stringify(data),
       });

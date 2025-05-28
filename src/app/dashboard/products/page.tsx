@@ -10,13 +10,13 @@ export default function Products() {
   const [selectedApi, setSelectedApi] = useState(0);
   const [data, setData] = useState([]);
 
-  const serverURL = "backend-dashboard-g5:3000"
+  const serverURL = process.env.NEXT_PUBLIC_SERVER_URL;
 
   useEffect(() => {
     const userId = JSON.parse(Cookies.get("userData") || "{}").id;
     console.log(userId);
 
-    fetch(`${serverURL}/dashboard/users/finishedapis`, {
+    fetch(`http://${serverURL}/dashboard/users/finishedapis`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
