@@ -17,7 +17,7 @@ deploy:
   environment:
     name: $[[ inputs.TARGET_ENV ]]
     url: https://dashboard-$[[ inputs.TARGET_ENV ]]-$CI_PROJECT_NAME-g5.$[[ inputs.TRAEFIK_HOST_RULE_BASENAME ]]
-    on_stop: testing_stop
+    on_stop: stop_environment
   script:
     - |
       set -e
@@ -64,14 +64,12 @@ deploy:
           --json "$JSON_PAYLOAD" | jq
       fi
 
-testing_stop:
+stop_environment:
   stage: teardown
   environment:
     name: $[[ inputs.TARGET_ENV ]]
     action: stop
-  rules:
-    - if: $CI_MERGE_REQUEST_ID
-      when: manual
+  when: manual
   script:
     - |
       set -e
