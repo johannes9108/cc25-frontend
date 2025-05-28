@@ -25,11 +25,10 @@ export default function LoginForm({ clicked }: any) {
   const { register, handleSubmit } = useForm<LogInFormInput>();
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
-      /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`http://${serverURL}/dashboard/users/login`, {
+      const response = await fetch(`https://${serverURL}/dashboard/users/login`, {
         method: "POST",
         headers: {
-          "Content-Type": "application/json"
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(data),
       });

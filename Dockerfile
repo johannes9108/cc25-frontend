@@ -24,6 +24,7 @@ WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+RUN apk add --no-cache curl
 
 EXPOSE 3001
 ENV PORT=3001

@@ -19,7 +19,7 @@ export default function FileUpload() {
     formData.append("file", file);
 
     try {
-      const res = await fetch(`http://${serverURL}/dashboard/upload`, {
+      const res = await fetch(`https://${serverURL}/dashboard/upload`, {
         method: "POST",
         body: formData,
       });

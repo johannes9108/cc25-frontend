@@ -16,7 +16,7 @@ export default function Products() {
     const userId = JSON.parse(Cookies.get("userData") || "{}").id;
     console.log(userId);
 
-    fetch(`http://${serverURL}/dashboard/users/finishedapis`, {
+    fetch(`https://${serverURL}/dashboard/users/finishedapis`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

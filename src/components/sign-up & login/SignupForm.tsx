@@ -20,7 +20,7 @@ export default function SignupForm({ clicked }: any) {
   const onSubmit: SubmitHandler<SignupFormInput> = async (data) => {
     try {
       /* Här vi fetchar från vår backend sen. */
-      const response = await fetch(`http://${serverURL}/dashboard/users/register`, {
+      const response = await fetch(`https://${serverURL}/dashboard/users/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

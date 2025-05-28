@@ -15,6 +15,14 @@ include:
   - local: deployment/generateArtifact.yml
     rules:
       - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'main' || $CI_COMMIT_BRANCH == 'feature/hotfixes'
+        changes:
+          - "src/**/*"
+          - "*.js"
+          - "*.ts"
+          - "*.mjs"
+          - "package*.json"
+          - "tsconfig.json"
+          - Dockerfile
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: dev

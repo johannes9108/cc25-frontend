@@ -44,7 +44,7 @@ export default function ContactForm() {
     }
 
     try {
-      const response = await fetch(`http://${serverURL}/dashboard/support`, {
+      const response = await fetch(`https://${serverURL}/dashboard/support`, {
         method: "POST",
         body: sendData,
       });

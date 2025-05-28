@@ -124,7 +124,7 @@ export default function Api() {
         const parsedUserData = JSON.parse(userData);
         const userId = parsedUserData.id;
 
-        const createFinishedAPI = await fetch(`http://${serverURL}/dashboard/users/save-api`, {
+        const createFinishedAPI = await fetch(`https://${serverURL}/dashboard/users/save-api`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -149,7 +149,7 @@ export default function Api() {
     const updatedData = parseFlatArray(filteredData);
 
     try {
-      const updatedAPI = await fetch(`http://${serverURL}/dashboard/users/update-api`, {
+      const updatedAPI = await fetch(`https://${serverURL}/dashboard/users/update-api`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",

@@ -37,7 +37,7 @@ export default function ChatWindow({
   // Load chat messages depending on sessionId
   useEffect(() => {
     if (sessionId) {
-      fetch(`http://${serverURL}/dashboard/chat/session/${sessionId}`)
+      fetch(`https://${serverURL}/dashboard/chat/session/${sessionId}`)
         .then((res) => res.json())
         .then((data) => {
           const safeMessages: ChatMessage[] = (data.messages || []).map((m: ChatMessage) => ({
@@ -53,7 +53,7 @@ export default function ChatWindow({
 
   // Load list of sessions to update history (if needed)
   useEffect(() => {
-    fetch(`http://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+    fetch(`https://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
       .then((res) => res.json())
       .then(setSessions);
   }, [userId, serverURL]);
@@ -82,7 +82,7 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(`http://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+          fetch(`https://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
             .then((res) => res.json())
             .then(setSessions);
         }, 500);

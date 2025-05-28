@@ -6,12 +6,13 @@ services:
       - traefik-public
       - dashboard-network-g5
     environment:
-      NEXT_PUBLIC_SERVER_URL: "backend-dashboard-g5:3000"
+      NEXT_PUBLIC_SERVER_URL: "dashboard-dev-backend-dashboard-g5.cc25.chasacademy.dev"
     deploy:
         mode: replicated
         replicas: 1
         restart_policy:
-          condition: none
+          window: 300s
+          delay: 60s
         labels:
           - traefik.enable=true
           - traefik.docker.network=traefik-public
