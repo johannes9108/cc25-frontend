@@ -32,7 +32,9 @@ deploy:
       echo "Filling in the template file with envvars..."
       export TRAEFIK_HOST_RULE_BASENAME="$[[ inputs.TRAEFIK_HOST_RULE_BASENAME ]]"
       echo "TRAEFIK_HOST_RULE_BASENAME: $TRAEFIK_HOST_RULE_BASENAME"
-      envsubst '$IMAGE_NAME','$STACK_NAME','$TRAEFIK_HOST_RULE_BASENAME' < docker-compose-deploy.yml>deployable-compose.yml
+      export TARGET_ENV="$[[ inputs.TARGET_ENV ]]"
+      echo "TARGET_ENV: $TARGET_ENV"
+      envsubst '$IMAGE_NAME','$STACK_NAME','$TRAEFIK_HOST_RULE_BASENAME','$TARGET_ENV'  < docker-compose-deploy.yml>deployable-compose.yml
       cat deployable-compose.yml
 
       # Get Portainer endpoint and swarm details

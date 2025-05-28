@@ -30,5 +30,5 @@ networks:
   traefik-public:
     external: true
   dashboard-network-g5:
-    name: dashboard-network-g5
+    name: ${TARGET_ENV}-dashboard-network-g5
     external: true 

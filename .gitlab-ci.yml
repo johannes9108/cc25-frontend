@@ -14,12 +14,12 @@ include:
   - local: deployment/build.yml
   - local: deployment/generateArtifact.yml
     rules:
-      - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'main' || $CI_COMMIT_BRANCH == 'feature/testDev'
+      - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'main' || $CI_COMMIT_BRANCH == 'feature/hotfixes'
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: dev
     rules:
-      - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'feature/testDev'
+      - if: $CI_COMMIT_BRANCH == 'dev' || $CI_COMMIT_BRANCH == 'feature/hotfixes'
   - local: deployment/deploy.yml
     inputs:
       TARGET_ENV: prod
