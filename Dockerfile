@@ -13,6 +13,8 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN cat eslint.config.mjs
+ARG NEXT_PUBLIC_SERVER_URL
+RUN echo "NEXT_PUBLIC_SERVER_URL is set to ${NEXT_PUBLIC_SERVER_URL}"
 RUN npm run build
 
 
@@ -26,5 +28,4 @@ COPY --from=builder /app/.next/static ./.next/static
 EXPOSE 3001
 ENV PORT=3001
 ENV HOSTNAME="0.0.0.0"
-ARG NEXT_PUBLIC_SERVER_URL
 CMD ["node", "server.js"]
