@@ -19,7 +19,7 @@ deploy:
   image: $utils_image
   environment:
     name: $[[ inputs.TARGET_ENV ]]
-    url: $[[ inputs.SERVICE_URL ]]
+    url: https://$[[ inputs.SERVICE_URL ]]
     on_stop: stop_environment
   script:
     - |
