@@ -33,9 +33,10 @@ deploy:
       # Define the image name
       export IMAGE_NAME=$CI_REGISTRY_IMAGE:$CI_COMMIT_REF_SLUG
       echo "Filling in the template file with envvars..."
+      export SERVICE_URL="$[[ inputs.SERVICE_URL ]]"
       export TARGET_ENV="$[[ inputs.TARGET_ENV ]]"
       echo "TARGET_ENV: $TARGET_ENV"
-      envsubst '$IMAGE_NAME','$STACK_NAME', '$[[ SERVICE_URL ]]','$TARGET_ENV'  < docker-compose-deploy.yml>deployable-compose.yml
+      envsubst '$IMAGE_NAME','$STACK_NAME', '$SERVICE_URL','$TARGET_ENV'  < docker-compose-deploy.yml>deployable-compose.yml
       cat deployable-compose.yml
 
       # Get Portainer endpoint and swarm details
