@@ -14,7 +14,9 @@ export default function ContactForm() {
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: React.ChangeEvent<
+      HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
+    >
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -44,10 +46,15 @@ export default function ContactForm() {
     }
 
     try {
-      const response = await fetch(`https://${serverURL}/dashboard/support`, {
-        method: "POST",
-        body: sendData,
-      });
+      const response = await fetch(
+        `${
+          process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+        }://${serverURL}/dashboard/support`,
+        {
+          method: "POST",
+          body: sendData,
+        }
+      );
 
       const result = await response.json();
 

@@ -14,15 +14,19 @@ export default function Products() {
 
   useEffect(() => {
     const userId = JSON.parse(Cookies.get("userData") || "{}").id;
-    console.log(userId);
 
-    fetch(`https://${serverURL}/dashboard/users/finishedapis`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ userId }),
-    })
+    fetch(
+      `${
+        process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+      }://${serverURL}/dashboard/users/finishedapis`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ userId }),
+      }
+    )
       .then((res) => {
         if (!res.ok) {
           throw new Error();
@@ -46,7 +50,9 @@ export default function Products() {
           name="select"
           id="select"
           className={styles.select}
-          onChange={(e) => setSelectedApi(+(e.target as HTMLSelectElement).value)}
+          onChange={(e) =>
+            setSelectedApi(+(e.target as HTMLSelectElement).value)
+          }
         >
           {data.map((item: { APIname: string }, index) => (
             <option key={index} value={index}>

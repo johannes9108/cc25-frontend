@@ -37,13 +37,19 @@ export default function ChatWindow({
   // Load chat messages depending on sessionId
   useEffect(() => {
     if (sessionId) {
-      fetch(`https://${serverURL}/dashboard/chat/session/${sessionId}`)
+      fetch(
+        `${
+          process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+        }://${serverURL}/dashboard/chat/session/${sessionId}`
+      )
         .then((res) => res.json())
         .then((data) => {
-          const safeMessages: ChatMessage[] = (data.messages || []).map((m: ChatMessage) => ({
-            role: m.role as ChatRole,
-            content: m.content,
-          }));
+          const safeMessages: ChatMessage[] = (data.messages || []).map(
+            (m: ChatMessage) => ({
+              role: m.role as ChatRole,
+              content: m.content,
+            })
+          );
           setMessages(safeMessages);
         });
     } else {
@@ -53,7 +59,11 @@ export default function ChatWindow({
 
   // Load list of sessions to update history (if needed)
   useEffect(() => {
-    fetch(`https://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+    fetch(
+      `${
+        process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+      }://${serverURL}/dashboard/chat/sessions?userId=${userId}`
+    )
       .then((res) => res.json())
       .then(setSessions);
   }, [userId, serverURL]);
@@ -82,7 +92,11 @@ export default function ChatWindow({
       // Refresh sessions list if this is a brand new session
       if (!sessionId && sessions.length === 0) {
         setTimeout(() => {
-          fetch(`https://${serverURL}/dashboard/chat/sessions?userId=${userId}`)
+          fetch(
+            `${
+              process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+            }://${serverURL}/dashboard/chat/sessions?userId=${userId}`
+          )
             .then((res) => res.json())
             .then(setSessions);
         }, 500);
@@ -112,7 +126,10 @@ export default function ChatWindow({
       <div className={styles.chatArea}>
         {/* Chat messages */}
         {messages.map((msg, i) => (
-          <div key={i} className={msg.role === "user" ? styles.userMsg : styles.botMsg}>
+          <div
+            key={i}
+            className={msg.role === "user" ? styles.userMsg : styles.botMsg}
+          >
             {msg.content}
           </div>
         ))}

@@ -9,7 +9,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
-import { useAPIKeyStore, useApiIdStore, useOriginalAPIStore } from "@/lib/store";
+import {
+  useAPIKeyStore,
+  useApiIdStore,
+  useOriginalAPIStore,
+} from "@/lib/store";
 import Link from "next/link";
 import styles from "./styles.module.css";
 
@@ -80,38 +84,49 @@ export default function Dashboard() {
       return;
     }
 
-    fetch(`https://${serverURL}/dashboard/users/recent-activitiy`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId: JSON.parse(userId!).id,
-      }),
-    })
+    fetch(
+      `${
+        process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+      }://${serverURL}/dashboard/users/recent-activitiy`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userId: JSON.parse(userId!).id,
+        }),
+      }
+    )
       .then((res) => res.json())
       .then((data) => setRecentActivities(data))
       .catch((err) => console.error(err));
 
-    fetch(`https://${serverURL}/dashboard/users/finishedapis`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        userId: JSON.parse(userId!).id,
-      }),
-    })
+    fetch(
+      `${
+        process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+      }://${serverURL}/dashboard/users/finishedapis`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          userId: JSON.parse(userId!).id,
+        }),
+      }
+    )
       .then((response) => {
         if (!response.ok) {
-          throw new Error(`Server responded with error: ${response.status} ${response.statusText}`);
+          throw new Error(
+            `Server responded with error: ${response.status} ${response.statusText}`
+          );
         }
         return response.json();
       })
       .then((data) => {
         setApiList(data);
         const count = data.reduce((acc: number, item: DataItem) => {
-          console.log("the type of item is " + typeof item);
           return acc + (Array.isArray(item.items) ? item.items.length : 0);
         }, 0);
         setProductCount(count);
@@ -120,7 +135,7 @@ export default function Dashboard() {
         setName(
           JSON.parse(rawCookie).company
             ? JSON.parse(rawCookie).company.charAt(0).toUpperCase() +
-            JSON.parse(rawCookie).company.slice(1)
+                JSON.parse(rawCookie).company.slice(1)
             : "you whitout a name"
         );
       })
@@ -129,7 +144,15 @@ export default function Dashboard() {
         setApiList([]);
         setIsLoading(false);
       });
-  }, [userId, setApiList, setRecentActivities, setProductCount, setIsLoading, setName, serverURL]);
+  }, [
+    userId,
+    setApiList,
+    setRecentActivities,
+    setProductCount,
+    setIsLoading,
+    setName,
+    serverURL,
+  ]);
 
   useEffect(() => {
     setAPIkey("");
@@ -156,11 +179,16 @@ export default function Dashboard() {
 
   const deleteApi = async (id: string) => {
     try {
-      const res = await fetch(`https://${serverURL}/dashboard/users/delete-api`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ APIId: id }),
-      });
+      const res = await fetch(
+        `${
+          process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+        }://${serverURL}/dashboard/users/delete-api`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ APIId: id }),
+        }
+      );
 
       if (!res.ok) {
         throw new Error(`Server error: ${res.status}`);
@@ -204,7 +232,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     // Load chat sessions
-    fetch(`https://${serverURL}/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`)
+    fetch(
+      `${
+        process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+      }://${serverURL}/dashboard/chat/sessions?userId=${JSON.parse(userId!).id}`
+    )
       .then((res) => res.json())
       .then(setChatSessions);
   }, [userId, serverURL]);
@@ -231,7 +263,9 @@ export default function Dashboard() {
                 return (
                   <li key={item.id + index} className={styles.activityItem}>
                     <p className={styles.APIname}>{item.APIname}</p>
-                    <p className={styles.timeText}>{timeAgoOrDate(item.date)}</p>
+                    <p className={styles.timeText}>
+                      {timeAgoOrDate(item.date)}
+                    </p>
                     <span
                       style={{
                         color: item.type === "created" ? "green" : "orange",
@@ -350,7 +384,12 @@ export default function Dashboard() {
         <button className={styles.button}>Add new API</button>
       </Link>
 
-      {chatOpen && <ChatWindow onClose={() => setChatOpen(false)} sessionId={activeChatId} />}
+      {chatOpen && (
+        <ChatWindow
+          onClose={() => setChatOpen(false)}
+          sessionId={activeChatId}
+        />
+      )}
     </div>
   );
 }

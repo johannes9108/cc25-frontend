@@ -25,13 +25,18 @@ export default function LoginForm({ clicked }: any) {
   const { register, handleSubmit } = useForm<LogInFormInput>();
   const onSubmit: SubmitHandler<LogInFormInput> = async (data) => {
     try {
-      const response = await fetch(`https://${serverURL}/dashboard/users/login`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
+      const response = await fetch(
+        `${
+          process.env.NEXT_PUBLIC_HTTP_PROTOCOL ? "http" : "https"
+        }://${serverURL}/dashboard/users/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(data),
+        }
+      );
 
       if (!response.ok) {
         alert("Wrong user or password");
@@ -52,11 +57,15 @@ export default function LoginForm({ clicked }: any) {
   return (
     <div
       className={
-        clicked ? `${styles.loginContainer} ${styles.register}` : `${styles.loginContainer}`
+        clicked
+          ? `${styles.loginContainer} ${styles.register}`
+          : `${styles.loginContainer}`
       }
     >
       <h2 className={styles.header}>Welcome back!</h2>
-      <p className={styles.loginMsg}>Access your dashboard to stay connected and in control.</p>
+      <p className={styles.loginMsg}>
+        Access your dashboard to stay connected and in control.
+      </p>
       <form onSubmit={handleSubmit(onSubmit)}>
         <fieldset>
           <p className={styles.inputLabel}>E-mail</p>
