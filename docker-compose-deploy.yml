@@ -5,8 +5,6 @@ services:
     networks:
       - traefik-public
       - dashboard-network-g5
-    environment:
-      NEXT_PUBLIC_SERVER_URL: "dashboard-dev-backend-dashboard-g5.cc25.chasacademy.dev"
     deploy:
         mode: replicated
         replicas: 1
@@ -17,10 +15,10 @@ services:
           - traefik.enable=true
           - traefik.docker.network=traefik-public
           - traefik.constraint-label=traefik-public
-          - traefik.http.routers.dashboard-${STACK_NAME}-http.rule=Host(`dashboard-${TRAEFIK_HOST_RULE_BASENAME}`)
+          - traefik.http.routers.dashboard-${STACK_NAME}-http.rule=Host(`${SERVICE_URL}`)
           - traefik.http.routers.dashboard-${STACK_NAME}-http.entrypoints=http
           - traefik.http.routers.dashboard-${STACK_NAME}-http.middlewares=https-redirect
-          - traefik.http.routers.dashboard-${STACK_NAME}-https.rule=Host(`dashboard-${TRAEFIK_HOST_RULE_BASENAME}`)
+          - traefik.http.routers.dashboard-${STACK_NAME}-https.rule=Host(`${SERVICE_URL}`))
           - traefik.http.routers.dashboard-${STACK_NAME}-https.entrypoints=https
           - traefik.http.routers.dashboard-${STACK_NAME}-https.tls=true
           - traefik.http.routers.dashboard-${STACK_NAME}-https.tls.certresolver=le
